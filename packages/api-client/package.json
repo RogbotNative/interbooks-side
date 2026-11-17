@@ -1,0 +1,52 @@
+{
+  "name": "@bookz/api-client",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Typed API client (TanStack Query hooks) and MSW mocks generated from the API's OpenAPI document. Never hand-edit src/generated.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./mocks": {
+      "types": "./dist/mocks/index.d.ts",
+      "default": "./dist/mocks/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "generate": "orval --config orval.config.ts"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^10.6.0"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5.107.0",
+    "msw": "^2.15.0"
+  },
+  "peerDependenciesMeta": {
+    "msw": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@bookz/config": "workspace:*",
+    "@bookz/schemas": "workspace:*",
+    "@tanstack/react-query": "^5.107.0",
+    "eslint": "^10.15.0",
+    "msw": "^2.15.0",
+    "orval": "^8.48.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.0"
+  }
+}

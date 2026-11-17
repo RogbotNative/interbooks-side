@@ -1,0 +1,31 @@
+{
+  "name": "bookz",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Bookz monorepo: NestJS API, React admin web, Expo mobile app (Customer + Delivery) and shared packages",
+  "packageManager": "pnpm@11.28.12",
+  "engines": {
+    "node": ">=26.13.0 <27",
+    "pnpm": ">=11.28.0 <12"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "test:e2e": "turbo run test:e2e",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "gen:client": "pnpm --filter api openapi:emit && pnpm --filter @bookz/api-client generate",
+    "db:up": "supabase start",
+    "db:down": "supabase stop",
+    "db:seed": "node -e \"console.log('No seed yet: prisma/seed.ts arrives with BKZ-09')\""
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1",
+    "supabase": "^3.1.0",
+    "turbo": "^2.11.11",
+    "typescript": "~6.0.3"
+  }
+}

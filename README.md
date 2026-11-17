@@ -8,7 +8,22 @@ Rental platform for premium coffee table books: an admin web app, plus one Expo 
 |---|---|---|
 | An AI agent | `AGENTS.md`, then your role file in `docs/roles/` | Follow AGENTS.md §4 for every task |
 | Mohith | `AGENTS.md`, `docs/roles/MOHITH.md` | `prompts/01-mohith-first-session.md` |
-| Jaishree | `AGENTS.md`, `docs/roles/JAISHREE.md` | `prompts/02-jaishree-first-session.md` |
+| Jaishree | **`docs/ONBOARDING.md`** (reading order + repo map), `AGENTS.md`, `docs/roles/JAISHREE.md` | `prompts/02-jaishree-first-session.md` |
+
+## Repository layout
+
+| Path | What it is |
+|---|---|
+| `apps/api` | NestJS API: the only process that talks to the database and storage |
+| `apps/admin` | Admin web app (React + Vite + Tailwind) for Super Admin and Staff |
+| `apps/mobile` | Expo app with the Customer and Delivery personas |
+| `packages/schemas` | Zod contracts: the single source of truth for API shapes |
+| `packages/api-client` | Hooks and MSW mocks generated from the API's OpenAPI document (`pnpm gen:client`) |
+| `packages/ui` | Monochrome design system (BKZ-06) |
+| `packages/config` | Shared ESLint, TypeScript and Prettier presets |
+| `supabase/` | Local database stack config (`pnpm db:up`) |
+
+Commands are listed in `AGENTS.md` §7. Needs Node 26 LTS and `corepack enable` (pnpm is pinned by the repo).
 
 ## One-time setup (each person)
 
@@ -28,6 +43,7 @@ Both files are gitignored, so they stay on your own machine.
 | Path | Purpose |
 |---|---|
 | `AGENTS.md` | The shared rulebook every agent reads first |
+| `docs/ONBOARDING.md` | Start here if you're new: reading order, repo map, one request traced end to end |
 | `CLAUDE.md` | Makes Claude Code load AGENTS.md automatically |
 | `docs/roles/` | Mohith's and Jaishree's role briefs: what each owns, may edit and must never touch |
 | `docs/PRODUCT.md` | Business rules and state machines |

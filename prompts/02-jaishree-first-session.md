@@ -1,6 +1,8 @@
 # Prompt 2: Jaishree's first Claude Code session (onboarding)
 
-**Before the first session (one-time setup on Jaishree's laptop):**
+**Before the first session:** read `docs/ONBOARDING.md` yourself first. It tells you what to read, in what order, and maps every folder in the repo.
+
+**One-time setup on Jaishree's laptop:**
 
 1. Install Git, Node.js 26 LTS, VS Code, Claude Code and the GitHub CLI. Log in with `gh auth login`.
 2. Turn on Corepack, so the repo's pinned pnpm version is used automatically:
@@ -40,7 +42,7 @@ Open the folder in VS Code, start Claude Code in the terminal (`claude`), and pa
 
 I am Jaishree, the developer intern on Bookz. Before doing anything:
 
-1. Read `AGENTS.md`, `docs/roles/JAISHREE.md`, `docs/PRODUCT.md`, `docs/ARCHITECTURE.md` and `docs/WORKFLOW.md`.
+1. Read `AGENTS.md`, `docs/roles/JAISHREE.md`, `docs/ONBOARDING.md`, `docs/PRODUCT.md`, `docs/ARCHITECTURE.md` and `docs/WORKFLOW.md`.
 2. Confirm `CLAUDE.local.md` says I am Jaishree and that `.claude/settings.local.json` blocks edits to `prisma/`, `apps/api/`, `packages/schemas/`, `packages/api-client/` and `.github/workflows/`. If either is missing, stop and tell me.
 3. Explain to me in simple words, in at most 15 lines:
    - what Bookz does and who uses each app

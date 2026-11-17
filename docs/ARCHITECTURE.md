@@ -13,7 +13,7 @@
 | Files | **Supabase Storage** behind a small `StorageService` interface (S3-compatible, so it can move later). Public bucket `media` (covers, banner) and `releases` (APKs); private bucket `private` (proof and inspection photos, CSV imports) served by signed URLs (10 min). Uploads via signed upload URLs issued by the API. |
 | Payments | Razorpay Subscriptions (DECISION-03) |
 | Auth | Email + password (argon2id) and mobile OTP (DLT-registered SMS provider); access token 15 min + rotating refresh token |
-| Testing | Vitest (packages, admin, mobile units) · Jest + Supertest + Testcontainers (API integration) · Playwright (admin E2E) · Maestro (mobile E2E) |
+| Testing | Vitest (packages, admin) · Jest via `jest-expo` + React Native Testing Library (mobile units; Expo's supported runner) · Jest + Supertest + Testcontainers (API integration) · Playwright (admin E2E) · Maestro (mobile E2E) |
 | CI/CD | GitHub Actions; EAS Build, Submit and Update |
 | Monitoring | Sentry (api, admin, mobile), cloud logs |
 

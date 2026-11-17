@@ -1,0 +1,7 @@
+{
+  "extends": ["expo/tsconfig.base", "@bookz/config/tsconfig/expo.json"],
+  "compilerOptions": {
+    "types": ["jest", "expo/types"]
+  },
+  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
+}

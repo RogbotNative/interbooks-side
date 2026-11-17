@@ -37,3 +37,16 @@ Thumbs.db
 coverage/
 playwright-report/
 test-results/
+
+# TypeScript / lint caches
+*.tsbuildinfo
+.eslintcache
+
+# Supabase CLI local state (config.toml is committed)
+supabase/.branches/
+supabase/.temp/
+
+# Expo: native projects are generated on demand (CNG), never committed
+apps/mobile/ios/
+apps/mobile/android/
+apps/mobile/expo-env.d.ts

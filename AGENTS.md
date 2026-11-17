@@ -103,8 +103,10 @@ bookz/
     api-client/        Typed client generated from OpenAPI + MSW mocks
     ui/                Monochrome design system (tokens + base components)
     config/            Shared ESLint / TS / Prettier presets
-  prisma/              schema.prisma, migrations, seed  (Mohith only)
+  prisma/              schema.prisma, migrations, seed  (Mohith only; arrives in BKZ-09)
+  supabase/            local Supabase stack config for `pnpm db:up`  (Mohith only)
   docs/
+    ONBOARDING.md      start here if you're new: reading order, repo map, one request end to end
     PRODUCT.md  ARCHITECTURE.md  DECISIONS.md  ROADMAP.md  WORKFLOW.md
     roles/      MOHITH.md  JAISHREE.md
     tasks/      BKZ-01.md … BKZ-48.md
@@ -121,16 +123,18 @@ bookz/
 pnpm install            # install everything
 pnpm dev                # api + admin + mobile (Expo) in parallel
 pnpm dev --filter api   # one app only
-pnpm db:up              # local Supabase stack (supabase start)
-pnpm db:seed            # seed data (Mohith maintains)
+pnpm db:up              # local Supabase stack (supabase start; needs Docker)
+pnpm db:down            # stop the local Supabase stack
+pnpm db:seed            # seed data (Mohith maintains; a stub until BKZ-09)
 pnpm typecheck
 pnpm lint
 pnpm test               # unit + integration
-pnpm test:e2e           # Playwright (admin) / Maestro (mobile)
-pnpm gen:client         # regenerate api-client from OpenAPI
+pnpm test:e2e           # Playwright (admin) / Maestro (mobile); no suites until BKZ-43
+pnpm format             # Prettier (CI runs pnpm format:check)
+pnpm gen:client         # regenerate api-client from OpenAPI (Mohith)
 ```
 
-(Commands become real in BKZ-04. Until then, the scaffold task defines them.)
+Requires Node 26 LTS (`.node-version`) and `corepack enable`; the repo pins pnpm.
 
 ## 8. Git and pull requests
 

@@ -1,0 +1,4 @@
+@import 'tailwindcss';
+
+/* Let Tailwind see class names used inside the shared UI kit (BKZ-06). */
+@source '../../../packages/ui/src';
