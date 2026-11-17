@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(prisma/**)",
+      "Write(prisma/**)",
+      "Edit(apps/api/**)",
+      "Write(apps/api/**)",
+      "Edit(packages/schemas/**)",
+      "Write(packages/schemas/**)",
+      "Edit(packages/api-client/**)",
+      "Write(packages/api-client/**)",
+      "Edit(.github/workflows/**)",
+      "Write(.github/workflows/**)",
+      "Edit(.claude/settings.json)",
+      "Write(.claude/settings.json)",
+      "Edit(AGENTS.md)",
+      "Write(AGENTS.md)",
+      "Edit(CLAUDE.md)",
+      "Write(CLAUDE.md)",
+      "Edit(docs/roles/**)",
+      "Write(docs/roles/**)",
+      "Edit(docs/DECISIONS.md)",
+      "Write(docs/DECISIONS.md)",
+      "Edit(apps/mobile/app.config.*)",
+      "Write(apps/mobile/app.config.*)",
+      "Edit(apps/mobile/eas.json)",
+      "Write(apps/mobile/eas.json)",
+      "Bash(prisma:*)",
+      "Bash(pnpm prisma:*)",
+      "Bash(gh pr merge:*)",
+      "Bash(eas:*)"
+    ]
+  }
+}

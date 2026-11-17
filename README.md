@@ -1,0 +1,50 @@
+# Bookz
+
+Rental platform for premium coffee table books: an admin web app, plus one Expo mobile app with Customer and Delivery personas, served by one NestJS API. Built in 6 weeks by Mohith (lead, 70%) and Jaishree (intern, 30%), both working with Claude Code.
+
+## Start here
+
+| If you are… | Read | Then |
+|---|---|---|
+| An AI agent | `AGENTS.md`, then your role file in `docs/roles/` | Follow AGENTS.md §4 for every task |
+| Mohith | `AGENTS.md`, `docs/roles/MOHITH.md` | `prompts/01-mohith-first-session.md` |
+| Jaishree | `AGENTS.md`, `docs/roles/JAISHREE.md` | `prompts/02-jaishree-first-session.md` |
+
+## One-time setup (each person)
+
+```bash
+# Mohith
+cp docs/setup/CLAUDE.local.mohith.md CLAUDE.local.md
+
+# Jaishree
+cp docs/setup/CLAUDE.local.jaishree.md CLAUDE.local.md
+cp docs/setup/jaishree.settings.local.json .claude/settings.local.json
+```
+
+Both files are gitignored, so they stay on your own machine.
+
+## What's in this kit
+
+| Path | Purpose |
+|---|---|
+| `AGENTS.md` | The shared rulebook every agent reads first |
+| `CLAUDE.md` | Makes Claude Code load AGENTS.md automatically |
+| `docs/roles/` | Mohith's and Jaishree's role briefs: what each owns, may edit and must never touch |
+| `docs/PRODUCT.md` | Business rules and state machines |
+| `docs/ARCHITECTURE.md` | Stack, contract-first flow, API conventions, structure |
+| `docs/DECISIONS.md` | Open and closed decisions; agents build to the current value |
+| `docs/ROADMAP.md` | 6-week plan, gates, pace targets, fallback |
+| `docs/WORKFLOW.md` | Git, PR and review steps |
+| `docs/tasks/` | 48 task cards (BKZ-01 … BKZ-48) with owner, paths, scope and acceptance |
+| `.claude/settings.json` | Shared agent permissions (no secrets, no force-push, no prod migrations) |
+| `docs/setup/jaishree.settings.local.json` | Jaishree's extra path restrictions |
+| `.claude/commands/` | `/start-task`, `/pr-ready`, `/review-pr` |
+| `.github/` | CODEOWNERS, PR template, issue template |
+| `scripts/setup-github.sh` | Creates labels, milestones and all 48 issues |
+| `prompts/` | First-session prompts and the per-task prompt |
+
+## Before the first commit (Mohith)
+
+1. Replace `MOHITH_GITHUB_USERNAME` in `.github/CODEOWNERS` with your GitHub username.
+2. Create the ruleset on `main` (see `docs/tasks/BKZ-02.md`).
+3. Commit this kit as the first commit on `main`, then run `bash scripts/setup-github.sh`.
