@@ -6,9 +6,11 @@ Jaishree is a developer intern on Bookz. She builds well-bounded **screens, UI c
 
 Mohith reviews and merges every one of her PRs.
 
-## How Jaishree works today: no Claude Code, with a general AI assistant
+## How Jaishree works
 
-Jaishree doesn't use Claude Code right now. She works from three documents:
+She sets up from **`docs/JAISHREE-GUIDE.md`** (tools, accounts, first run, then Claude Code). Once her Claude Code access is ready, Claude Code loads this file and `AGENTS.md`, and she works with `/start-task` and `/pr-ready`.
+
+Until then she works without Claude Code, from three documents:
 1. **`docs/guides/beginner-handbook.md`:** how to do every step, from git to a merged PR, plus how to use an AI assistant safely (§14).
 2. **The "For Jaishree: parts and steps" section of each of her cards:** small parts (one PR each), steps, files to copy from, and the context pack to give her AI.
 3. **The "⏸ Wait for Mohith" boxes in those cards:** what must be merged or provided before she starts. The table below lists them all.

@@ -3,7 +3,8 @@
 This page is your map of Bookz. It explains **what to read, where things live, how the pieces connect, and what to do when you're stuck**.
 
 **How you'll work:**
-- You don't need Claude Code. Your how-to is **`docs/guides/beginner-handbook.md`**: setup, git, running the apps, recipes, tests, PRs, and how to use an AI assistant safely.
+- **Set up first** with **`docs/JAISHREE-GUIDE.md`**: tools, accounts, running the project, and switching on Claude Code. Once Claude Code is on, it reads these documents for you; this page stays your map.
+- Until then, your how-to is **`docs/guides/beginner-handbook.md`**: git, running the apps, recipes, tests, PRs, and how to use an AI assistant safely.
 - Every one of your task cards has a **"For Jaishree: parts and steps"** section. It splits the task into small PRs and has a **⏸ Wait for Mohith** box telling you what must be ready before you start.
 - If you use an AI chat assistant, the handbook (§14) lists exactly which documents to give it each time.
 

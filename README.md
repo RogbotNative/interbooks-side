@@ -8,7 +8,7 @@ Rental platform for premium coffee table books: an admin web app, plus one Expo 
 |---|---|---|
 | An AI agent | `AGENTS.md`, then your role file in `docs/roles/` | Follow AGENTS.md §4 for every task |
 | Mohith | `AGENTS.md`, `docs/roles/MOHITH.md` | `prompts/01-mohith-first-session.md` |
-| Jaishree | **`docs/guides/beginner-handbook.md`** (how to do a task, the documents to read, using an AI assistant safely), then `docs/ONBOARDING.md`, `docs/roles/JAISHREE.md`, `AGENTS.md` | Your card's "For Jaishree: parts and steps" (`prompts/02-jaishree-first-session.md` only if you use Claude Code) |
+| Jaishree | **`docs/JAISHREE-GUIDE.md`**: setup, from installing the tools to switching on Claude Code | `prompts/02-jaishree-first-session.md` in Claude Code, then `/start-task` for each task |
 
 ## Repository layout
 
@@ -23,7 +23,7 @@ Rental platform for premium coffee table books: an admin web app, plus one Expo 
 | `packages/config` | Shared ESLint, TypeScript and Prettier presets |
 | `supabase/` | Local database stack config (`pnpm db:up`) |
 
-Commands are listed in `AGENTS.md` §7. Needs Node 26 LTS and `corepack enable` (pnpm is pinned by the repo).
+Commands are listed in `AGENTS.md` §7. Needs Node 26 LTS and pnpm 11.28.12 (`npm install --global pnpm@11.28.12`; see `docs/JAISHREE-GUIDE.md` §2–§3 for the full setup).
 
 ## One-time setup (each person)
 

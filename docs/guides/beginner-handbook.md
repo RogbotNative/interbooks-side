@@ -64,14 +64,7 @@ gh --version
 
 `node -v` must start with `v26`. If any command says "not recognized", reinstall that tool and **close and reopen VS Code**.
 
-Then run these two, once:
-
-```bash
-corepack enable
-gh auth login
-```
-
-`corepack enable` sets up `pnpm` at the version this repo needs. For `gh auth login`, choose GitHub.com and HTTPS, and log in with the browser.
+The full, step-by-step setup (including pnpm, Git settings, `gh auth login` and Claude Code) is in **`docs/JAISHREE-GUIDE.md`**. Do that first.
 
 > **Windows note.** The VS Code terminal is PowerShell. Sometimes PowerShell prints red `NativeCommandError` text around `pnpm` commands. If the output ends with "Done" or tests "passed", that red text is harmless.
 
@@ -391,7 +384,7 @@ Then:
 
 | You see | Fix |
 |---|---|
-| `pnpm` is not recognized | Run `corepack enable`, then close and reopen VS Code |
+| `pnpm` is not recognized | Do `docs/JAISHREE-GUIDE.md` §3.1–§3.2, then close and reopen VS Code |
 | `Cannot find module '@bookz/…'` | Run `pnpm install`, then `pnpm build` |
 | "Port 5173 (or 3000) is already in use" | Another `pnpm dev` is still running. Find that terminal and press Ctrl + C |
 | Lint: `Unexpected use of 'fetch'` | Use the generated hook from `@bookz/api-client` instead of `fetch` |
