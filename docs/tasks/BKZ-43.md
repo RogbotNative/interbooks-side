@@ -27,3 +27,35 @@
 ## Out of scope
 - Anything not listed above. Note it under Follow-ups in the PR.
 - Backend, schema, contracts and CI. If the contract is missing a field, add `TODO(CONTRACT)` and ask Mohith.
+
+## For Jaishree: parts and steps
+
+> **⏸ Wait for Mohith before you start:**
+> - **BKZ-27, BKZ-32 and BKZ-33** merged: the flows you test must exist.
+> - Mohith sets up the test folders and one working example test per tool (Playwright for admin, Maestro for mobile), and writes the detailed steps below.
+> - **Payment scenarios (part 5)** need Mohith's sandbox payment fixtures.
+> - **Running in CI (part 6) is Mohith's job.** Workflows are locked for you; he adds the CI job.
+>
+> Not sure whether something is done? Look at its GitHub issue (it closes when the work is merged), or ask Mohith. While you wait, see handbook §5, "When you have to wait for Mohith".
+
+**Give your AI assistant** (handbook §14):
+- `AGENTS.md` §5
+- this card
+- `docs/PRODUCT.md` §1 (the business loop)
+- the cards of the flows you're testing
+- Mohith's example test files
+
+Each part is one PR. Branch: `test/bkz-43-e2e-p<number>`.
+
+| Part | What you build | Extra wait for Mohith |
+|---|---|---|
+| 1 | Admin: login, and create a title in inventory | ⏸ Example Playwright test |
+| 2 | Admin: CSV import, and approve a subscriber | — |
+| 3 | Admin: allocate a batch, and inspect a return | — |
+| 4 | Mobile (Maestro): sign-up through to a submitted bucket list; an agent delivering with proof | ⏸ Example Maestro flow |
+| 5 | Payment: sandbox subscribe, and a failed renewal | ⏸ Mohith's payment fixtures |
+| 6 | Suites run in CI on merge to `main` | ⏸ **Mohith adds the CI job** (you only make the tests reliable) |
+
+If a test is flaky (sometimes passes, sometimes fails), fix it or ask for help. Never skip it.
+
+> **Detailed steps come later.** Mohith adds numbered steps once the example tests exist. Until then, don't start coding.

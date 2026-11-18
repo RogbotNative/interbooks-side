@@ -2,9 +2,11 @@
 
 You are working for **Mohith**, the lead developer and architect of Bookz. He owns the repository, the architecture and every area where a mistake costs money, data or a failed store review.
 
-## What Mohith owns (34 tasks)
+## What Mohith owns (37 tasks)
 
-BKZ-01, 02, 04, 05, 07, 08, 09, 10, 11, 12, 13, 14, 17, 19, 20, 22, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 34, 36, 37, 40, 41, 44, 45, 48.
+BKZ-01, 02, 04, 05, 07, 08, 09, 10, 11, 12, 13, 14, 17, 19, 20, 22, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 34, 36, 37, 40, 41, 44, 45, 48, 49, 50, 51.
+
+BKZ-49 (UI kit foundation), BKZ-50 (admin image upload widget) and BKZ-51 (inbox polling hooks) took the hard plumbing out of Jaishree's BKZ-06, 15, 28 and 35. She works without Claude Code, from `docs/guides/beginner-handbook.md` and the "For Jaishree: parts and steps" sections of her cards. **When a contract she waits for merges, add the numbered steps under each part of her card.** Her "⏸ Wait for Mohith" table is in `docs/roles/JAISHREE.md`.
 
 | Area | Mohith owns |
 |---|---|

@@ -1,8 +1,13 @@
-# Start here — onboarding for Jaishree (and her agent)
+# Start here — onboarding for Jaishree
 
-This page is your map of Bookz. Read it after `AGENTS.md` and your role file, then keep it open while you work. It explains **what to read, where things live, how the pieces connect, and what to do when you're stuck**.
+This page is your map of Bookz. It explains **what to read, where things live, how the pieces connect, and what to do when you're stuck**.
 
-Your Claude Code agent reads this file too (prompt 02 tells it to). Section 9 has a note just for the agent.
+**How you'll work:**
+- You don't need Claude Code. Your how-to is **`docs/guides/beginner-handbook.md`**: setup, git, running the apps, recipes, tests, PRs, and how to use an AI assistant safely.
+- Every one of your task cards has a **"For Jaishree: parts and steps"** section. It splits the task into small PRs and has a **⏸ Wait for Mohith** box telling you what must be ready before you start.
+- If you use an AI chat assistant, the handbook (§14) lists exactly which documents to give it each time.
+
+Section 9 is for Claude Code, if you use it later.
 
 ---
 
@@ -10,13 +15,14 @@ Your Claude Code agent reads this file too (prompt 02 tells it to). Section 9 ha
 
 | # | File | Why it matters | Focus on |
 |---|---|---|---|
-| 1 | `AGENTS.md` | The rulebook every agent and person follows | All of it, especially §4 (how a task runs) and §5 (hard rules) |
-| 2 | `docs/roles/JAISHREE.md` | Your 14 tasks, where you may edit, what you must never touch | "Where Jaishree's agent may edit", "Never touch", "Screen checklist" |
-| 3 | `docs/PRODUCT.md` | What the business does and what each screen is for | §1 business loop, §2 roles, §5 screens, §6 UI principles. Skim §3–4 |
-| 4 | `docs/ARCHITECTURE.md` | The tech stack and the contract-first flow | §1 stack, §2 contract-first, §5 mobile folders, §6 admin folders |
-| 5 | `docs/WORKFLOW.md` | Branches, commits, PRs, reviews | The whole page (it's short) |
-| 6 | This file, §3–§8 | How the code is actually laid out today | §3 map and §4 "one request, end to end" |
-| 7 | `docs/tasks/README.md`, then your card | The task list and your current task | **BKZ-03** now, **BKZ-06** next |
+| 1 | `docs/guides/beginner-handbook.md` | How to do every step of a task, and which documents to use | §1–§5 first (documents, tools, git, running, the task flow and waiting for Mohith); §14 before you use an AI |
+| 2 | `docs/roles/JAISHREE.md` | Your 14 tasks, what each waits for from Mohith, where you may edit, what you must never touch | All of it, especially the task table and "Screen checklist" |
+| 3 | `AGENTS.md` | The rulebook every person and AI follows | §1, §4 (how a task runs) and **§5 (hard rules)** |
+| 4 | `docs/PRODUCT.md` | What the business does and what each screen is for | §1 business loop, §2 roles, §5 screens, §6 UI principles. Skim §3–4 |
+| 5 | `docs/ARCHITECTURE.md` | The tech stack and the contract-first flow | §1 stack, §2 contract-first, §5 mobile folders, §6 admin folders |
+| 6 | `docs/WORKFLOW.md` | Branches, commits, PRs, reviews | The whole page (it's short) |
+| 7 | This file, §3–§8 | How the code is actually laid out today | §3 map and §4 "one request, end to end" |
+| 8 | `docs/tasks/README.md`, then your card | The task list and your current task | **BKZ-03** now, **BKZ-06** after Mohith's BKZ-49 |
 
 Read when needed:
 - `docs/DECISIONS.md`: open when a card or a comment mentions `DECISION-xx`.
@@ -49,13 +55,15 @@ Bookz rents expensive coffee-table books to fewer than 300 subscribers in India.
 Legend:
 - **yours** = you may edit, but only for your own task cards.
 - **read** = read and learn from it, but don't edit.
-- **locked** = Mohith's area. Your agent is blocked from editing it, so ask Mohith.
+- **locked** = Mohith's area. Don't edit it, even though your editor will let you; ask Mohith.
 
 ```
 Bookz-Online/
 ├─ AGENTS.md  CLAUDE.md  README.md        read    rules and entry points
 ├─ docs/                                  read    product, architecture, decisions, roadmap, workflow
 │  ├─ ONBOARDING.md                       read    this file
+│  ├─ guides/beginner-handbook.md         read    how to do every step of a task
+│  │  (guides/ is yours for docs tasks: BKZ-46 report, BKZ-47 admin guide)
 │  ├─ roles/JAISHREE.md                   read    your role file
 │  ├─ tasks/BKZ-xx.md                     read    one card per task (yours to edit only in docs tasks)
 │  └─ setup/                              read    your personal files to copy (see README)
@@ -75,7 +83,7 @@ Bookz-Online/
 │  │  └─ __tests__/index.test.tsx                     example screen test
 │  └─ api/              NestJS backend        locked
 ├─ packages/
-│  ├─ ui/               design system         yours   BKZ-06 fills it (empty today)
+│  ├─ ui/               design system         yours   Mohith's BKZ-49 adds tokens + Button; you add the rest (BKZ-06)
 │  ├─ schemas/          Zod contracts         locked  read it to learn the shapes; ask Mohith for changes
 │  ├─ api-client/       generated hooks+mocks locked  import from it; never edit (it is regenerated)
 │  └─ config/           lint/TS/Prettier      read    shared settings every package uses
@@ -124,7 +132,7 @@ Run these once BKZ-04 has merged and you've run `pnpm install`.
 | `pnpm dev` | Starts the API (`localhost:3000`), the admin app (`localhost:5173`) and Expo (scan the QR code with Expo Go) |
 | `pnpm dev --filter admin` | Only the admin app (shows "API unreachable" if the API isn't running, which is fine) |
 | `pnpm dev --filter mobile` | Only the Expo app |
-| `pnpm typecheck` · `pnpm lint` · `pnpm test` | Must all pass before a PR (`/pr-ready` runs them for you) |
+| `pnpm typecheck` · `pnpm lint` · `pnpm test` | Must all pass before every PR (handbook §9) |
 | `pnpm format` | Fixes formatting (CI checks it) |
 
 You won't need `pnpm db:up`, `pnpm gen:client` or `pnpm db:seed`. They're Mohith's.
@@ -140,17 +148,16 @@ Claude Code is blocked from reading or writing that file, and a chat AI only see
 
 ## 6. Your first two tasks
 
-**BKZ-03: templates, labels, milestones, issues, board (start now; no `pnpm install` needed)**
-- Read `docs/tasks/BKZ-03.md` and `scripts/setup-github.sh`.
-- The script needs the GitHub CLI logged in (`gh auth login`) and must run in **Git Bash** on Windows: `bash scripts/setup-github.sh`.
-- Board views live in GitHub Projects. If you can't create a project, ask Mohith for access.
+**BKZ-03: labels, milestones, issues, board (start now; no `pnpm install` needed)**
+- Follow the steps in `docs/tasks/BKZ-03.md` → "For Jaishree: parts and steps".
+- The script runs in **Git Bash**, not PowerShell: `bash scripts/setup-github.sh`.
+- ⏸ If GitHub refuses (permissions) or won't let you create the project board, ask Mohith.
 
-**BKZ-06: UI kit in `packages/ui` (after BKZ-04 merges)**
-- Tokens follow `docs/PRODUCT.md` §6: black, white, two greys, one muted accent for status only, one type family, at most three text sizes.
-- The admin app is already wired for it: Tailwind is set up, and `apps/admin/src/index.css` scans `packages/ui/src` for class names.
-- The card asks for a gallery page in admin and a preview screen in mobile, but only lists `packages/ui/**` as editable. **Agree the gallery file locations with Mohith in your draft PR before writing them.**
+**BKZ-06: UI components in `packages/ui` (⏸ after Mohith's BKZ-49)**
+- Mohith's BKZ-49 creates the tokens, a finished `Button`, `packages/ui/README.md` and the gallery pages. You build the other components by copying Button, one small PR per group.
+- The card's steps cover everything, including the gallery files, which are now in your card's paths.
 
-For your first three tasks: plan mode first, put the plan in a **draft PR on day 1**, and wait for Mohith's OK before writing code.
+For your first three tasks: write your plan into a **draft PR on day 1**, and wait for Mohith's OK before writing code.
 
 ---
 
@@ -160,9 +167,10 @@ For your first three tasks: plan mode first, put the plan in a **draft PR on day
 |---|---|
 | The contract is missing a field | `// TODO(CONTRACT): need <field> for <reason>`, then ask Mohith in the PR |
 | A business rule is unclear | `// TODO(DECISION-xx): <question>`, then ask. Never guess a rule |
-| Your agent says permission denied | That's your role boundary working. Tell Mohith; don't look for another way |
-| A test fails and you don't know why | Ask your agent to explain it in simple words; if it's still unclear, ask Mohith |
-| You can't explain a line in your PR | Ask your agent to walk you through it before you mark the PR ready |
+| Your card says "⏸ Wait for Mohith" and it isn't ready | Handbook §5, "When you have to wait for Mohith": do another part, or tell Mohith on the issue |
+| You're not sure a file is yours to edit | Check the card's "Paths you may change". If it isn't listed, don't edit it; ask Mohith |
+| A test fails and you don't know why | Ask your AI assistant to explain it in simple words (give it the error and the file); if it's still unclear, ask Mohith |
+| You can't explain a line in your PR | Ask the AI to walk you through it, or rewrite it more simply, before you mark the PR ready |
 
 ---
 
@@ -182,9 +190,9 @@ For your first three tasks: plan mode first, put the plan in a **draft PR on day
 
 ---
 
-## 9. For Jaishree's agent
+## 9. For any AI helping Jaishree
 
-If you are Jaishree's agent:
+If you are an AI helping Jaishree (Claude Code or a chat assistant she pasted this into):
 - Read this file after `AGENTS.md` and `docs/roles/JAISHREE.md`.
 - Treat §3 as the source of truth for what exists and who may edit it. Treat §4 as the pattern every screen must follow.
 - Never create or change files marked **locked** or outside her task card's paths, even when it would be quicker. Say what's needed and let Jaishree ask Mohith.

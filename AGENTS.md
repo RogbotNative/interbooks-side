@@ -27,8 +27,8 @@ Full product rules: `docs/PRODUCT.md`. Architecture and conventions: `docs/ARCHI
 
 | Person | Role | Share | GitHub |
 |---|---|---|---|
-| **Mohith** | Project lead, architect, owner of the repo and of every hard-to-undo area | 70% (34 tasks) | Admin, the only ruleset bypass actor |
-| **Jaishree** | Developer intern; builds bounded screens, tests and docs on top of contracts Mohith has merged | 30% (14 tasks) | Write access; every PR needs Mohith's approval |
+| **Mohith** | Project lead, architect, owner of the repo and of every hard-to-undo area | about 70% (37 tasks) | Admin, the only ruleset bypass actor |
+| **Jaishree** | Developer intern; builds bounded screens, UI components, tests and docs on top of contracts and ready-made pieces Mohith has merged. Works from `docs/guides/beginner-handbook.md` and the step-by-step parts in her cards | about 30% (14 tasks) | Write access; every PR needs Mohith's approval |
 
 Each task in `docs/tasks/` has exactly one **Owner**. An agent only implements tasks owned by the person it is working for.
 
@@ -120,7 +120,8 @@ bookz/
     ONBOARDING.md      start here if you're new: reading order, repo map, one request end to end
     PRODUCT.md  ARCHITECTURE.md  DECISIONS.md  ROADMAP.md  WORKFLOW.md
     roles/      MOHITH.md  JAISHREE.md
-    tasks/      BKZ-01.md … BKZ-48.md
+    tasks/      BKZ-01.md … BKZ-51.md
+    guides/     beginner-handbook.md (how to do a task step by step, and use an AI assistant safely)
   .claude/
     settings.json      shared agent permissions (committed)
     settings.local.json  personal restrictions (gitignored)
@@ -150,7 +151,7 @@ Requires Node 26 LTS (`.node-version`) and `corepack enable`; the repo pins pnpm
 ## 8. Git and pull requests
 
 - Branch names: `feat/bkz-15-admin-inventory`, `fix/bkz-26-double-allocation`, `test/…`, `docs/…`, `chore/…`, `ci/…`. Use the exact branch name on the task card.
-- One task, one branch, one PR. Keep PRs to about one day of work or less.
+- One task, one branch, one PR. Keep PRs to about one day of work or less. Exception: Jaishree's cards are split into parts, with one branch and one PR per part, named `<card branch>-p<number>` (for example `feat/bkz-15-admin-inventory-p1`).
 - Squash merge only. `main` is protected. Never push to `main` and never force-push.
 - Every PR uses `.github/pull_request_template.md`, including the AI-assistance block.
 

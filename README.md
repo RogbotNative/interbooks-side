@@ -8,7 +8,7 @@ Rental platform for premium coffee table books: an admin web app, plus one Expo 
 |---|---|---|
 | An AI agent | `AGENTS.md`, then your role file in `docs/roles/` | Follow AGENTS.md §4 for every task |
 | Mohith | `AGENTS.md`, `docs/roles/MOHITH.md` | `prompts/01-mohith-first-session.md` |
-| Jaishree | **`docs/ONBOARDING.md`** (reading order + repo map), `AGENTS.md`, `docs/roles/JAISHREE.md` | `prompts/02-jaishree-first-session.md` |
+| Jaishree | **`docs/guides/beginner-handbook.md`** (how to do a task, the documents to read, using an AI assistant safely), then `docs/ONBOARDING.md`, `docs/roles/JAISHREE.md`, `AGENTS.md` | Your card's "For Jaishree: parts and steps" (`prompts/02-jaishree-first-session.md` only if you use Claude Code) |
 
 ## Repository layout
 
@@ -19,7 +19,7 @@ Rental platform for premium coffee table books: an admin web app, plus one Expo 
 | `apps/mobile` | Expo app with the Customer and Delivery personas |
 | `packages/schemas` | Zod contracts: the single source of truth for API shapes |
 | `packages/api-client` | Hooks and MSW mocks generated from the API's OpenAPI document (`pnpm gen:client`) |
-| `packages/ui` | Monochrome design system (BKZ-06) |
+| `packages/ui` | Monochrome design system (foundation BKZ-49, components BKZ-06) |
 | `packages/config` | Shared ESLint, TypeScript and Prettier presets |
 | `supabase/` | Local database stack config (`pnpm db:up`) |
 
@@ -44,6 +44,7 @@ Both files are gitignored, so they stay on your own machine.
 |---|---|
 | `AGENTS.md` | The shared rulebook every agent reads first |
 | `docs/ONBOARDING.md` | Start here if you're new: reading order, repo map, one request traced end to end |
+| `docs/guides/beginner-handbook.md` | Step-by-step how-to for Jaishree: git, running, recipes, tests, PRs, waiting for Mohith, AI safety |
 | `CLAUDE.md` | Makes Claude Code load AGENTS.md automatically |
 | `docs/roles/` | Mohith's and Jaishree's role briefs: what each owns, may edit and must never touch |
 | `docs/PRODUCT.md` | Business rules and state machines |
@@ -51,12 +52,12 @@ Both files are gitignored, so they stay on your own machine.
 | `docs/DECISIONS.md` | Open and closed decisions; agents build to the current value |
 | `docs/ROADMAP.md` | 6-week plan, gates, pace targets, fallback |
 | `docs/WORKFLOW.md` | Git, PR and review steps |
-| `docs/tasks/` | 48 task cards (BKZ-01 … BKZ-48) with owner, paths, scope and acceptance |
+| `docs/tasks/` | 51 task cards (BKZ-01 … BKZ-51) with owner, paths, scope and acceptance; Jaishree's also have step-by-step parts |
 | `.claude/settings.json` | Shared agent permissions (no secrets, no force-push, no prod migrations) |
 | `docs/setup/jaishree.settings.local.json` | Jaishree's extra path restrictions |
 | `.claude/commands/` | `/start-task`, `/pr-ready`, `/review-pr` |
 | `.github/` | CODEOWNERS, PR template, issue template |
-| `scripts/setup-github.sh` | Creates labels, milestones and all 48 issues |
+| `scripts/setup-github.sh` | Creates labels, milestones and one issue per card (51) |
 | `prompts/` | First-session prompts and the per-task prompt |
 
 ## Before the first commit (Mohith)

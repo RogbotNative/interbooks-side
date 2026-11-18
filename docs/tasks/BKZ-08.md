@@ -6,7 +6,7 @@
 | Reviewer | Agent review (/review-pr) + Mohith next-day re-read where noted |
 | Week | 1 |
 | Estimate | 3–5 days (pre-agent sizing) |
-| Waits for | 06, 07 |
+| Waits for | 49 (tokens), 07 |
 | Branch | `docs/bkz-08-screens` |
 | Labels | `owner:mohith`, `area:docs` |
 

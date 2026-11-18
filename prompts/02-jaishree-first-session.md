@@ -1,5 +1,7 @@
 # Prompt 2: Jaishree's first Claude Code session (onboarding)
 
+> **Only if you use Claude Code.** Working without it (with a general AI chat assistant, or none)? Skip this file. Start with `docs/guides/beginner-handbook.md`: §1 lists the documents to read, and §14 has the starter prompt and the files to give your AI. The one-time laptop setup below still applies.
+
 **Before the first session:** read `docs/ONBOARDING.md` yourself first. It tells you what to read, in what order, and maps every folder in the repo.
 
 **One-time setup on Jaishree's laptop:**

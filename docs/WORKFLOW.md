@@ -5,9 +5,10 @@
 ```bash
 git switch main && git pull --ff-only origin main
 git switch -c feat/bkz-15-admin-inventory      # exact name from the task card
+git switch -c feat/bkz-15-admin-inventory-p1   # Jaishree: one branch per part of her card
 ```
 
-Or, in Claude Code: `/start-task BKZ-15`.
+Or, in Claude Code: `/start-task BKZ-15`. Jaishree, without Claude Code: follow `docs/guides/beginner-handbook.md` §5 and her card's "For Jaishree: parts and steps", including its "⏸ Wait for Mohith" box.
 
 ## While working
 
@@ -23,7 +24,7 @@ git push -u origin feat/bkz-15-admin-inventory
 gh pr create --draft --fill --label owner:jaishree,area:admin,ai-assisted
 ```
 
-Or `/pr-ready`. Jaishree opens a **draft PR on day 1** with the agent's plan in the description.
+Or `/pr-ready`. Jaishree opens a **draft PR on day 1** with her plan in the description (handbook §10 shows how on the GitHub website), and ticks the AI box with the tool's name if an AI helped.
 
 ## Review
 
