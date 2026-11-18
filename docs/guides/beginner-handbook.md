@@ -40,6 +40,7 @@ You don't need to know everything before you start. Do one part at a time, follo
 | Document | When |
 |---|---|
 | `docs/DECISIONS.md` | A card or comment mentions `DECISION-xx` |
+| The design canvas, page "Designer's cut" (link in `docs/DECISIONS.md`, DECISION-16) | You build a screen or component: it shows how things should **look**. What they **do** still comes from PRODUCT.md and your card. Ask Mohith if you can't open it |
 | `docs/tasks/README.md` | You want to see all tasks, owners and what waits for what |
 | `docs/ROADMAP.md` | You want the week-by-week plan |
 
@@ -221,6 +222,7 @@ What each part means:
 - **The hook** (`useGetHealth`, or `useListTitles` and so on) comes from `@bookz/api-client`. It's generated from the contract, so the data's shape is already typed. Never call `fetch` yourself; the lint check blocks it.
 - **The four states** must always be handled: **loading** (`isPending`), **error** (`isError`), **empty** (no items), and **success** (show the data).
 - **Components:** after BKZ-06, use components from `@bookz/ui` (Button, Badge, EmptyState…) instead of plain HTML, so every screen looks the same.
+- **Look:** compare your screen with its screen in the design canvas ("Designer's cut" page). BKZ-08 links each of your cards to its design screen. Copy the look, not the behaviour: if the design and your card disagree about what a button does, your card wins.
 
 ### The test
 

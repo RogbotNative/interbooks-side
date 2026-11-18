@@ -112,7 +112,7 @@ bookz/
   packages/
     schemas/           Zod schemas + inferred types (single source of truth)
     api-client/        Typed client generated from OpenAPI + MSW mocks
-    ui/                Monochrome design system (tokens + base components)
+    ui/                Design system: tokens + base components in the "Designer's cut" look (DECISION-16)
     config/            Shared ESLint / TS / Prettier presets
   prisma/              schema.prisma, migrations, seed  (Mohith only; arrives in BKZ-09)
   supabase/            local Supabase stack config for `pnpm db:up`  (Mohith only)

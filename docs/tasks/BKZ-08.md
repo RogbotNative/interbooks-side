@@ -11,7 +11,8 @@
 | Labels | `owner:mohith`, `area:docs` |
 
 ## Read first
-- docs/PRODUCT.md §5–6
+- docs/PRODUCT.md §5–6 and DECISION-16
+- The design canvas, page **"Designer's cut"**: https://claude.ai/code/artifact/02ec5cbe-f303-4001-a697-0f32d44b9003
 - packages/ui
 
 ## Paths you may change
@@ -20,7 +21,9 @@
 - `apps/mobile/app/(prototype)/**`
 
 ## Scope
-- Coded prototypes (or Figma) of every screen in PRODUCT.md §5 using the UI kit.
+- **Customer:** map every PRODUCT.md §5 Customer screen to its Designer's cut screen. Note where behaviour differs (DECISION-16): bag → bucket list, per-book Switch → monthly full-batch swap, live rider tracking → status timeline, push → inbox, design tabs → PRODUCT §5 tabs. Design the screens the canvas lacks (onboarding, account, inbox) in the same look.
+- **Admin and Delivery:** derive every screen in PRODUCT.md §5 in the same visual language (the canvas has none).
+- Coded prototypes (or Figma) of every screen, using the UI kit. Use the name Bookz, never "Shelfie".
 - Each screen notes its states: loading, empty, error, no permission.
 
 ## Acceptance criteria

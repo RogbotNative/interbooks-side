@@ -93,7 +93,34 @@ Types: `DELIVERY`, `PICKUP`, `SWAP` (pickup then delivery, recorded separately).
 
 ## 6. UI principles
 
-Monochrome: black, white and up to two neutral greys, plus one muted accent used only for status. No gradients. One typeface family, at most three sizes per screen, generous white space. Book covers carry the colour. The Customer app has at most four bottom tabs, with the bell in the header.
+The look is the **"Designer's cut"** from the design canvas (**DECISION-16**). The canvas shows how screens should look; what they do follows this document. Admin and Delivery screens use the same visual language.
+
+**Type:** Literata (serif) for headings and display text; Hanken Grotesk for UI and body text. A small type scale, defined as tokens in BKZ-49.
+
+**Core palette** (BKZ-49 turns these into tokens, with the spacing, radii and sizes taken from the canvas):
+
+| Role | Colour |
+|---|---|
+| Forest (primary) | `#1f3d33` |
+| Ink (main text) | `#1c1a17` |
+| Cream (background) | `#fffdf9` |
+| Muted text | `#665f55` |
+| Sand (borders, dividers) | `#e5dccd` |
+| Light green (surfaces) | `#e2eae3` |
+| Amber (accent) | `#e9a23b` |
+
+**Contrast** (all text pairs must reach 4.5:1):
+
+| Pair | Ratio |
+|---|---|
+| Ink on cream | 17.1 |
+| Forest on cream, and cream on forest | 11.7 |
+| Muted on cream | 6.2 |
+| Ink on amber | 8.0 |
+
+**Amber is never used for text on cream** (only 2.1:1). Use it for fills and badges with ink text on top.
+
+**Also:** no gradients; book covers carry the colour; generous white space; tap targets at least 44 pt. The Customer app has at most four bottom tabs (§5), with the bell in the header.
 
 ## 7. Out of scope
 

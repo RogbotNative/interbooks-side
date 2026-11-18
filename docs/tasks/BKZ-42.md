@@ -60,11 +60,13 @@ This is a plain static page: HTML and CSS, no framework and no build step. Each 
    5. **iPhone:** a link to the App Store, as a placeholder.
    6. **Version history:** a small table with version, date and what's new.
    7. **Help:** the contact, as a placeholder.
-3. Use the PRODUCT §6 style:
-   - black, white and two greys
-   - one font, at most three text sizes
+3. Use the Bookz look from PRODUCT §6 (the "Designer's cut"):
+   - cream background `#fffdf9`, ink text `#1c1a17`, forest `#1f3d33` for the download button (with cream text), muted text `#665f55`
+   - Literata for headings and Hanken Grotesk for everything else, loaded from Google Fonts
+   - never amber text on cream
    - no gradients
    - buttons at least 44 px tall
+   - the app is called **Bookz**
 4. Preview it by double-clicking `index.html` to open it in your browser. Also try it at phone width: in Chrome press F12, then Ctrl + Shift + M.
 
 **Done when:** every section is there with clear placeholders, the page reads well at 360 px wide, and the text contrast is at least 4.5:1.

@@ -19,7 +19,7 @@ Rental platform for premium coffee table books: an admin web app, plus one Expo 
 | `apps/mobile` | Expo app with the Customer and Delivery personas |
 | `packages/schemas` | Zod contracts: the single source of truth for API shapes |
 | `packages/api-client` | Hooks and MSW mocks generated from the API's OpenAPI document (`pnpm gen:client`) |
-| `packages/ui` | Monochrome design system (foundation BKZ-49, components BKZ-06) |
+| `packages/ui` | Design system in the "Designer's cut" look, DECISION-16 (foundation BKZ-49, components BKZ-06) |
 | `packages/config` | Shared ESLint, TypeScript and Prettier presets |
 | `supabase/` | Local database stack config (`pnpm db:up`) |
 

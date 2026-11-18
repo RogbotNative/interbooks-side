@@ -90,7 +90,7 @@ If a screen needs a field the contract doesn't have, **do not invent it.** Use w
 
 ## Screen checklist (every screen she builds)
 
-- [ ] Uses `packages/ui` components and tokens only (monochrome, one accent for status)
+- [ ] Uses `packages/ui` components and tokens only (the "Designer's cut" look, DECISION-16), and looks like its matching design screen
 - [ ] Data comes through `packages/api-client` hooks (TanStack Query), never `fetch` directly
 - [ ] Forms validate with the shared Zod schema from `packages/schemas`
 - [ ] Loading, empty, error and success states all designed

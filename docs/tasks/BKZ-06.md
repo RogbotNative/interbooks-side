@@ -11,7 +11,8 @@
 | Labels | `owner:jaishree`, `area:ui` |
 
 ## Read first
-- docs/PRODUCT.md §6
+- docs/PRODUCT.md §6 (the "Designer's cut" look, DECISION-16)
+- The design canvas, page **"Designer's cut"**: https://claude.ai/code/artifact/02ec5cbe-f303-4001-a697-0f32d44b9003. Your components should look like the ones on those screens. If you can't open it, ask Mohith for access or a PDF.
 - docs/roles/JAISHREE.md
 - docs/guides/beginner-handbook.md §7–§9
 - `packages/ui/README.md` and the `Button` folder (both created in BKZ-49)

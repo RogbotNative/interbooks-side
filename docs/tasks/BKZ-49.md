@@ -11,7 +11,8 @@
 | Labels | `owner:mohith`, `area:ui` |
 
 ## Read first
-- docs/PRODUCT.md §6
+- docs/PRODUCT.md §6 and DECISION-16
+- The design canvas, page **"Designer's cut"**: https://claude.ai/code/artifact/02ec5cbe-f303-4001-a697-0f32d44b9003 (look and layout only; behaviour follows PRODUCT.md)
 - docs/tasks/BKZ-06.md (Jaishree builds the remaining components on this foundation)
 - docs/guides/beginner-handbook.md §7
 
@@ -22,7 +23,13 @@
 - `packages/ui/package.json`, `apps/admin/package.json`, `apps/mobile/package.json` (only if the pattern needs a dependency)
 
 ## Scope
-- **Tokens** from PRODUCT §6: black, white, two neutral greys, one muted accent for status only, one type family, three text sizes, and a spacing scale. Make them usable from Tailwind (admin) and from React Native styles (mobile).
+- **Tokens** from the canvas's Designer's cut (DECISION-16):
+  - the core palette in PRODUCT §6, plus any other colours the screens use
+  - a type scale using Literata (headings) and Hanken Grotesk (UI and body)
+  - spacing, radii and borders measured from the screens
+  - usable from Tailwind (admin) and from React Native styles (mobile)
+- **Fonts:** load Literata and Hanken Grotesk on web (Google Fonts) and on mobile (Expo font packages), with system fallbacks.
+- **Status colours:** the design's accents (amber, light green) cover Available, Reserved, Out and Damaged badges, each checked for contrast. Never amber text on cream.
 - **Component pattern:** a web version and a native version per component, sharing one props type, for example `packages/ui/src/button/Button.tsx` and `Button.native.tsx`, plus `__tests__/`. Export everything from `packages/ui/src/index.ts`.
 - **One finished reference component, `Button`:** primary and secondary variants, loading and disabled states, a tap target of at least 44 pt, and accessible names.
 - **Galleries:**
@@ -32,7 +39,8 @@
 - **`packages/ui/README.md`:** "How to add a component", the exact steps BKZ-06 follows. If the final layout differs from this card, update the steps in `docs/tasks/BKZ-06.md` to match.
 
 ## Acceptance criteria
-- [ ] Every text/background token pair used for text meets 4.5:1 contrast. A test checks it.
+- [ ] Every text/background token pair used for text meets 4.5:1 contrast, including the pairs in PRODUCT §6. A test checks it, with a negative case: amber on cream fails.
+- [ ] Button matches the Designer's cut buttons (colours, type, radius); a screenshot sits next to the design in the PR.
 - [ ] Button tests cover each state on web and native. Negative cases: a disabled or loading button does not fire `onPress` or `onClick`.
 - [ ] Both galleries render the Button. The mobile gallery is not reachable in production builds.
 - [ ] `packages/ui/README.md` steps are good enough for Jaishree to add a component without help.
