@@ -8,7 +8,7 @@
 | Mobile | Expo (React Native), Expo Router, TanStack Query, expo-secure-store, expo-image, expo-camera, expo-sqlite (offline queue). EAS development builds (Expo Go can't run the payment SDK). |
 | Admin web | React + Vite + TypeScript, TanStack Query + TanStack Table, React Hook Form + Zod, Tailwind + shadcn/ui primitives styled from `packages/ui` tokens (DECISION-02) |
 | Backend | Node.js LTS, NestJS modular monolith, Prisma, Zod (nestjs-zod), OpenAPI generated from routes |
-| Database | **Supabase Postgres** (Mumbai region) for staging/prod; local via Supabase CLI (`supabase start`). Prisma uses `DATABASE_URL` (pooled, port 6543, `?pgbouncer=true`) at runtime and `DIRECT_URL` (port 5432) for migrations (DECISION-14) |
+| Database | **Supabase Postgres** (Mumbai region) for dev, staging and prod; local via Supabase CLI (`supabase start`). Agents use only local and dev (DECISION-15). Prisma uses `DATABASE_URL` (pooled, port 6543, `?pgbouncer=true`) at runtime and `DIRECT_URL` (port 5432) for migrations (DECISION-14) |
 | Jobs | pg-boss on the same Postgres (webhook retries, announcement fan-out, CSV import commit, nightly payment reconciliation) |
 | Files | **Supabase Storage** behind a small `StorageService` interface (S3-compatible, so it can move later). Public bucket `media` (covers, banner) and `releases` (APKs); private bucket `private` (proof and inspection photos, CSV imports) served by signed URLs (10 min). Uploads via signed upload URLs issued by the API. |
 | Payments | Razorpay Subscriptions (DECISION-03) |
@@ -96,10 +96,11 @@ users · refresh_tokens · subscriber_profiles · addresses · consents · plans
 | Env | Database | Payments | Who deploys |
 |---|---|---|---|
 | local | Supabase CLI (`supabase start`, needs Docker) + seed | Razorpay test keys | each developer |
+| dev (cloud) | Shared Supabase dev project, ref `lboydcdifwywyhuntoqp` (Mumbai) | Razorpay test keys | Mohith's agent, via Prisma migrations only |
 | staging | Supabase project `bookz-staging` (Mumbai) | Razorpay test mode | CI on merge to `main` |
 | production | Supabase project `bookz-prod` (Mumbai, paid plan) | Razorpay live mode | Mohith, manual approval |
 
-Agents use **local only**.
+Agents use **local and dev only**, never staging or production (AGENTS.md §5 rule 10, DECISION-15). Connection lines for dev live only in `apps/api/.env`.
 
 ## 10. Supabase rules (DECISION-14)
 

@@ -18,6 +18,7 @@ Agents: build to the **Current value** column. If a decision is still **Pending*
 | DECISION-12 | Minimum supported app version policy | Pending (default adopted) | Block versions older than the last two releases | |
 | DECISION-13 | OTP SMS and password-reset email providers | Pending | MSG91 (DLT-registered) + Amazon SES or equivalent | Client registers DLT sender ID and templates |
 | DECISION-14 | Database and storage provider | Decided (for now) | **Supabase**: Postgres (Mumbai region) via Prisma; Supabase Storage for files. Auth stays in our NestJS API (Supabase Auth not used). Apps never talk to Supabase directly; only the API does. | May move later on client request; Prisma + an S3-compatible storage adapter keep that move cheap |
+| DECISION-15 | Which databases agents may use | Decided | **Local stack** (`pnpm db:up`) and the shared **cloud dev project**, ref `lboydcdifwywyhuntoqp` (Mumbai), for Mohith's agent and for Jaishree (and any AI helping her). Never staging or production. On dev: schema changes only via Prisma migrations from Mohith's agent; destructive commands only with Mohith's OK; Jaishree only runs the API; CI and tests never use it. | Connection lines live only in `apps/api/.env` (gitignored, unreadable by agents) and are shared privately. Rules in AGENTS.md §5 rule 10 |
 
 ## Change history
 
@@ -25,3 +26,4 @@ Agents: build to the **Current value** column. If a decision is still **Pending*
 |---|---|---|---|
 | 2026-11-17 | all | Log created with the defaults from the roadmap | Mohith |
 | 2026-11-17 | DECISION-14 | Supabase chosen for database and storage | Mohith |
+| 2026-11-18 | DECISION-15 | Agents may use the cloud dev project as well as the local stack; AGENTS.md rule 10 amended. Reason: shared, always-on dev database for both developers | Mohith |

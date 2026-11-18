@@ -76,8 +76,19 @@ Your role file defines what you may edit, what you must never touch, and how you
 6. **Copy status follows the state machine** in `docs/PRODUCT.md` §4. Reject any other transition.
 7. **Notifications are in-app only.** Never add push, SMS or email sending, except the auth-only OTP and password-reset channels already designed.
 8. **Persona gating is by role from the auth token.** A subscriber never sees agent screens, and an agent never sees subscriber screens. The API enforces the same rule.
-9. **Never read, print or commit secrets.** No `.env` contents in code, logs, tests, commits or chat. Use `.env.example` for variable names only.
-10. **Never connect to staging or production databases** (including the Supabase cloud projects). Agents work only against the local Supabase stack (`supabase start`) and the seed data. Apps never call Supabase directly; only the API does (DECISION-14).
+9. **Never read, print or commit secrets.** No `.env` contents in code, logs, tests, commits or chat. Use `.env.example` for variable names only. Real values live only in `.env` or `.env.local`; never invent other `.env.*` file names.
+10. **Never connect to staging or production databases.** Agents may use only two databases (DECISION-15):
+    - the local Supabase stack (`pnpm db:up`) with seed data, and
+    - the shared cloud **dev** project, ref `lboydcdifwywyhuntoqp` (Mumbai), through `apps/api/.env`, which agents never read.
+
+    On the dev project:
+    - Schema changes go only through Prisma migrations from Mohith's agent, never the Supabase dashboard (DECISION-14).
+    - No destructive command (reset, drop, truncate, mass delete) without Mohith's OK in chat.
+    - Jaishree (and any AI helping her) only runs the API against it.
+    - It's shared, so only one session changes the schema at a time.
+    - CI and automated tests never use it.
+
+    If anything shows a database host or project ref other than these two, stop and tell the human. Apps never call Supabase directly; only the API does (DECISION-14).
 11. **Never edit `prisma/` migrations, `.github/workflows/`, signing keys or release config unless the task card explicitly says so** (and only for Mohith's agent).
 12. **Unresolved business rule?** Do not invent one. Add `// TODO(DECISION-xx): <question>`, list it in the PR, and tell the human.
 13. **Tests are part of the task.** Every permission rule and validation rule gets a negative test: wrong role, bad input, out-of-range values.
