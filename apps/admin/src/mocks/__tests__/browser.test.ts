@@ -1,4 +1,5 @@
 import { handlers } from '@bookz/api-client/mocks';
+import type * as Mocks from '@bookz/api-client/mocks';
 import { describe, expect, it, vi } from 'vitest';
 import { fakeAuthAdapter, staff } from '../../test/fakeAuthAdapter';
 import { followSignIns, startWorker } from '../browser';
@@ -14,7 +15,7 @@ const { workerHandlers, start, setDemoRole } = vi.hoisted(() => ({
 }));
 // The real mocks, except the role setter, so the test can see what followSignIns tells them.
 vi.mock('@bookz/api-client/mocks', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@bookz/api-client/mocks')>()),
+  ...(await importOriginal<typeof Mocks>()),
   setDemoRole,
 }));
 vi.mock('msw/browser', () => ({
