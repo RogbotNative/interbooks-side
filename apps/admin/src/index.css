@@ -1,4 +1,14 @@
 @import 'tailwindcss';
+/* The Designer's cut tokens (DECISION-16). Only token classes exist: bg-forest, text-ink… */
+@import '@bookz/ui/theme.css';
 
-/* Let Tailwind see class names used inside the shared UI kit (BKZ-06). */
+/* Let Tailwind see class names used inside the shared UI kit. */
 @source '../../../packages/ui/src';
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+}

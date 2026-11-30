@@ -1,19 +1,23 @@
-import { useGetHealth } from '@bookz/api-client';
+import type { RouterProviderProps } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
+import { AdminQueryProvider } from './lib/AdminQueryProvider';
+import type { AuthAdapter } from './lib/auth/adapter';
+import { SessionProvider } from './lib/auth/SessionProvider';
 
-/** Placeholder home until the admin shell (BKZ-14). Shows whether the API is reachable. */
-export function App() {
-  const health = useGetHealth({ query: { retry: false } });
+export interface AppProps {
+  /** Built once outside React: createBrowserRouter(buildRoutes(adminRoutes)) in main.tsx. */
+  router: RouterProviderProps['router'];
+  /** How people sign in: createAuthAdapter() in main.tsx, a fake in tests. */
+  adapter: AuthAdapter;
+}
 
-  let apiStatus = 'Checking the API…';
-  if (health.isSuccess) apiStatus = `API: ${health.data.status} (${health.data.version})`;
-  if (health.isError) apiStatus = 'API unreachable';
-
+/** The admin app: session, then data fetching tied to it, then the routes. */
+export function App({ router, adapter }: AppProps) {
   return (
-    <main className="min-h-screen bg-white p-8 text-black">
-      <h1 className="text-2xl font-semibold">Bookz Admin</h1>
-      <p role="status" className="mt-4 text-base">
-        {apiStatus}
-      </p>
-    </main>
+    <SessionProvider adapter={adapter}>
+      <AdminQueryProvider>
+        <RouterProvider router={router} />
+      </AdminQueryProvider>
+    </SessionProvider>
   );
 }

@@ -18,7 +18,8 @@
     "@bookz/ui": "workspace:*",
     "@tanstack/react-query": "^5.107.0",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "react-router": "8.5.3"
   },
   "devDependencies": {
     "@bookz/config": "workspace:*",
