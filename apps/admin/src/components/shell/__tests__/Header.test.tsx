@@ -1,9 +1,44 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { staff, superAdmin } from '../../../test/fakeAuthAdapter';
 import { renderAdmin, signInWith } from '../../../test/renderAdmin';
 
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
+
 describe('Header', () => {
+  describe('"Mock data" badge', () => {
+    it('shows beside the page title in mock mode', async () => {
+      vi.stubEnv('DEV', true);
+      vi.stubEnv('VITE_USE_MOCKS', 'true');
+      renderAdmin({ path: '/inventory', restored: staff });
+
+      const header = await screen.findByRole('banner');
+      expect(within(header).getByText('Mock data')).toHaveClass('bg-amber-soft', 'text-ink');
+    });
+
+    it('stays hidden when mock mode is off', async () => {
+      vi.stubEnv('DEV', true);
+      vi.stubEnv('VITE_USE_MOCKS', undefined);
+      renderAdmin({ path: '/inventory', restored: staff });
+
+      const header = await screen.findByRole('banner');
+      expect(within(header).getByText(staff.name)).toBeInTheDocument();
+      expect(within(header).queryByText('Mock data')).not.toBeInTheDocument();
+    });
+
+    it('never shows in a production build, even with the flag', async () => {
+      vi.stubEnv('DEV', false);
+      vi.stubEnv('VITE_USE_MOCKS', 'true');
+      renderAdmin({ path: '/inventory', restored: staff });
+
+      const header = await screen.findByRole('banner');
+      expect(within(header).getByText(staff.name)).toBeInTheDocument();
+      expect(within(header).queryByText('Mock data')).not.toBeInTheDocument();
+    });
+  });
+
   it('shows the page title, who is signed in and their role', async () => {
     renderAdmin({ path: '/inventory', restored: superAdmin });
 

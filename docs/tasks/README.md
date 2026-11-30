@@ -53,5 +53,6 @@
 | [BKZ-49](BKZ-49.md) | UI kit foundation: tokens, component pattern, galleries | 1 | Mohith | 1–1.5 | 04 |
 | [BKZ-50](BKZ-50.md) | Admin image upload widget (title images, inspection photos) | 2 | Mohith | 1–1.5 | 09 contract, 14 |
 | [BKZ-51](BKZ-51.md) | Inbox polling and unread badge hooks (mobile) | 5 | Mohith | 0.5–1 | 17, 34 contract |
+| [BKZ-52](BKZ-52.md) | Admin mock mode: every page on the contract's mocks, no API needed | 2 | Mohith | 0.5 | 14 |
 
 Jaishree's cards each have a "For Jaishree: parts and steps" section with a ⏸ "Wait for Mohith" box. See `docs/guides/beginner-handbook.md`.

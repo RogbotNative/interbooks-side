@@ -6,13 +6,13 @@ import './index.css';
 import { initApi } from './lib/api';
 import { createAuthAdapter } from './lib/auth/createAuthAdapter';
 import { loadWebFonts } from './lib/fonts';
+import { startMockMode } from './mocks/startMockMode';
 import { adminRoutes } from './router/registry';
 import { buildRoutes } from './router/routes';
 
 initApi();
 loadWebFonts();
 
-const router = createBrowserRouter(buildRoutes(adminRoutes));
 const adapter = createAuthAdapter();
 
 const root = document.getElementById('root');
@@ -20,8 +20,19 @@ if (!root) {
   throw new Error('index.html is missing the #root element');
 }
 
-createRoot(root).render(
-  <StrictMode>
-    <App router={router} adapter={adapter} />
-  </StrictMode>,
+// Mock mode (dev only) must answer before the first API call. The router is created afterwards
+// too, because creating it runs the first page's loaders straight away.
+startMockMode().then(
+  () => {
+    const router = createBrowserRouter(buildRoutes(adminRoutes));
+    createRoot(root).render(
+      <StrictMode>
+        <App router={router} adapter={adapter} />
+      </StrictMode>,
+    );
+  },
+  (error: unknown) => {
+    console.error('Mock mode could not start, so the admin app did not load.', error);
+    root.textContent = 'Mock mode could not start. See the browser console for the reason.';
+  },
 );

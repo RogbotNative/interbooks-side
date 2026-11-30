@@ -120,7 +120,7 @@ Three rules you will meet in review:
 - **Never write your own API types.** If a field you need is missing, add `// TODO(CONTRACT): need <field> for <reason>` and ask Mohith in the PR.
 - **Never edit generated files.** Mohith regenerates them.
 
-The apps don't switch between mocks and the real API yet (`VITE_USE_MOCKS` / `EXPO_PUBLIC_USE_MOCKS`); the admin and mobile shells add that in BKZ-14 and BKZ-17. Until then, use the mocks in tests, like `App.test.tsx` does.
+The admin app can run entirely on the mocks: `pnpm --filter admin dev:mock` (or `VITE_USE_MOCKS=true`) serves every `/v1` call from them in the browser, with no API running, and shows a "Mock data" badge (BKZ-52). The mobile app adds the same switch, `EXPO_PUBLIC_USE_MOCKS`, in BKZ-17. Tests always use the mocks, like `App.test.tsx` does.
 
 ---
 

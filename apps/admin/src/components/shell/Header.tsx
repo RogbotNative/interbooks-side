@@ -1,6 +1,8 @@
 import { Button } from '@bookz/ui';
 import { roleLabels, type AdminRole } from '../../lib/auth/roles';
 import { useSession } from '../../lib/auth/session';
+import { isMockMode } from '../../mocks/mockMode';
+import { MockDataBadge } from './MockDataBadge';
 
 /** Role badges use the UI kit's status tones: success for Super Admin, neutral for Staff. */
 const roleBadgeClass: Record<AdminRole, string> = {
@@ -8,13 +10,20 @@ const roleBadgeClass: Record<AdminRole, string> = {
   STAFF: 'bg-sand-soft text-ink',
 };
 
-/** The bar above every admin page: the page title, who is signed in, and Sign out. */
+/**
+ * The bar above every admin page: the page title (with a "Mock data" badge in mock mode), who is
+ * signed in, and Sign out.
+ */
 export function Header({ title }: { title: string | null }) {
   const { user, signOut } = useSession();
 
   return (
     <header className="flex min-h-18 items-center justify-between gap-6 border-b border-sand bg-surface px-8 py-3">
-      <h1 className="font-serif text-heading text-ink">{title ?? 'Bookz Admin'}</h1>
+      <div className="flex items-center gap-3">
+        <h1 className="font-serif text-heading text-ink">{title ?? 'Bookz Admin'}</h1>
+        {/* The inline DEV check lets a production build drop the badge entirely. */}
+        {import.meta.env.DEV && isMockMode() ? <MockDataBadge /> : null}
+      </div>
 
       {user ? (
         <div className="flex items-center gap-4">
