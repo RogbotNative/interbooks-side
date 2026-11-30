@@ -180,10 +180,7 @@ export class CatalogueContract {
   })
   @ZodResponse({ status: 200, description: 'The copy in its new status', type: CopyDto })
   @ApiErrors(400, 404, 409)
-  changeCopyStatus(
-    @IdParam('copyId') _copyId: string,
-    @Body() _body: CopyStatusChangeDto,
-  ): Copy {
+  changeCopyStatus(@IdParam('copyId') _copyId: string, @Body() _body: CopyStatusChangeDto): Copy {
     return notImplemented('BKZ-12');
   }
 

@@ -50,7 +50,10 @@ function validationError(error: z.ZodError): Response {
   });
 }
 
-export async function readBody<S extends z.ZodType>(request: Request, schema: S): Promise<z.infer<S>> {
+export async function readBody<S extends z.ZodType>(
+  request: Request,
+  schema: S,
+): Promise<z.infer<S>> {
   const text = await request.text();
   let value: unknown = {};
   if (text.trim() !== '') {

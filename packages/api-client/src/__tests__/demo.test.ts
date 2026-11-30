@@ -85,7 +85,9 @@ describe('demo data', () => {
 
   it('never gives a subscriber two open batches (BR-03)', () => {
     for (const s of db.subscribers) {
-      const open = db.batches.filter((b) => b.subscriberId === s.id && OPEN_BATCH_STATUSES.includes(b.status));
+      const open = db.batches.filter(
+        (b) => b.subscriberId === s.id && OPEN_BATCH_STATUSES.includes(b.status),
+      );
       expect(open.length).toBeLessThanOrEqual(1);
     }
   });
@@ -115,7 +117,11 @@ describe('demo data', () => {
   it('stores money as integer paise only', () => {
     const amounts = [
       ...db.plans.flatMap((p) => [p.monthlyFeePaise, p.depositPaise]),
-      ...db.payments.flatMap((p) => [p.amountPaise, p.refundedPaise, ...p.refunds.map((r) => r.amountPaise)]),
+      ...db.payments.flatMap((p) => [
+        p.amountPaise,
+        p.refundedPaise,
+        ...p.refunds.map((r) => r.amountPaise),
+      ]),
     ];
     for (const amount of amounts) expect(PaiseSchema.safeParse(amount).success).toBe(true);
   });
@@ -166,7 +172,10 @@ describe('demo responses match the contract', () => {
   it('answers bad input with VALIDATION_FAILED in the error envelope', async () => {
     const res = await fetch(`${BASE}/v1/admin/titles?limit=500`);
     expect(res.status).toBe(400);
-    expect(await res.json()).toMatchObject({ code: 'VALIDATION_FAILED', message: expect.any(String) });
+    expect(await res.json()).toMatchObject({
+      code: 'VALIDATION_FAILED',
+      message: expect.any(String),
+    });
   });
 });
 
@@ -211,7 +220,10 @@ describe('money stays with Super Admin (PRODUCT.md §2)', () => {
   });
 
   it('refuses Staff the payments list and the payments export', async () => {
-    expect(await failure(listPayments({}, asStaff))).toMatchObject({ status: 403, code: 'FORBIDDEN' });
+    expect(await failure(listPayments({}, asStaff))).toMatchObject({
+      status: 403,
+      code: 'FORBIDDEN',
+    });
     expect(await failure(exportPayments({}, asStaff))).toMatchObject({ status: 403 });
   });
 
@@ -230,7 +242,9 @@ describe('allocation (hard rule 5, BR-01..03)', () => {
   function queuedList() {
     return db.bucketLists.find((l) => {
       const s = db.subscribers.find((x) => x.id === l.subscriberId)!;
-      const open = db.batches.some((b) => b.subscriberId === s.id && OPEN_BATCH_STATUSES.includes(b.status));
+      const open = db.batches.some(
+        (b) => b.subscriberId === s.id && OPEN_BATCH_STATUSES.includes(b.status),
+      );
       return l.status === 'SUBMITTED' && !open && s.subscription?.status === 'ACTIVE';
     })!;
   }
@@ -239,7 +253,11 @@ describe('allocation (hard rule 5, BR-01..03)', () => {
     const list = queuedList();
     const proposal = await getAllocationProposal(list.id);
     expect(proposal.proposedCopyIds.length).toBeGreaterThan(0);
-    const batch = await confirmAllocation({ bucketListId: list.id, copyIds: proposal.proposedCopyIds, allowShort: true });
+    const batch = await confirmAllocation({
+      bucketListId: list.id,
+      copyIds: proposal.proposedCopyIds,
+      allowShort: true,
+    });
     expect(batch.status).toBe('CONFIRMED');
     for (const item of batch.items) expect(item.copyStatus).toBe('RESERVED');
   });
@@ -247,15 +265,27 @@ describe('allocation (hard rule 5, BR-01..03)', () => {
   it('refuses a second open batch (OPEN_BATCH_EXISTS)', async () => {
     const list = queuedList();
     const proposal = await getAllocationProposal(list.id);
-    await confirmAllocation({ bucketListId: list.id, copyIds: proposal.proposedCopyIds, allowShort: true });
-    const again = await failure(confirmAllocation({ bucketListId: list.id, copyIds: proposal.proposedCopyIds, allowShort: true }));
+    await confirmAllocation({
+      bucketListId: list.id,
+      copyIds: proposal.proposedCopyIds,
+      allowShort: true,
+    });
+    const again = await failure(
+      confirmAllocation({
+        bucketListId: list.id,
+        copyIds: proposal.proposedCopyIds,
+        allowShort: true,
+      }),
+    );
     expect(again).toMatchObject({ status: 409, code: 'OPEN_BATCH_EXISTS' });
   });
 
   it('refuses copies that are no longer AVAILABLE (COPY_NOT_AVAILABLE)', async () => {
     const list = queuedList();
     const reserved = db.copies.find((c) => c.status === 'RESERVED')!;
-    const error = await failure(confirmAllocation({ bucketListId: list.id, copyIds: [reserved.id], allowShort: true }));
+    const error = await failure(
+      confirmAllocation({ bucketListId: list.id, copyIds: [reserved.id], allowShort: true }),
+    );
     expect(error).toMatchObject({ status: 409, code: 'COPY_NOT_AVAILABLE' });
   });
 
@@ -264,24 +294,40 @@ describe('allocation (hard rule 5, BR-01..03)', () => {
     const s = db.subscribers.find((x) => x.id === list.subscriberId)!;
     const n = db.plans.find((p) => p.id === s.subscription!.planId)!.booksPerBatch;
     if (n === 10) return; // 11 copies is already refused by the schema (max 10).
-    const copies = db.copies.filter((c) => c.status === 'AVAILABLE').slice(0, n + 1).map((c) => c.id);
-    const error = await failure(confirmAllocation({ bucketListId: list.id, copyIds: copies, allowShort: false }));
+    const copies = db.copies
+      .filter((c) => c.status === 'AVAILABLE')
+      .slice(0, n + 1)
+      .map((c) => c.id);
+    const error = await failure(
+      confirmAllocation({ bucketListId: list.id, copyIds: copies, allowShort: false }),
+    );
     expect(error).toMatchObject({ status: 409, code: 'BATCH_TOO_LARGE' });
   });
 
   it('refuses a short batch unless allowShort is set', async () => {
     const list = queuedList();
     const proposal = await getAllocationProposal(list.id);
-    const error = await failure(confirmAllocation({ bucketListId: list.id, copyIds: proposal.proposedCopyIds.slice(0, 1), allowShort: false }));
+    const error = await failure(
+      confirmAllocation({
+        bucketListId: list.id,
+        copyIds: proposal.proposedCopyIds.slice(0, 1),
+        allowShort: false,
+      }),
+    );
     expect(error).toMatchObject({ status: 400, code: 'VALIDATION_FAILED' });
   });
 
   it('cancels only a CONFIRMED batch, and frees its copies', async () => {
     const delivered = db.batches.find((b) => b.status === 'DELIVERED')!;
-    expect(await failure(cancelBatch(delivered.id, { reason: 'Changed mind' }))).toMatchObject({ status: 409, code: 'ILLEGAL_TRANSITION' });
+    expect(await failure(cancelBatch(delivered.id, { reason: 'Changed mind' }))).toMatchObject({
+      status: 409,
+      code: 'ILLEGAL_TRANSITION',
+    });
 
     const confirmed = db.batches.find(
-      (b) => b.status === 'CONFIRMED' && !db.tasks.some((t) => t.deliveryBatchId === b.id && t.startedAt !== null),
+      (b) =>
+        b.status === 'CONFIRMED' &&
+        !db.tasks.some((t) => t.deliveryBatchId === b.id && t.startedAt !== null),
     )!;
     const result = await cancelBatch(confirmed.id, { reason: 'Subscriber asked to wait' });
     expect(result.status).toBe('CANCELLED');
@@ -292,7 +338,9 @@ describe('allocation (hard rule 5, BR-01..03)', () => {
 describe('copies and titles', () => {
   it('refuses a manual move that isn’t repair, retire or write-off', async () => {
     const reserved = db.copies.find((c) => c.status === 'RESERVED')!;
-    const error = await failure(changeCopyStatus(reserved.id, { to: 'RETIRED', note: 'Lost in the van' }));
+    const error = await failure(
+      changeCopyStatus(reserved.id, { to: 'RETIRED', note: 'Lost in the van' }),
+    );
     expect(error).toMatchObject({ status: 409, code: 'ILLEGAL_TRANSITION' });
   });
 
@@ -300,7 +348,11 @@ describe('copies and titles', () => {
     const damaged = db.copies.find((c) => c.status === 'DAMAGED')!;
     const result = await changeCopyStatus(damaged.id, { to: 'AVAILABLE', note: 'Spine re-glued' });
     expect(result.status).toBe('AVAILABLE');
-    expect(damaged.history.at(-1)).toMatchObject({ from: 'DAMAGED', to: 'AVAILABLE', note: 'Spine re-glued' });
+    expect(damaged.history.at(-1)).toMatchObject({
+      from: 'DAMAGED',
+      to: 'AVAILABLE',
+      note: 'Spine re-glued',
+    });
   });
 
   it('won’t archive a title with copies out (TITLE_HAS_COPIES_OUT)', async () => {
@@ -326,7 +378,9 @@ describe('return inspection', () => {
   });
 
   it('maps outcomes to copy statuses and closes the batch when every copy is done', async () => {
-    const batch = db.batches.find((b) => b.status === 'RETURNED' && Object.keys(b.inspections).length === 0)!;
+    const batch = db.batches.find(
+      (b) => b.status === 'RETURNED' && Object.keys(b.inspections).length === 0,
+    )!;
     const [first, second, ...rest] = batch.copyIds;
     await recordInspection(batch.id, first!, { outcome: 'DAMAGED', note: 'Torn jacket' });
     await recordInspection(batch.id, second!, { outcome: 'MISSING', note: 'Not in the bag' });
@@ -343,7 +397,9 @@ describe('return inspection', () => {
     const batch = db.batches.find((b) => b.status === 'RETURNED')!;
     const copyId = batch.copyIds[batch.copyIds.length - 1]!;
     await recordInspection(batch.id, copyId, { outcome: 'GOOD' });
-    expect(await failure(recordInspection(batch.id, copyId, { outcome: 'GOOD' }))).toMatchObject({ status: 409 });
+    expect(await failure(recordInspection(batch.id, copyId, { outcome: 'GOOD' }))).toMatchObject({
+      status: 409,
+    });
   });
 });
 

@@ -36,7 +36,12 @@ import { category, copy, copyCounts, copyDetail, tag, title, titleSummary } from
 
 const API = '*/v1/admin';
 
-function imagesFrom(db: DemoStore, name: string, images: { fileKey: string; alt?: string }[] | undefined, current: TitleRec['images']) {
+function imagesFrom(
+  db: DemoStore,
+  name: string,
+  images: { fileKey: string; alt?: string }[] | undefined,
+  current: TitleRec['images'],
+) {
   if (images === undefined) return current;
   return images.map((image) => ({
     fileKey: image.fileKey,
@@ -51,7 +56,8 @@ function checkRefs(db: DemoStore, categoryIds?: string[], tagIds?: string[]) {
     ...(categoryIds ?? []).filter((id) => !db.categories.some((c) => c.id === id)),
     ...(tagIds ?? []).filter((id) => !db.tags.some((t) => t.id === id)),
   ];
-  if (unknown.length > 0) fail(apiError(404, 'NOT_FOUND', 'Unknown category or tag.', { ids: unknown }));
+  if (unknown.length > 0)
+    fail(apiError(404, 'NOT_FOUND', 'Unknown category or tag.', { ids: unknown }));
 }
 
 export const catalogueHandlers = [
@@ -83,7 +89,10 @@ export const catalogueHandlers = [
       requireRole(request, ADMIN_ROLES);
       const body = await readBody(request, TitleCreateSchema);
       checkRefs(db, body.categoryIds, body.tagIds);
-      if (body.isbn13 && db.titles.some((t) => t.isbn13 === body.isbn13 && t.edition === (body.edition ?? null))) {
+      if (
+        body.isbn13 &&
+        db.titles.some((t) => t.isbn13 === body.isbn13 && t.edition === (body.edition ?? null))
+      ) {
         return apiError(409, 'DUPLICATE_ISBN', 'A title with this ISBN and edition exists.');
       }
       const now = new Date().toISOString();
@@ -106,7 +115,12 @@ export const catalogueHandlers = [
         updatedAt: now,
       };
       db.titles.push(record);
-      recordAudit(db, request, { action: 'title.create', entityType: 'TITLE', entityId: record.id, summary: `Added ${record.name}` });
+      recordAudit(db, request, {
+        action: 'title.create',
+        entityType: 'TITLE',
+        entityId: record.id,
+        summary: `Added ${record.name}`,
+      });
       return json(title(db, record), 201);
     }),
   ),
@@ -115,7 +129,15 @@ export const catalogueHandlers = [
     `${API}/titles/:titleId`,
     handle<{ titleId: string }>(({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      return json(title(db, found(db.titles.find((t) => t.id === params.titleId), 'title')));
+      return json(
+        title(
+          db,
+          found(
+            db.titles.find((t) => t.id === params.titleId),
+            'title',
+          ),
+        ),
+      );
     }),
   ),
 
@@ -123,7 +145,10 @@ export const catalogueHandlers = [
     `${API}/titles/:titleId`,
     handle<{ titleId: string }>(async ({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      const record = found(db.titles.find((t) => t.id === params.titleId), 'title');
+      const record = found(
+        db.titles.find((t) => t.id === params.titleId),
+        'title',
+      );
       const body = await readBody(request, TitleUpdateSchema);
       checkRefs(db, body.categoryIds, body.tagIds);
       const before = { name: record.name, publisher: record.publisher };
@@ -142,7 +167,14 @@ export const catalogueHandlers = [
       });
       record.images = imagesFrom(db, record.name, body.images, record.images);
       record.updatedAt = new Date().toISOString();
-      recordAudit(db, request, { action: 'title.update', entityType: 'TITLE', entityId: record.id, summary: `Edited ${record.name}`, before, after: { name: record.name, publisher: record.publisher } });
+      recordAudit(db, request, {
+        action: 'title.update',
+        entityType: 'TITLE',
+        entityId: record.id,
+        summary: `Edited ${record.name}`,
+        before,
+        after: { name: record.name, publisher: record.publisher },
+      });
       return json(title(db, record));
     }),
   ),
@@ -151,15 +183,28 @@ export const catalogueHandlers = [
     `${API}/titles/:titleId/archive`,
     handle<{ titleId: string }>(({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      const record = found(db.titles.find((t) => t.id === params.titleId), 'title');
+      const record = found(
+        db.titles.find((t) => t.id === params.titleId),
+        'title',
+      );
       if (record.status === 'ARCHIVED') return illegal('This title is already archived.');
       const counts = copyCounts(db, record.id);
       if (counts.reserved + counts.outWithSubscriber + counts.inInspection > 0) {
-        return apiError(409, 'TITLE_HAS_COPIES_OUT', 'Copies of this title are still reserved or out.', { ...counts });
+        return apiError(
+          409,
+          'TITLE_HAS_COPIES_OUT',
+          'Copies of this title are still reserved or out.',
+          { ...counts },
+        );
       }
       record.status = 'ARCHIVED';
       record.updatedAt = new Date().toISOString();
-      recordAudit(db, request, { action: 'title.archive', entityType: 'TITLE', entityId: record.id, summary: `Archived ${record.name}` });
+      recordAudit(db, request, {
+        action: 'title.archive',
+        entityType: 'TITLE',
+        entityId: record.id,
+        summary: `Archived ${record.name}`,
+      });
       return json(title(db, record));
     }),
   ),
@@ -168,11 +213,19 @@ export const catalogueHandlers = [
     `${API}/titles/:titleId/restore`,
     handle<{ titleId: string }>(({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      const record = found(db.titles.find((t) => t.id === params.titleId), 'title');
+      const record = found(
+        db.titles.find((t) => t.id === params.titleId),
+        'title',
+      );
       if (record.status === 'ACTIVE') return illegal('This title is not archived.');
       record.status = 'ACTIVE';
       record.updatedAt = new Date().toISOString();
-      recordAudit(db, request, { action: 'title.restore', entityType: 'TITLE', entityId: record.id, summary: `Restored ${record.name}` });
+      recordAudit(db, request, {
+        action: 'title.restore',
+        entityType: 'TITLE',
+        entityId: record.id,
+        summary: `Restored ${record.name}`,
+      });
       return json(title(db, record));
     }),
   ),
@@ -181,7 +234,10 @@ export const catalogueHandlers = [
     `${API}/titles/:titleId/copies`,
     handle<{ titleId: string }>(async ({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      const record = found(db.titles.find((t) => t.id === params.titleId), 'title');
+      const record = found(
+        db.titles.find((t) => t.id === params.titleId),
+        'title',
+      );
       if (record.status === 'ARCHIVED') return illegal('Restore the title before adding copies.');
       const body = await readBody(request, AddCopiesSchema);
       const now = new Date().toISOString();
@@ -197,12 +253,25 @@ export const catalogueHandlers = [
           notes: body.notes ?? null,
           batchId: null,
           updatedAt: now,
-          history: [{ at: now, from: null, to: 'AVAILABLE' as const, note: 'Added to stock', actorName: by }],
+          history: [
+            {
+              at: now,
+              from: null,
+              to: 'AVAILABLE' as const,
+              note: 'Added to stock',
+              actorName: by,
+            },
+          ],
         };
         db.copies.push(c);
         return c;
       });
-      recordAudit(db, request, { action: 'copy.create', entityType: 'TITLE', entityId: record.id, summary: `Added ${added.length} copies of ${record.name} (${added[0]!.code}…)` });
+      recordAudit(db, request, {
+        action: 'copy.create',
+        entityType: 'TITLE',
+        entityId: record.id,
+        summary: `Added ${added.length} copies of ${record.name} (${added[0]!.code}…)`,
+      });
       return json({ items: added.map((c) => copy(db, c)) }, 201);
     }),
   ),
@@ -228,7 +297,15 @@ export const catalogueHandlers = [
     `${API}/copies/:copyId`,
     handle<{ copyId: string }>(({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      return json(copyDetail(db, found(db.copies.find((c) => c.id === params.copyId), 'copy')));
+      return json(
+        copyDetail(
+          db,
+          found(
+            db.copies.find((c) => c.id === params.copyId),
+            'copy',
+          ),
+        ),
+      );
     }),
   ),
 
@@ -236,12 +313,21 @@ export const catalogueHandlers = [
     `${API}/copies/:copyId`,
     handle<{ copyId: string }>(async ({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      const record = found(db.copies.find((c) => c.id === params.copyId), 'copy');
+      const record = found(
+        db.copies.find((c) => c.id === params.copyId),
+        'copy',
+      );
       const body = await readBody(request, CopyUpdateSchema);
       if (body.condition !== undefined) record.condition = body.condition;
       if (body.notes !== undefined) record.notes = body.notes;
       record.updatedAt = new Date().toISOString();
-      recordAudit(db, request, { action: 'copy.update', entityType: 'COPY', entityId: record.id, summary: `Updated ${record.code}`, after: { ...body } });
+      recordAudit(db, request, {
+        action: 'copy.update',
+        entityType: 'COPY',
+        entityId: record.id,
+        summary: `Updated ${record.code}`,
+        after: { ...body },
+      });
       return json(copy(db, record));
     }),
   ),
@@ -250,14 +336,33 @@ export const catalogueHandlers = [
     `${API}/copies/:copyId/status`,
     handle<{ copyId: string }>(async ({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      const record = found(db.copies.find((c) => c.id === params.copyId), 'copy');
+      const record = found(
+        db.copies.find((c) => c.id === params.copyId),
+        'copy',
+      );
       const body = await readBody(request, CopyStatusChangeSchema);
       if (!canTransition(MANUAL_COPY_TRANSITIONS, record.status, body.to)) {
-        return illegal(`A ${record.status} copy can't be moved to ${body.to} by hand.`, { from: record.status, to: body.to });
+        return illegal(`A ${record.status} copy can't be moved to ${body.to} by hand.`, {
+          from: record.status,
+          to: body.to,
+        });
       }
       const now = new Date().toISOString();
-      record.history.push({ at: now, from: record.status, to: body.to, note: body.note, actorName: actorName(db, request) });
-      recordAudit(db, request, { action: body.to === 'RETIRED' ? 'copy.retire' : 'copy.repair', entityType: 'COPY', entityId: record.id, summary: `${record.code}: ${body.note}`, before: { status: record.status }, after: { status: body.to } });
+      record.history.push({
+        at: now,
+        from: record.status,
+        to: body.to,
+        note: body.note,
+        actorName: actorName(db, request),
+      });
+      recordAudit(db, request, {
+        action: body.to === 'RETIRED' ? 'copy.retire' : 'copy.repair',
+        entityType: 'COPY',
+        entityId: record.id,
+        summary: `${record.code}: ${body.note}`,
+        before: { status: record.status },
+        after: { status: body.to },
+      });
       record.status = body.to;
       record.updatedAt = now;
       return json(copy(db, record));
@@ -269,7 +374,11 @@ export const catalogueHandlers = [
     `${API}/categories`,
     handle(({ request, db }) => {
       requireRole(request, ADMIN_ROLES);
-      return json({ items: [...db.categories].sort((a, b) => a.name.localeCompare(b.name)).map((c) => category(db, c)) });
+      return json({
+        items: [...db.categories]
+          .sort((a, b) => a.name.localeCompare(b.name))
+          .map((c) => category(db, c)),
+      });
     }),
   ),
 
@@ -283,7 +392,12 @@ export const catalogueHandlers = [
       }
       const record = { id: db.rng.string.uuid(), name: body.name, slug: slugify(body.name) };
       db.categories.push(record);
-      recordAudit(db, request, { action: 'category.create', entityType: 'CATEGORY', entityId: record.id, summary: `Added category ${record.name}` });
+      recordAudit(db, request, {
+        action: 'category.create',
+        entityType: 'CATEGORY',
+        entityId: record.id,
+        summary: `Added category ${record.name}`,
+      });
       return json(category(db, record), 201);
     }),
   ),
@@ -292,7 +406,10 @@ export const catalogueHandlers = [
     `${API}/categories/:categoryId`,
     handle<{ categoryId: string }>(async ({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      const record = found(db.categories.find((c) => c.id === params.categoryId), 'category');
+      const record = found(
+        db.categories.find((c) => c.id === params.categoryId),
+        'category',
+      );
       const body = await readBody(request, CategoryInputSchema);
       record.name = body.name;
       record.slug = slugify(body.name);
@@ -304,7 +421,10 @@ export const catalogueHandlers = [
     `${API}/categories/:categoryId`,
     handle<{ categoryId: string }>(({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      const record = found(db.categories.find((c) => c.id === params.categoryId), 'category');
+      const record = found(
+        db.categories.find((c) => c.id === params.categoryId),
+        'category',
+      );
       if (db.titles.some((t) => t.categoryIds.includes(record.id))) {
         return apiError(409, 'CONFLICT', 'Titles still use this category.');
       }
@@ -317,7 +437,9 @@ export const catalogueHandlers = [
     `${API}/tags`,
     handle(({ request, db }) => {
       requireRole(request, ADMIN_ROLES);
-      return json({ items: [...db.tags].sort((a, b) => a.name.localeCompare(b.name)).map((t) => tag(db, t)) });
+      return json({
+        items: [...db.tags].sort((a, b) => a.name.localeCompare(b.name)).map((t) => tag(db, t)),
+      });
     }),
   ),
 
@@ -339,7 +461,10 @@ export const catalogueHandlers = [
     `${API}/tags/:tagId`,
     handle<{ tagId: string }>(({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      const record = found(db.tags.find((t) => t.id === params.tagId), 'tag');
+      const record = found(
+        db.tags.find((t) => t.id === params.tagId),
+        'tag',
+      );
       db.tags.splice(db.tags.indexOf(record), 1);
       db.titles.forEach((t) => (t.tagIds = t.tagIds.filter((id) => id !== record.id)));
       return noContent();
@@ -352,7 +477,12 @@ export const catalogueHandlers = [
     handle(({ request, db }) => {
       requireRole(request, ADMIN_ROLES);
       const q = readQuery(request, ListImportsQuerySchema);
-      return json(page([...db.imports].sort((a, b) => b.createdAt.localeCompare(a.createdAt)), q));
+      return json(
+        page(
+          [...db.imports].sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+          q,
+        ),
+      );
     }),
   ),
 
@@ -396,7 +526,12 @@ export const catalogueHandlers = [
     `${API}/catalogue-imports/:importId`,
     handle<{ importId: string }>(({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      return json(found(db.imports.find((i) => i.id === params.importId), 'import'));
+      return json(
+        found(
+          db.imports.find((i) => i.id === params.importId),
+          'import',
+        ),
+      );
     }),
   ),
 
@@ -404,14 +539,22 @@ export const catalogueHandlers = [
     `${API}/catalogue-imports/:importId/commit`,
     handle<{ importId: string }>(({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      const record = found(db.imports.find((i) => i.id === params.importId), 'import');
+      const record = found(
+        db.imports.find((i) => i.id === params.importId),
+        'import',
+      );
       if (record.status === 'COMMITTED') return json(record); // idempotent
       if (record.status !== 'READY' && record.status !== 'HAS_ERRORS') {
         return illegal(`An import that is ${record.status} can't be committed.`);
       }
       record.status = 'COMMITTED';
       record.committedAt = new Date().toISOString();
-      recordAudit(db, request, { action: 'import.commit', entityType: 'CATALOGUE_IMPORT', entityId: record.id, summary: `Imported ${record.validRows} rows from ${record.fileName}` });
+      recordAudit(db, request, {
+        action: 'import.commit',
+        entityType: 'CATALOGUE_IMPORT',
+        entityId: record.id,
+        summary: `Imported ${record.validRows} rows from ${record.fileName}`,
+      });
       return json(record);
     }),
   ),

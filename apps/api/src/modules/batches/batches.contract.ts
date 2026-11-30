@@ -93,7 +93,8 @@ export class BucketListsContract {
   @Get(':bucketListId/allocation-proposal')
   @ApiRoles(...ADMIN_STAFF)
   @ApiOperation({
-    summary: 'Suggest copies by priority and condition, skipping titles with none (reserves nothing)',
+    summary:
+      'Suggest copies by priority and condition, skipping titles with none (reserves nothing)',
   })
   @ZodResponse({ status: 200, description: 'The proposal', type: AllocationProposalDto })
   @ApiErrors(400, 404, 409)

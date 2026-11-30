@@ -22,7 +22,10 @@ const SAMPLE_UUID = '3f2a9c1e-8b7d-4e6f-a5c4-1b2d3e4f5a6b';
 export function contractOperations(): ContractOperation[] {
   return Object.entries(openapi.paths).flatMap(([path, item]) =>
     Object.entries(item as Record<string, Record<string, unknown>>).map(([method, op]) => {
-      const responses = op['responses'] as Record<string, { content?: Record<string, { schema?: { $ref?: string } }> }>;
+      const responses = op['responses'] as Record<
+        string,
+        { content?: Record<string, { schema?: { $ref?: string } }> }
+      >;
       const ok = responses['200'] ?? responses['201'];
       const ref = ok?.content?.['application/json']?.schema?.$ref;
       const query = path === '/v1/admin/slots' ? '?from=2026-11-30&to=2026-12-06' : '';

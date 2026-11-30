@@ -272,7 +272,8 @@ export function coverUrl(title: string, colour: string): string {
   const lines: string[] = [];
   for (const word of words) {
     const last = lines[lines.length - 1];
-    if (last !== undefined && `${last} ${word}`.length <= 14) lines[lines.length - 1] = `${last} ${word}`;
+    if (last !== undefined && `${last} ${word}`.length <= 14)
+      lines[lines.length - 1] = `${last} ${word}`;
     else lines.push(word);
   }
   const text = lines
@@ -326,7 +327,8 @@ const LOCALITIES: readonly { area: string; pincode: string }[] = [
   { area: 'Domlur', pincode: '560071' },
 ];
 
-const ordinal = (n: number) => `${n}${n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'}`;
+const ordinal = (n: number) =>
+  `${n}${n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'}`;
 
 function address(rng: Faker): Address {
   const place = rng.helpers.arrayElement(LOCALITIES);
@@ -427,7 +429,13 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
   for (let offset = -2; offset <= 7; offset += 1) {
     const date = addDays(today, offset);
     for (const template of slotTemplates.filter((t) => t.weekday === isoWeekday(date))) {
-      slots.push({ id: id(), date, startTime: template.startTime, endTime: template.endTime, capacity: template.capacity });
+      slots.push({
+        id: id(),
+        date,
+        startTime: template.startTime,
+        endTime: template.endTime,
+        capacity: template.capacity,
+      });
     }
   }
   /** The n-th slot on or after `offset` days from today (Sundays have none). */
@@ -440,7 +448,11 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
   };
 
   /* Catalogue ------------------------------------------------------------------------------- */
-  const categories: CategoryRec[] = DEMO_CATEGORIES.map((name) => ({ id: id(), name, slug: slugify(name) }));
+  const categories: CategoryRec[] = DEMO_CATEGORIES.map((name) => ({
+    id: id(),
+    name,
+    slug: slugify(name),
+  }));
   const tags: TagRec[] = DEMO_TAGS.map((name) => ({ id: id(), name }));
 
   const titles: TitleRec[] = DEMO_TITLES.map((seed, i) => {
@@ -491,12 +503,26 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
         notes: null,
         batchId: null,
         updatedAt: addedAt,
-        history: [{ at: addedAt, from: null, to: 'AVAILABLE', note: 'Added to stock', actorName: someStaff() }],
+        history: [
+          {
+            at: addedAt,
+            from: null,
+            to: 'AVAILABLE',
+            note: 'Added to stock',
+            actorName: someStaff(),
+          },
+        ],
       });
     }
   });
 
-  const setCopyStatus = (copy: CopyRec, to: CopyStatus, when: string, note: string | null, actor: string | null) => {
+  const setCopyStatus = (
+    copy: CopyRec,
+    to: CopyStatus,
+    when: string,
+    note: string | null,
+    actor: string | null,
+  ) => {
     copy.history.push({ at: when, from: copy.status, to, note, actorName: actor });
     copy.status = to;
     copy.updatedAt = when;
@@ -517,10 +543,38 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
   /* Plans ----------------------------------------------------------------------------------- */
   // Fees and deposits are placeholders until DECISION-10 / DECISION-07.
   const plans: PlanRec[] = [
-    { name: 'Reader', description: 'Six books a month, swapped once a month.', booksPerBatch: 6, monthlyFeePaise: 149_900, depositPaise: 200_000, active: true },
-    { name: 'Collector', description: 'Eight books a month, swapped once a month.', booksPerBatch: 8, monthlyFeePaise: 219_900, depositPaise: 300_000, active: true },
-    { name: 'Connoisseur', description: 'Ten books a month, swapped once a month.', booksPerBatch: 10, monthlyFeePaise: 299_900, depositPaise: 0, active: true },
-    { name: 'Founding Members', description: 'Launch offer, no longer sold.', booksPerBatch: 6, monthlyFeePaise: 99_900, depositPaise: 0, active: false },
+    {
+      name: 'Reader',
+      description: 'Six books a month, swapped once a month.',
+      booksPerBatch: 6,
+      monthlyFeePaise: 149_900,
+      depositPaise: 200_000,
+      active: true,
+    },
+    {
+      name: 'Collector',
+      description: 'Eight books a month, swapped once a month.',
+      booksPerBatch: 8,
+      monthlyFeePaise: 219_900,
+      depositPaise: 300_000,
+      active: true,
+    },
+    {
+      name: 'Connoisseur',
+      description: 'Ten books a month, swapped once a month.',
+      booksPerBatch: 10,
+      monthlyFeePaise: 299_900,
+      depositPaise: 0,
+      active: true,
+    },
+    {
+      name: 'Founding Members',
+      description: 'Launch offer, no longer sold.',
+      booksPerBatch: 6,
+      monthlyFeePaise: 99_900,
+      depositPaise: 0,
+      active: false,
+    },
   ].map((p, i) => ({ ...p, id: id(), createdAt: at(150 - i * 10), updatedAt: at(60 - i * 10) }));
   const activePlans = plans.filter((p) => p.active);
 
@@ -543,7 +597,10 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
       id: id(),
       name: deleted ? 'Deleted subscriber' : `${firstName} ${lastName}`,
       phone: deleted ? null : indianMobile(rng),
-      email: deleted || i % 6 === 5 ? null : rng.internet.email({ firstName, lastName, provider: 'example.in' }).toLowerCase(),
+      email:
+        deleted || i % 6 === 5
+          ? null
+          : rng.internet.email({ firstName, lastName, provider: 'example.in' }).toLowerCase(),
       status,
       address: deleted ? null : address(rng),
       consents: deleted
@@ -558,10 +615,16 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
         status === 'REJECTED'
           ? 'Address is outside our delivery area'
           : status === 'SUSPENDED'
-            ? rng.helpers.arrayElement(['Repeated failed payments', 'Books returned damaged twice', 'Requested a pause'])
+            ? rng.helpers.arrayElement([
+                'Repeated failed payments',
+                'Books returned damaged twice',
+                'Requested a pause',
+              ])
             : null,
       joinedAt,
-      approvedAt: ['APPROVED', 'SUSPENDED', 'DELETION_REQUESTED', 'DELETED'].includes(status) ? at(joinedDaysAgo - 1, '12:00') : null,
+      approvedAt: ['APPROVED', 'SUSPENDED', 'DELETION_REQUESTED', 'DELETED'].includes(status)
+        ? at(joinedDaysAgo - 1, '12:00')
+        : null,
       deletionRequestedAt: status === 'DELETION_REQUESTED' || deleted ? at(3 + i, '09:00') : null,
     };
     return record;
@@ -660,24 +723,36 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
     });
     // Walk the batch through `flow`, moving its copies the way PRODUCT.md §4.1 says.
     flow.forEach((status, step) => {
-      const when = times[step] ?? at(Math.max(startDaysAgo - (step + 1) * 2, 0), step % 2 === 0 ? '12:30' : '16:45');
+      const when =
+        times[step] ??
+        at(Math.max(startDaysAgo - (step + 1) * 2, 0), step % 2 === 0 ? '12:30' : '16:45');
       batch.status = status;
       batch.updatedAt = when;
       batch.timeline.push({ status, at: when, note: null });
       if (status === 'DELIVERED') {
         batch.deliveredAt = when;
-        chosen.forEach((c) => setCopyStatus(c, 'OUT_WITH_SUBSCRIBER', when, `Delivered in ${batch.reference}`, null));
+        chosen.forEach((c) =>
+          setCopyStatus(c, 'OUT_WITH_SUBSCRIBER', when, `Delivered in ${batch.reference}`, null),
+        );
       }
       if (status === 'RETURNED') {
         batch.returnedAt = when;
-        chosen.forEach((c) => setCopyStatus(c, 'IN_INSPECTION', when, `Collected from ${s.name}`, null));
+        chosen.forEach((c) =>
+          setCopyStatus(c, 'IN_INSPECTION', when, `Collected from ${s.name}`, null),
+        );
       }
     });
     batches.push(batch);
     return batch;
   };
 
-  const inspect = (batch: BatchRec, copy: CopyRec, outcome: CopyInspection['outcome'], when: string, note: string | null) => {
+  const inspect = (
+    batch: BatchRec,
+    copy: CopyRec,
+    outcome: CopyInspection['outcome'],
+    when: string,
+    note: string | null,
+  ) => {
     const by = someStaff();
     batch.inspections[copy.id] = {
       outcome,
@@ -686,25 +761,43 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
       inspectedAt: when,
       inspectedByName: by,
     };
-    const to: CopyStatus = outcome === 'GOOD' ? 'AVAILABLE' : outcome === 'DAMAGED' ? 'DAMAGED' : 'RETIRED';
+    const to: CopyStatus =
+      outcome === 'GOOD' ? 'AVAILABLE' : outcome === 'DAMAGED' ? 'DAMAGED' : 'RETIRED';
     setCopyStatus(copy, to, when, note ?? 'Inspected: good', by);
     copy.batchId = null;
   };
 
   const closeHistorical = (s: SubscriberRec, startDaysAgo: number) => {
     const titleIds = rng.helpers.shuffle([...activeTitleIds]);
-    const batch = makeBatch(s, null, titleIds, ['DISPATCHED', 'DELIVERED', 'PICKUP_SCHEDULED', 'RETURNED'], startDaysAgo);
+    const batch = makeBatch(
+      s,
+      null,
+      titleIds,
+      ['DISPATCHED', 'DELIVERED', 'PICKUP_SCHEDULED', 'RETURNED'],
+      startDaysAgo,
+    );
     const returnedAt = batch.returnedAt ?? at(startDaysAgo - 8);
     batch.copyIds.forEach((copyId, i) => {
       const copy = copies.find((c) => c.id === copyId)!;
-      inspect(batch, copy, i === 2 && startDaysAgo > 60 ? 'DAMAGED' : 'GOOD', returnedAt, i === 2 && startDaysAgo > 60 ? 'Corner bumped, cover creased' : null);
+      inspect(
+        batch,
+        copy,
+        i === 2 && startDaysAgo > 60 ? 'DAMAGED' : 'GOOD',
+        returnedAt,
+        i === 2 && startDaysAgo > 60 ? 'Corner bumped, cover creased' : null,
+      );
     });
     batch.status = 'CLOSED';
     batch.timeline.push({ status: 'CLOSED', at: returnedAt, note: 'Every copy inspected' });
     batch.updatedAt = returnedAt;
   };
 
-  const makeList = (s: SubscriberRec, status: BucketListStatus, size: number, submittedDaysAgo: number | null): BucketListRec => {
+  const makeList = (
+    s: SubscriberRec,
+    status: BucketListStatus,
+    size: number,
+    submittedDaysAgo: number | null,
+  ): BucketListRec => {
     const list: BucketListRec = {
       id: id(),
       subscriberId: s.id,
@@ -718,7 +811,13 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
     return list;
   };
 
-  const addTask = (task: Omit<TaskRec, 'id' | 'updatedAt' | 'proofs' | 'checklist' | 'startedAt' | 'completedAt' | 'failure'> & Partial<TaskRec>): TaskRec => {
+  const addTask = (
+    task: Omit<
+      TaskRec,
+      'id' | 'updatedAt' | 'proofs' | 'checklist' | 'startedAt' | 'completedAt' | 'failure'
+    > &
+      Partial<TaskRec>,
+  ): TaskRec => {
     const record: TaskRec = {
       id: id(),
       startedAt: null,
@@ -734,7 +833,10 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
   };
 
   // Only subscribers whose subscription is in good standing get batches (BR-06).
-  const withBooks = approved.filter((s) => s.subscription && ['ACTIVE', 'PAST_DUE', 'CANCEL_SCHEDULED'].includes(s.subscription.status));
+  const withBooks = approved.filter(
+    (s) =>
+      s.subscription && ['ACTIVE', 'PAST_DUE', 'CANCEL_SCHEDULED'].includes(s.subscription.status),
+  );
   const scenarios = [
     'CONFIRMED',
     'CONFIRMED',
@@ -772,16 +874,30 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
       case 'CONFIRMED': {
         const list = makeList(s, 'SUBMITTED', size, 2 + i);
         const batch = makeBatch(s, list, list.titleIds, [], 1);
-        addTask({ type: 'DELIVERY', status: 'ASSIGNED', subscriberId: s.id, slotId: slotOn(1, i).id, agentId: nextAgent().id, deliveryBatchId: batch.id, pickupBatchId: null });
+        addTask({
+          type: 'DELIVERY',
+          status: 'ASSIGNED',
+          subscriberId: s.id,
+          slotId: slotOn(1, i).id,
+          agentId: nextAgent().id,
+          deliveryBatchId: batch.id,
+          pickupBatchId: null,
+        });
         break;
       }
       case 'FAILED_DELIVERY': {
         const list = makeList(s, 'SUBMITTED', size, 5);
-        const batch = makeBatch(s, list, list.titleIds, ['DISPATCHED'], 3, [istInstant(today, '09:30')]);
+        const batch = makeBatch(s, list, list.titleIds, ['DISPATCHED'], 3, [
+          istInstant(today, '09:30'),
+        ]);
         const failedAt = istInstant(today, '11:20');
         batch.status = 'CONFIRMED';
         batch.updatedAt = failedAt;
-        batch.timeline.push({ status: 'CONFIRMED', at: failedAt, note: 'Delivery failed: customer not at home' });
+        batch.timeline.push({
+          status: 'CONFIRMED',
+          at: failedAt,
+          note: 'Delivery failed: customer not at home',
+        });
         addTask({
           type: 'DELIVERY',
           status: 'FAILED',
@@ -791,7 +907,12 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
           deliveryBatchId: batch.id,
           pickupBatchId: null,
           startedAt: istInstant(today, '10:05'),
-          failure: { reasonCode: 'NOT_HOME', reasonLabel: 'Customer not at home', note: 'Gate locked; phone not answered twice.', at: failedAt },
+          failure: {
+            reasonCode: 'NOT_HOME',
+            reasonLabel: 'Customer not at home',
+            note: 'Gate locked; phone not answered twice.',
+            at: failedAt,
+          },
           updatedAt: failedAt,
         });
         break;
@@ -799,7 +920,9 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
       case 'DISPATCHED':
       case 'DISPATCHED_STARTED': {
         const list = makeList(s, 'EDITABLE', size, 4);
-        const batch = makeBatch(s, list, list.titleIds, ['DISPATCHED'], 2, [istInstant(today, '09:30')]);
+        const batch = makeBatch(s, list, list.titleIds, ['DISPATCHED'], 2, [
+          istInstant(today, '09:30'),
+        ]);
         list.titleIds = list.titleIds.slice(batch.copyIds.length);
         addTask({
           type: 'DELIVERY',
@@ -838,7 +961,15 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
             pickupBatchId: null,
             startedAt: istInstant(today, '11:30'),
             completedAt: doneAt,
-            proofs: [{ id: id(), leg: 'DELIVERY', photoUrl: photoUrl(`Proof of delivery · ${batch.reference}`, '#1f3d33'), receiverName: s.name.split(' ')[0]!, recordedAt: doneAt }],
+            proofs: [
+              {
+                id: id(),
+                leg: 'DELIVERY',
+                photoUrl: photoUrl(`Proof of delivery · ${batch.reference}`, '#1f3d33'),
+                receiverName: s.name.split(' ')[0]!,
+                recordedAt: doneAt,
+              },
+            ],
             updatedAt: doneAt,
           });
         }
@@ -847,11 +978,14 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
       case 'PICKUP_REQUESTED':
       case 'PICKUP_SCHEDULED': {
         const list = makeList(s, 'SUBMITTED', size, 2);
-        const batch = makeBatch(s, list, list.titleIds, ['DISPATCHED', 'DELIVERED', 'PICKUP_SCHEDULED'], 24, [
-          at(22, '09:30'),
-          at(21, '12:40'),
-          at(2, '21:05'),
-        ]);
+        const batch = makeBatch(
+          s,
+          list,
+          list.titleIds,
+          ['DISPATCHED', 'DELIVERED', 'PICKUP_SCHEDULED'],
+          24,
+          [at(22, '09:30'), at(21, '12:40'), at(2, '21:05')],
+        );
         const slot = slotOn(scenario === 'PICKUP_SCHEDULED' ? 0 : 2, i);
         const request: ReplenishmentRec = {
           id: id(),
@@ -866,7 +1000,15 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
         if (scenario === 'PICKUP_SCHEDULED') {
           // BR-03 keeps one open batch per subscriber, so the demo schedules a PICKUP (see
           // TODO(DECISION-06) in the PR: a same-visit SWAP needs the next batch confirmed first).
-          const task = addTask({ type: 'PICKUP', status: 'ASSIGNED', subscriberId: s.id, slotId: slot.id, agentId: nextAgent().id, deliveryBatchId: null, pickupBatchId: batch.id });
+          const task = addTask({
+            type: 'PICKUP',
+            status: 'ASSIGNED',
+            subscriberId: s.id,
+            slotId: slot.id,
+            agentId: nextAgent().id,
+            deliveryBatchId: null,
+            pickupBatchId: batch.id,
+          });
           request.status = 'SCHEDULED';
           request.taskId = task.id;
         }
@@ -877,12 +1019,14 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
       case 'RETURNED_PARTLY_INSPECTED': {
         const list = makeList(s, 'SUBMITTED', size, 3);
         const returnedAt = istInstant(addDays(today, -1), '15:30');
-        const batch = makeBatch(s, list, list.titleIds, ['DISPATCHED', 'DELIVERED', 'PICKUP_SCHEDULED', 'RETURNED'], 30, [
-          at(28, '09:30'),
-          at(27, '13:15'),
-          at(4, '19:40'),
-          returnedAt,
-        ]);
+        const batch = makeBatch(
+          s,
+          list,
+          list.titleIds,
+          ['DISPATCHED', 'DELIVERED', 'PICKUP_SCHEDULED', 'RETURNED'],
+          30,
+          [at(28, '09:30'), at(27, '13:15'), at(4, '19:40'), returnedAt],
+        );
         const task = addTask({
           type: 'PICKUP',
           status: 'COMPLETED',
@@ -893,7 +1037,15 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
           pickupBatchId: batch.id,
           startedAt: istInstant(addDays(today, -1), '15:05'),
           completedAt: returnedAt,
-          proofs: [{ id: id(), leg: 'PICKUP', photoUrl: photoUrl(`Pickup · ${batch.reference}`, '#3b4a5a'), receiverName: s.name.split(' ')[0]!, recordedAt: returnedAt }],
+          proofs: [
+            {
+              id: id(),
+              leg: 'PICKUP',
+              photoUrl: photoUrl(`Pickup · ${batch.reference}`, '#3b4a5a'),
+              receiverName: s.name.split(' ')[0]!,
+              recordedAt: returnedAt,
+            },
+          ],
           checklist: batch.copyIds.map((copyId) => ({ copyId, collected: true })),
           updatedAt: returnedAt,
         });
@@ -910,7 +1062,13 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
         if (scenario === 'RETURNED_PARTLY_INSPECTED') {
           batch.copyIds.slice(0, 3).forEach((copyId, n) => {
             const copy = copies.find((c) => c.id === copyId)!;
-            inspect(batch, copy, n === 1 ? 'DAMAGED' : 'GOOD', istInstant(today, '10:15'), n === 1 ? 'Coffee stain across pages 40–44' : null);
+            inspect(
+              batch,
+              copy,
+              n === 1 ? 'DAMAGED' : 'GOOD',
+              istInstant(today, '10:15'),
+              n === 1 ? 'Coffee stain across pages 40–44' : null,
+            );
           });
         }
         break;
@@ -945,7 +1103,10 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
 
   /* Payments -------------------------------------------------------------------------------- */
   const payments: PaymentRec[] = [];
-  const addPayment = (s: SubscriberRec, p: Partial<PaymentRec> & Pick<PaymentRec, 'kind' | 'status' | 'amountPaise' | 'createdAt'>) => {
+  const addPayment = (
+    s: SubscriberRec,
+    p: Partial<PaymentRec> & Pick<PaymentRec, 'kind' | 'status' | 'amountPaise' | 'createdAt'>,
+  ) => {
     const gatewayPaymentId = razorpayId(rng, 'pay');
     payments.push({
       id: id(),
@@ -960,7 +1121,10 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
       gatewayDashboardUrl: `https://dashboard.razorpay.com/app/payments/${gatewayPaymentId}`,
       billingPeriodStart: null,
       failureReason: null,
-      paidAt: p.status === 'CAPTURED' || p.status === 'REFUNDED' || p.status === 'PARTIALLY_REFUNDED' ? p.createdAt : null,
+      paidAt:
+        p.status === 'CAPTURED' || p.status === 'REFUNDED' || p.status === 'PARTIALLY_REFUNDED'
+          ? p.createdAt
+          : null,
       refunds: [],
       ...p,
     });
@@ -971,7 +1135,13 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
       const sub = s.subscription!;
       const plan = plans.find((p) => p.id === sub.planId)!;
       if (sub.status === 'CREATED') {
-        addPayment(s, { kind: 'SUBSCRIPTION_CHARGE', status: 'PENDING', amountPaise: plan.monthlyFeePaise + plan.depositPaise, createdAt: at(0, '09:40'), method: null });
+        addPayment(s, {
+          kind: 'SUBSCRIPTION_CHARGE',
+          status: 'PENDING',
+          amountPaise: plan.monthlyFeePaise + plan.depositPaise,
+          createdAt: at(0, '09:40'),
+          method: null,
+        });
         return;
       }
       const months = 1 + (i % 4);
@@ -981,11 +1151,21 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
         const failedNow = m === 0 && sub.status === 'PAST_DUE';
         const when = istInstant(periodStart, '06:00');
         if (m === months - 1 && plan.depositPaise > 0) {
-          addPayment(s, { kind: 'DEPOSIT', status: s.status === 'DELETION_REQUESTED' ? 'REFUNDED' : 'CAPTURED', amountPaise: plan.depositPaise, createdAt: when });
+          addPayment(s, {
+            kind: 'DEPOSIT',
+            status: s.status === 'DELETION_REQUESTED' ? 'REFUNDED' : 'CAPTURED',
+            amountPaise: plan.depositPaise,
+            createdAt: when,
+          });
           const deposit = payments[payments.length - 1]!;
           if (deposit.status === 'REFUNDED') {
             deposit.refundedPaise = deposit.amountPaise;
-            deposit.refunds.push({ id: id(), amountPaise: deposit.amountPaise, gatewayRefundId: razorpayId(rng, 'rfnd'), createdAt: at(2, '14:00') });
+            deposit.refunds.push({
+              id: id(),
+              amountPaise: deposit.amountPaise,
+              gatewayRefundId: razorpayId(rng, 'rfnd'),
+              createdAt: at(2, '14:00'),
+            });
           }
         }
         addPayment(s, {
@@ -1000,23 +1180,62 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
     });
   {
     // One partial refund, for a damaged-on-arrival goodwill gesture.
-    const charge = payments.find((p) => p.status === 'CAPTURED' && p.kind === 'SUBSCRIPTION_CHARGE')!;
+    const charge = payments.find(
+      (p) => p.status === 'CAPTURED' && p.kind === 'SUBSCRIPTION_CHARGE',
+    )!;
     charge.status = 'PARTIALLY_REFUNDED';
     charge.refundedPaise = 50_000;
-    charge.refunds.push({ id: id(), amountPaise: 50_000, gatewayRefundId: razorpayId(rng, 'rfnd'), createdAt: at(5, '16:20') });
+    charge.refunds.push({
+      id: id(),
+      amountPaise: 50_000,
+      gatewayRefundId: razorpayId(rng, 'rfnd'),
+      createdAt: at(5, '16:20'),
+    });
   }
 
   /* Announcements, banner, imports ---------------------------------------------------------- */
   const sa = staff[0]!;
   const announcements: Announcement[] = [
-    { title: 'Diwali delivery schedule', body: 'No deliveries or pickups on 1 and 2 November. Slots reopen on the 3rd.', audience: 'EVERYONE', days: 32 },
-    { title: 'New arrivals: textiles and craft', body: 'Twelve new titles on weaving, block printing and khadi are in the catalogue now.', audience: 'ALL_SUBSCRIBERS', days: 12 },
-    { title: 'Carry the new tote bags', body: 'Please use the green Bookz totes for every pickup from Monday.', audience: 'ALL_AGENTS', days: 9 },
-    { title: 'Your swap is confirmed', body: 'We will collect your books on Saturday between 10 am and 1 pm.', audience: 'ONE_USER', days: 2 },
-    { title: 'Monsoon care tips', body: 'Keep books away from open windows on rainy days. Thank you for looking after them!', audience: 'ALL_SUBSCRIBERS', days: 1 },
+    {
+      title: 'Diwali delivery schedule',
+      body: 'No deliveries or pickups on 1 and 2 November. Slots reopen on the 3rd.',
+      audience: 'EVERYONE',
+      days: 32,
+    },
+    {
+      title: 'New arrivals: textiles and craft',
+      body: 'Twelve new titles on weaving, block printing and khadi are in the catalogue now.',
+      audience: 'ALL_SUBSCRIBERS',
+      days: 12,
+    },
+    {
+      title: 'Carry the new tote bags',
+      body: 'Please use the green Bookz totes for every pickup from Monday.',
+      audience: 'ALL_AGENTS',
+      days: 9,
+    },
+    {
+      title: 'Your swap is confirmed',
+      body: 'We will collect your books on Saturday between 10 am and 1 pm.',
+      audience: 'ONE_USER',
+      days: 2,
+    },
+    {
+      title: 'Monsoon care tips',
+      body: 'Keep books away from open windows on rainy days. Thank you for looking after them!',
+      audience: 'ALL_SUBSCRIBERS',
+      days: 1,
+    },
   ].map((a, i) => {
     const recipient = a.audience === 'ONE_USER' ? approved[12]! : null;
-    const recipientCount = a.audience === 'ONE_USER' ? 1 : a.audience === 'ALL_AGENTS' ? activeAgents.length : a.audience === 'ALL_SUBSCRIBERS' ? approved.length : approved.length + activeAgents.length;
+    const recipientCount =
+      a.audience === 'ONE_USER'
+        ? 1
+        : a.audience === 'ALL_AGENTS'
+          ? activeAgents.length
+          : a.audience === 'ALL_SUBSCRIBERS'
+            ? approved.length
+            : approved.length + activeAgents.length;
     return {
       id: id(),
       title: a.title,
@@ -1084,12 +1303,34 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
     return { id: s.id, name: s.name, role: s.role };
   };
   approved.slice(0, 8).forEach((s) =>
-    audit.push({ id: id(), at: s.approvedAt!, actor: actorFor(sa.name), action: 'subscriber.approve', entityType: 'SUBSCRIBER', entityId: s.id, summary: `Approved ${s.name}`, before: { status: 'PENDING_APPROVAL' }, after: { status: 'APPROVED' }, ip: '203.0.113.24' }),
+    audit.push({
+      id: id(),
+      at: s.approvedAt!,
+      actor: actorFor(sa.name),
+      action: 'subscriber.approve',
+      entityType: 'SUBSCRIBER',
+      entityId: s.id,
+      summary: `Approved ${s.name}`,
+      before: { status: 'PENDING_APPROVAL' },
+      after: { status: 'APPROVED' },
+      ip: '203.0.113.24',
+    }),
   );
   subscribers
     .filter((s) => s.status === 'SUSPENDED' || s.status === 'REJECTED')
     .forEach((s) =>
-      audit.push({ id: id(), at: at(6, '13:10'), actor: actorFor(sa.name), action: s.status === 'SUSPENDED' ? 'subscriber.suspend' : 'subscriber.reject', entityType: 'SUBSCRIBER', entityId: s.id, summary: `${s.status === 'SUSPENDED' ? 'Suspended' : 'Rejected'} ${s.name}: ${s.statusReason}`, before: null, after: { status: s.status }, ip: '203.0.113.24' }),
+      audit.push({
+        id: id(),
+        at: at(6, '13:10'),
+        actor: actorFor(sa.name),
+        action: s.status === 'SUSPENDED' ? 'subscriber.suspend' : 'subscriber.reject',
+        entityType: 'SUBSCRIBER',
+        entityId: s.id,
+        summary: `${s.status === 'SUSPENDED' ? 'Suspended' : 'Rejected'} ${s.name}: ${s.statusReason}`,
+        before: null,
+        after: { status: s.status },
+        ip: '203.0.113.24',
+      }),
     );
   batches
     .filter((b) => b.status !== 'CANCELLED')
@@ -1097,27 +1338,73 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
     .forEach((b) => {
       const s = subscribers.find((x) => x.id === b.subscriberId)!;
       const by = someStaff();
-      audit.push({ id: id(), at: b.createdAt, actor: actorFor(by), action: 'batch.confirm', entityType: 'BATCH', entityId: b.id, summary: `Confirmed ${b.reference} for ${s.name} (${b.copyIds.length} copies)`, before: null, after: { status: 'CONFIRMED', copies: b.copyIds.length }, ip: '203.0.113.31' });
+      audit.push({
+        id: id(),
+        at: b.createdAt,
+        actor: actorFor(by),
+        action: 'batch.confirm',
+        entityType: 'BATCH',
+        entityId: b.id,
+        summary: `Confirmed ${b.reference} for ${s.name} (${b.copyIds.length} copies)`,
+        before: null,
+        after: { status: 'CONFIRMED', copies: b.copyIds.length },
+        ip: '203.0.113.31',
+      });
     });
   copies
     .filter((c) => c.status === 'DAMAGED' || c.status === 'RETIRED')
     .forEach((c) => {
       const last = c.history[c.history.length - 1]!;
-      audit.push({ id: id(), at: last.at, actor: actorFor(last.actorName ?? sa.name), action: c.status === 'RETIRED' ? 'copy.retire' : 'copy.mark_damaged', entityType: 'COPY', entityId: c.id, summary: `${c.code}: ${last.note ?? c.status}`, before: { status: last.from }, after: { status: c.status }, ip: '203.0.113.31' });
+      audit.push({
+        id: id(),
+        at: last.at,
+        actor: actorFor(last.actorName ?? sa.name),
+        action: c.status === 'RETIRED' ? 'copy.retire' : 'copy.mark_damaged',
+        entityType: 'COPY',
+        entityId: c.id,
+        summary: `${c.code}: ${last.note ?? c.status}`,
+        before: { status: last.from },
+        after: { status: c.status },
+        ip: '203.0.113.31',
+      });
     });
   plans.forEach((p) =>
-    audit.push({ id: id(), at: p.createdAt, actor: actorFor(sa.name), action: 'plan.create', entityType: 'PLAN', entityId: p.id, summary: `Created plan ${p.name}`, before: null, after: { booksPerBatch: p.booksPerBatch, monthlyFeePaise: p.monthlyFeePaise }, ip: '203.0.113.24' }),
+    audit.push({
+      id: id(),
+      at: p.createdAt,
+      actor: actorFor(sa.name),
+      action: 'plan.create',
+      entityType: 'PLAN',
+      entityId: p.id,
+      summary: `Created plan ${p.name}`,
+      before: null,
+      after: { booksPerBatch: p.booksPerBatch, monthlyFeePaise: p.monthlyFeePaise },
+      ip: '203.0.113.24',
+    }),
   );
   payments
     .filter((p) => p.refunds.length > 0)
     .forEach((p) =>
-      audit.push({ id: id(), at: p.refunds[0]!.createdAt, actor: null, action: 'payment.refund', entityType: 'PAYMENT', entityId: p.id, summary: `Refund recorded from the gateway webhook`, before: { refundedPaise: 0 }, after: { refundedPaise: p.refundedPaise }, ip: null }),
+      audit.push({
+        id: id(),
+        at: p.refunds[0]!.createdAt,
+        actor: null,
+        action: 'payment.refund',
+        entityType: 'PAYMENT',
+        entityId: p.id,
+        summary: `Refund recorded from the gateway webhook`,
+        before: { refundedPaise: 0 },
+        after: { refundedPaise: p.refundedPaise },
+        ip: null,
+      }),
     );
   audit.sort((a, b) => b.at.localeCompare(a.at));
 
   // Every open batch must be the subscriber's only one (BR-03).
   for (const s of subscribers) {
-    const open = batches.filter((b) => b.subscriberId === s.id && OPEN_BATCH_STATUSES.includes(b.status));
+    const open = batches.filter(
+      (b) => b.subscriberId === s.id && OPEN_BATCH_STATUSES.includes(b.status),
+    );
     if (open.length > 1) throw new Error(`Demo data broke BR-03 for ${s.name}`);
   }
 

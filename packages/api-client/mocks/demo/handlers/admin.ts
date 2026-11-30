@@ -26,7 +26,14 @@ import {
   requireRole,
 } from '../respond';
 import { istDate, photoUrl, type DemoStore } from '../store';
-import { copy, dashboard, findSubscriber, payment, paymentDetail, subscriberSummary } from '../views';
+import {
+  copy,
+  dashboard,
+  findSubscriber,
+  payment,
+  paymentDetail,
+  subscriberSummary,
+} from '../views';
 
 const API = '*/v1/admin';
 const SA = ['SUPER_ADMIN'] as const;
@@ -34,7 +41,17 @@ const SA = ['SUPER_ADMIN'] as const;
 /** Audit entries Staff may not see the money in (PRODUCT.md §2, TODO(BKZ-11) in audit.ts). */
 const MONEY_ENTITIES = new Set(['PAYMENT', 'SUBSCRIPTION']);
 
-function paymentsMatching(db: DemoStore, q: { status?: string; kind?: string; subscriberId?: string; q?: string; from?: string; to?: string }) {
+function paymentsMatching(
+  db: DemoStore,
+  q: {
+    status?: string;
+    kind?: string;
+    subscriberId?: string;
+    q?: string;
+    from?: string;
+    to?: string;
+  },
+) {
   return db.payments
     .filter((p) => !q.status || p.status === q.status)
     .filter((p) => !q.kind || p.kind === q.kind)
@@ -75,7 +92,12 @@ export const adminHandlers = [
     handle(({ request, db }) => {
       requireRole(request, SA);
       const q = readQuery(request, ListPaymentsQuerySchema);
-      return json(page(paymentsMatching(db, q).map((p) => payment(db, p)), q));
+      return json(
+        page(
+          paymentsMatching(db, q).map((p) => payment(db, p)),
+          q,
+        ),
+      );
     }),
   ),
 
@@ -83,7 +105,15 @@ export const adminHandlers = [
     `${API}/payments/:paymentId`,
     handle<{ paymentId: string }>(({ request, params, db }) => {
       requireRole(request, SA);
-      return json(paymentDetail(db, found(db.payments.find((p) => p.id === params.paymentId), 'payment')));
+      return json(
+        paymentDetail(
+          db,
+          found(
+            db.payments.find((p) => p.id === params.paymentId),
+            'payment',
+          ),
+        ),
+      );
     }),
   ),
 
@@ -106,12 +136,18 @@ export const adminHandlers = [
       requireRole(request, SA);
       const body = await readBody(request, AnnouncementCreateSchema);
       const recipient = body.recipientUserId
-        ? (db.subscribers.find((s) => s.id === body.recipientUserId) ?? db.agents.find((a) => a.id === body.recipientUserId))
+        ? (db.subscribers.find((s) => s.id === body.recipientUserId) ??
+          db.agents.find((a) => a.id === body.recipientUserId))
         : undefined;
       if (body.recipientUserId && !recipient) return apiError(404, 'NOT_FOUND', 'No such person.');
       const subscribers = db.subscribers.filter((s) => s.status === 'APPROVED').length;
       const agents = db.agents.filter((a) => a.active).length;
-      const recipientCount = { ALL_SUBSCRIBERS: subscribers, ALL_AGENTS: agents, EVERYONE: subscribers + agents, ONE_USER: 1 }[body.audience];
+      const recipientCount = {
+        ALL_SUBSCRIBERS: subscribers,
+        ALL_AGENTS: agents,
+        EVERYONE: subscribers + agents,
+        ONE_USER: 1,
+      }[body.audience];
       const record = {
         id: db.rng.string.uuid(),
         title: body.title,
@@ -124,7 +160,12 @@ export const adminHandlers = [
         createdByName: actorName(db, request),
       };
       db.announcements.unshift(record);
-      recordAudit(db, request, { action: 'announcement.create', entityType: 'ANNOUNCEMENT', entityId: record.id, summary: `Sent “${record.title}” to ${recipientCount} ${recipientCount === 1 ? 'person' : 'people'}` });
+      recordAudit(db, request, {
+        action: 'announcement.create',
+        entityType: 'ANNOUNCEMENT',
+        entityId: record.id,
+        summary: `Sent “${record.title}” to ${recipientCount} ${recipientCount === 1 ? 'person' : 'people'}`,
+      });
       return json(record, 201);
     }),
   ),
@@ -134,7 +175,9 @@ export const adminHandlers = [
     `${API}/ad-banner`,
     handle(({ request, db }) => {
       requireRole(request, SA);
-      const banner = db.adBanner ? { ...db.adBanner, live: bannerLive(db.adBanner.startsAt, db.adBanner.endsAt) } : null;
+      const banner = db.adBanner
+        ? { ...db.adBanner, live: bannerLive(db.adBanner.startsAt, db.adBanner.endsAt) }
+        : null;
       return json({ banner });
     }),
   ),
@@ -144,7 +187,10 @@ export const adminHandlers = [
     handle(async ({ request, db }) => {
       requireRole(request, SA);
       const body = await readBody(request, AdBannerInputSchema);
-      const kept = db.adBanner?.imageKey === body.imageKey ? db.adBanner.imageUrl : photoUrl(body.altText, '#1f3d33');
+      const kept =
+        db.adBanner?.imageKey === body.imageKey
+          ? db.adBanner.imageUrl
+          : photoUrl(body.altText, '#1f3d33');
       db.adBanner = {
         id: db.adBanner?.id ?? db.rng.string.uuid(),
         imageKey: body.imageKey,
@@ -157,7 +203,12 @@ export const adminHandlers = [
         updatedAt: new Date().toISOString(),
         updatedByName: actorName(db, request),
       };
-      recordAudit(db, request, { action: 'ad_banner.save', entityType: 'AD_BANNER', entityId: db.adBanner.id, summary: `Set the ad banner: ${body.altText}` });
+      recordAudit(db, request, {
+        action: 'ad_banner.save',
+        entityType: 'AD_BANNER',
+        entityId: db.adBanner.id,
+        summary: `Set the ad banner: ${body.altText}`,
+      });
       return json(db.adBanner);
     }),
   ),
@@ -167,7 +218,12 @@ export const adminHandlers = [
     handle(({ request, db }) => {
       requireRole(request, SA);
       if (db.adBanner) {
-        recordAudit(db, request, { action: 'ad_banner.delete', entityType: 'AD_BANNER', entityId: db.adBanner.id, summary: 'Removed the ad banner' });
+        recordAudit(db, request, {
+          action: 'ad_banner.delete',
+          entityType: 'AD_BANNER',
+          entityId: db.adBanner.id,
+          summary: 'Removed the ad banner',
+        });
       }
       db.adBanner = null;
       return noContent();
@@ -186,7 +242,17 @@ export const adminHandlers = [
         .filter((s) => !q.subscriptionStatus || s.subscription?.status === q.subscriptionStatus)
         .filter((s) => !q.planId || s.subscription?.planId === q.planId)
         .map((s) => subscriberSummary(db, s))
-        .map((s) => [s.id, s.name, s.phone, s.email, s.status, s.city, s.planName, s.subscriptionStatus, s.joinedAt]);
+        .map((s) => [
+          s.id,
+          s.name,
+          s.phone,
+          s.email,
+          s.status,
+          s.city,
+          s.planName,
+          s.subscriptionStatus,
+          s.joinedAt,
+        ]);
       return csv([[...EXPORT_COLUMNS.subscribers], ...rows]);
     }),
   ),
@@ -202,7 +268,14 @@ export const adminHandlers = [
         .filter((c) => !q.status || c.status === q.status)
         .filter((c) => !q.condition || c.condition === q.condition)
         .map((c) => copy(db, c))
-        .map((c) => [c.code, c.title.name, c.status, c.condition, c.acquiredOn, c.currentBatch?.reference ?? null]);
+        .map((c) => [
+          c.code,
+          c.title.name,
+          c.status,
+          c.condition,
+          c.acquiredOn,
+          c.currentBatch?.reference ?? null,
+        ]);
       return csv([[...EXPORT_COLUMNS.inventory], ...rows]);
     }),
   ),
@@ -214,7 +287,17 @@ export const adminHandlers = [
       const q = readQuery(request, ExportPaymentsQuerySchema);
       const rows = paymentsMatching(db, q)
         .map((p) => payment(db, p))
-        .map((p) => [p.id, p.subscriber.name, p.kind, p.status, p.amountPaise, p.refundedPaise, p.method, p.gatewayPaymentId, p.paidAt]);
+        .map((p) => [
+          p.id,
+          p.subscriber.name,
+          p.kind,
+          p.status,
+          p.amountPaise,
+          p.refundedPaise,
+          p.method,
+          p.gatewayPaymentId,
+          p.paidAt,
+        ]);
       return csv([[...EXPORT_COLUMNS.payments], ...rows]);
     }),
   ),
@@ -240,7 +323,12 @@ export const adminHandlers = [
         updatedAt: new Date().toISOString(),
         updatedByName: actorName(db, request),
       };
-      recordAudit(db, request, { action: 'settings.update', entityType: 'SETTINGS', entityId: db.staff[0]!.id, summary: 'Updated settings' });
+      recordAudit(db, request, {
+        action: 'settings.update',
+        entityType: 'SETTINGS',
+        entityId: db.staff[0]!.id,
+        summary: 'Updated settings',
+      });
       return json(db.settings);
     }),
   ),
@@ -258,9 +346,12 @@ export const adminHandlers = [
         .filter((e) => !q.from || istDate(new Date(e.at)) >= q.from)
         .filter((e) => !q.to || istDate(new Date(e.at)) <= q.to)
         // Staff never sees payment amounts: the snapshots are left out, not just hidden.
-        .map((e) => (role === 'STAFF' && MONEY_ENTITIES.has(e.entityType) ? { ...e, before: null, after: null } : e));
+        .map((e) =>
+          role === 'STAFF' && MONEY_ENTITIES.has(e.entityType)
+            ? { ...e, before: null, after: null }
+            : e,
+        );
       return json(page(items, q));
     }),
   ),
 ];
-

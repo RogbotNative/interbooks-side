@@ -74,7 +74,11 @@ export const deliveryHandlers = [
         .filter((t) => !q.status || t.status === q.status)
         .filter((t) => !q.type || t.type === q.type)
         .map((t) => deliveryTask(db, t))
-        .sort((a, b) => a.slot.startTime.localeCompare(b.slot.startTime) || a.agent.name.localeCompare(b.agent.name));
+        .sort(
+          (a, b) =>
+            a.slot.startTime.localeCompare(b.slot.startTime) ||
+            a.agent.name.localeCompare(b.agent.name),
+        );
       return json(page(items, q));
     }),
   ),
@@ -88,12 +92,15 @@ export const deliveryHandlers = [
       if (problem) return problem;
       const out = body.deliveryBatchId ? found(findBatch(db, body.deliveryBatchId), 'batch') : null;
       const back = body.pickupBatchId ? found(findBatch(db, body.pickupBatchId), 'batch') : null;
-      if (out && out.status !== 'CONFIRMED') return illegal(`Batch ${out.reference} is ${out.status}; only CONFIRMED batches go out.`);
+      if (out && out.status !== 'CONFIRMED')
+        return illegal(`Batch ${out.reference} is ${out.status}; only CONFIRMED batches go out.`);
       if (out && db.tasks.some((t) => t.deliveryBatchId === out.id && t.status === 'ASSIGNED')) {
         return apiError(409, 'CONFLICT', `Batch ${out.reference} already has a delivery task.`);
       }
       if (back && back.status !== 'DELIVERED' && back.status !== 'PICKUP_SCHEDULED') {
-        return illegal(`Batch ${back.reference} is ${back.status}; only a delivered batch can be picked up.`);
+        return illegal(
+          `Batch ${back.reference} is ${back.status}; only a delivered batch can be picked up.`,
+        );
       }
       if (back && db.tasks.some((t) => t.pickupBatchId === back.id && t.status === 'ASSIGNED')) {
         return apiError(409, 'CONFLICT', `Batch ${back.reference} already has a pickup task.`);
@@ -126,12 +133,19 @@ export const deliveryHandlers = [
         back.updatedAt = now;
         back.timeline.push({ status: 'PICKUP_SCHEDULED', at: now, note: 'Pickup assigned' });
       }
-      const request_ = back ? db.replenishments.find((r) => r.batchId === back.id && r.status === 'REQUESTED') : undefined;
+      const request_ = back
+        ? db.replenishments.find((r) => r.batchId === back.id && r.status === 'REQUESTED')
+        : undefined;
       if (request_) {
         request_.status = 'SCHEDULED';
         request_.taskId = task.id;
       }
-      recordAudit(db, request, { action: 'task.create', entityType: 'DELIVERY_TASK', entityId: task.id, summary: `Assigned a ${task.type.toLowerCase()} to ${findAgent(db, task.agentId)!.name}` });
+      recordAudit(db, request, {
+        action: 'task.create',
+        entityType: 'DELIVERY_TASK',
+        entityId: task.id,
+        summary: `Assigned a ${task.type.toLowerCase()} to ${findAgent(db, task.agentId)!.name}`,
+      });
       return json(deliveryTask(db, task), 201);
     }),
   ),
@@ -140,7 +154,15 @@ export const deliveryHandlers = [
     `${API}/delivery-tasks/:taskId`,
     handle<{ taskId: string }>(({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      return json(deliveryTaskDetail(db, found(db.tasks.find((t) => t.id === params.taskId), 'task')));
+      return json(
+        deliveryTaskDetail(
+          db,
+          found(
+            db.tasks.find((t) => t.id === params.taskId),
+            'task',
+          ),
+        ),
+      );
     }),
   ),
 
@@ -148,15 +170,24 @@ export const deliveryHandlers = [
     `${API}/delivery-tasks/:taskId/reassign`,
     handle<{ taskId: string }>(async ({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      const task = found(db.tasks.find((t) => t.id === params.taskId), 'task');
+      const task = found(
+        db.tasks.find((t) => t.id === params.taskId),
+        'task',
+      );
       const body = await readBody(request, ReassignTaskSchema);
       if (task.status !== 'ASSIGNED') return illegal(`A ${task.status} task can't be reassigned.`);
-      if (task.startedAt) return apiError(409, 'TASK_ALREADY_STARTED', 'The agent has already started this task.');
+      if (task.startedAt)
+        return apiError(409, 'TASK_ALREADY_STARTED', 'The agent has already started this task.');
       const a = found(findAgent(db, body.agentId), 'agent');
       if (!a.active) return illegal(`${a.name} is inactive.`);
       task.agentId = a.id;
       task.updatedAt = new Date().toISOString();
-      recordAudit(db, request, { action: 'task.reassign', entityType: 'DELIVERY_TASK', entityId: task.id, summary: `Reassigned a ${task.type.toLowerCase()} to ${a.name}` });
+      recordAudit(db, request, {
+        action: 'task.reassign',
+        entityType: 'DELIVERY_TASK',
+        entityId: task.id,
+        summary: `Reassigned a ${task.type.toLowerCase()} to ${a.name}`,
+      });
       return json(deliveryTask(db, task));
     }),
   ),
@@ -165,7 +196,10 @@ export const deliveryHandlers = [
     `${API}/delivery-tasks/:taskId/reschedule`,
     handle<{ taskId: string }>(async ({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      const task = found(db.tasks.find((t) => t.id === params.taskId), 'task');
+      const task = found(
+        db.tasks.find((t) => t.id === params.taskId),
+        'task',
+      );
       const body = await readBody(request, RescheduleTaskSchema);
       if (!canTransition(DELIVERY_TASK_TRANSITIONS, task.status, 'ASSIGNED')) {
         return illegal('Only a failed task can be rescheduled.', { from: task.status });
@@ -180,7 +214,12 @@ export const deliveryHandlers = [
         failure: null,
         updatedAt: new Date().toISOString(),
       });
-      recordAudit(db, request, { action: 'task.reschedule', entityType: 'DELIVERY_TASK', entityId: task.id, summary: `Rescheduled a ${task.type.toLowerCase()} for ${findSlot(db, task.slotId)!.date}` });
+      recordAudit(db, request, {
+        action: 'task.reschedule',
+        entityType: 'DELIVERY_TASK',
+        entityId: task.id,
+        summary: `Rescheduled a ${task.type.toLowerCase()} for ${findSlot(db, task.slotId)!.date}`,
+      });
       return json(deliveryTask(db, task));
     }),
   ),
@@ -189,20 +228,31 @@ export const deliveryHandlers = [
     `${API}/delivery-tasks/:taskId/cancel`,
     handle<{ taskId: string }>(async ({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      const task = found(db.tasks.find((t) => t.id === params.taskId), 'task');
+      const task = found(
+        db.tasks.find((t) => t.id === params.taskId),
+        'task',
+      );
       const body = await readBody(request, CancelTaskSchema);
       if (!canTransition(DELIVERY_TASK_TRANSITIONS, task.status, 'CANCELLED')) {
         return illegal(`A ${task.status} task can't be cancelled.`, { from: task.status });
       }
-      if (task.startedAt) return apiError(409, 'TASK_ALREADY_STARTED', 'The agent has already started this task.');
+      if (task.startedAt)
+        return apiError(409, 'TASK_ALREADY_STARTED', 'The agent has already started this task.');
       task.status = 'CANCELLED';
       task.updatedAt = new Date().toISOString();
-      const linked = db.replenishments.find((r) => r.taskId === task.id && r.status === 'SCHEDULED');
+      const linked = db.replenishments.find(
+        (r) => r.taskId === task.id && r.status === 'SCHEDULED',
+      );
       if (linked) {
         linked.status = 'REQUESTED';
         linked.taskId = null;
       }
-      recordAudit(db, request, { action: 'task.cancel', entityType: 'DELIVERY_TASK', entityId: task.id, summary: `Cancelled a ${task.type.toLowerCase()}: ${body.reason}` });
+      recordAudit(db, request, {
+        action: 'task.cancel',
+        entityType: 'DELIVERY_TASK',
+        entityId: task.id,
+        summary: `Cancelled a ${task.type.toLowerCase()}: ${body.reason}`,
+      });
       return json(deliveryTask(db, task));
     }),
   ),

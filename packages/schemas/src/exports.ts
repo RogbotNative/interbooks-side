@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import type { z } from 'zod';
 import { ListCopiesQuerySchema } from './catalogue.js';
 import { ListPaymentsQuerySchema } from './payments.js';
 import { ListSubscribersQuerySchema } from './subscribers.js';

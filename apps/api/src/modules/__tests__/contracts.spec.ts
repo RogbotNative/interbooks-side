@@ -123,7 +123,7 @@ describe('route contracts (BKZ-09)', () => {
   it('puts the same roles in the route metadata that BKZ-11’s guard will read', () => {
     const reflector = new Reflector();
     for (const controller of CONTRACT_CONTROLLERS) {
-      const proto = controller.prototype as Record<string, unknown>;
+      const proto = controller.prototype as unknown as Record<string, unknown>;
       for (const name of Object.getOwnPropertyNames(proto)) {
         if (name === 'constructor') continue;
         const roles = reflector.get<string[] | undefined>(ROLES_KEY, proto[name] as () => void);

@@ -70,7 +70,15 @@ export const batchHandlers = [
     `${API}/bucket-lists/:bucketListId`,
     handle<{ bucketListId: string }>(({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      return json(bucketList(db, found(db.bucketLists.find((l) => l.id === params.bucketListId), 'bucket list')));
+      return json(
+        bucketList(
+          db,
+          found(
+            db.bucketLists.find((l) => l.id === params.bucketListId),
+            'bucket list',
+          ),
+        ),
+      );
     }),
   ),
 
@@ -78,17 +86,28 @@ export const batchHandlers = [
     `${API}/bucket-lists/:bucketListId/return`,
     handle<{ bucketListId: string }>(async ({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      const list = found(db.bucketLists.find((l) => l.id === params.bucketListId), 'bucket list');
+      const list = found(
+        db.bucketLists.find((l) => l.id === params.bucketListId),
+        'bucket list',
+      );
       const body = await readBody(request, ReturnBucketListSchema);
       if (!canTransition(BUCKET_LIST_TRANSITIONS, list.status, 'RETURNED_TO_SUBSCRIBER')) {
         return illegal('Only a submitted bucket list can be returned.');
       }
-      const pending = db.batches.find((b) => b.bucketListId === list.id && b.status === 'CONFIRMED');
-      if (pending) return illegal(`Batch ${pending.reference} was allocated from this list; cancel it first.`);
+      const pending = db.batches.find(
+        (b) => b.bucketListId === list.id && b.status === 'CONFIRMED',
+      );
+      if (pending)
+        return illegal(`Batch ${pending.reference} was allocated from this list; cancel it first.`);
       list.status = 'RETURNED_TO_SUBSCRIBER';
       list.returnNote = body.note;
       list.updatedAt = new Date().toISOString();
-      recordAudit(db, request, { action: 'bucket_list.return', entityType: 'BUCKET_LIST', entityId: list.id, summary: `Returned a bucket list: ${body.note}` });
+      recordAudit(db, request, {
+        action: 'bucket_list.return',
+        entityType: 'BUCKET_LIST',
+        entityId: list.id,
+        summary: `Returned a bucket list: ${body.note}`,
+      });
       return json(bucketList(db, list));
     }),
   ),
@@ -97,9 +116,16 @@ export const batchHandlers = [
     `${API}/bucket-lists/:bucketListId/allocation-proposal`,
     handle<{ bucketListId: string }>(({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      const list = found(db.bucketLists.find((l) => l.id === params.bucketListId), 'bucket list');
+      const list = found(
+        db.bucketLists.find((l) => l.id === params.bucketListId),
+        'bucket list',
+      );
       if (list.status !== 'SUBMITTED') {
-        return apiError(409, 'BUCKET_LIST_NOT_SUBMITTED', 'Only a submitted bucket list can be allocated.');
+        return apiError(
+          409,
+          'BUCKET_LIST_NOT_SUBMITTED',
+          'Only a submitted bucket list can be allocated.',
+        );
       }
       return json(allocationProposal(db, list));
     }),
@@ -130,33 +156,66 @@ export const batchHandlers = [
     handle(async ({ request, db }) => {
       requireRole(request, ADMIN_ROLES);
       const body = await readBody(request, ConfirmAllocationSchema);
-      const list = found(db.bucketLists.find((l) => l.id === body.bucketListId), 'bucket list');
+      const list = found(
+        db.bucketLists.find((l) => l.id === body.bucketListId),
+        'bucket list',
+      );
       if (list.status !== 'SUBMITTED') {
-        return apiError(409, 'BUCKET_LIST_NOT_SUBMITTED', 'Only a submitted bucket list can be allocated.');
+        return apiError(
+          409,
+          'BUCKET_LIST_NOT_SUBMITTED',
+          'Only a submitted bucket list can be allocated.',
+        );
       }
       const s = found(findSubscriber(db, list.subscriberId), 'subscriber');
       if (s.status !== 'APPROVED' || s.subscription?.status !== 'ACTIVE') {
-        return illegal('Only an approved subscriber with an active subscription gets a batch (BR-06).');
+        return illegal(
+          'Only an approved subscriber with an active subscription gets a batch (BR-06).',
+        );
       }
       const open = openBatchOf(db, s.id);
       if (open) {
-        return apiError(409, 'OPEN_BATCH_EXISTS', `${s.name} already has an open batch (${open.reference}).`, { batchId: open.id });
+        return apiError(
+          409,
+          'OPEN_BATCH_EXISTS',
+          `${s.name} already has an open batch (${open.reference}).`,
+          { batchId: open.id },
+        );
       }
       const n = findPlan(db, s.subscription.planId)!.booksPerBatch;
       if (body.copyIds.length > n) {
-        return apiError(409, 'BATCH_TOO_LARGE', `The plan allows ${n} books per batch.`, { booksPerBatch: n });
+        return apiError(409, 'BATCH_TOO_LARGE', `The plan allows ${n} books per batch.`, {
+          booksPerBatch: n,
+        });
       }
       if (body.copyIds.length < n && !body.allowShort) {
-        return apiError(400, 'VALIDATION_FAILED', `This batch is ${n - body.copyIds.length} short; confirm it as short to continue.`, { booksPerBatch: n });
+        return apiError(
+          400,
+          'VALIDATION_FAILED',
+          `This batch is ${n - body.copyIds.length} short; confirm it as short to continue.`,
+          { booksPerBatch: n },
+        );
       }
       const chosen = body.copyIds.map((id) => db.copies.find((c) => c.id === id));
       const unavailable = body.copyIds.filter((id, i) => chosen[i]?.status !== 'AVAILABLE');
       if (unavailable.length > 0) {
-        return apiError(409, 'COPY_NOT_AVAILABLE', 'Some copies were taken meanwhile; refresh the proposal.', { copyIds: unavailable });
+        return apiError(
+          409,
+          'COPY_NOT_AVAILABLE',
+          'Some copies were taken meanwhile; refresh the proposal.',
+          { copyIds: unavailable },
+        );
       }
       const titleIds = chosen.map((c) => c!.titleId);
-      if (titleIds.some((t) => !list.titleIds.includes(t)) || new Set(titleIds).size !== titleIds.length) {
-        return apiError(409, 'CONFLICT', 'Pick one copy per title, from titles in this bucket list.');
+      if (
+        titleIds.some((t) => !list.titleIds.includes(t)) ||
+        new Set(titleIds).size !== titleIds.length
+      ) {
+        return apiError(
+          409,
+          'CONFLICT',
+          'Pick one copy per title, from titles in this bucket list.',
+        );
       }
       const now = new Date().toISOString();
       const by = actorName(db, request);
@@ -171,18 +230,36 @@ export const batchHandlers = [
         deliveredAt: null,
         returnedAt: null,
         updatedAt: now,
-        timeline: [{ status: 'CONFIRMED', at: now, note: body.copyIds.length < n ? `Short by ${n - body.copyIds.length}` : null }],
+        timeline: [
+          {
+            status: 'CONFIRMED',
+            at: now,
+            note: body.copyIds.length < n ? `Short by ${n - body.copyIds.length}` : null,
+          },
+        ],
         cancelReason: null,
         inspections: {},
       };
       for (const c of chosen) {
-        c!.history.push({ at: now, from: c!.status, to: 'RESERVED', note: `Allocated to ${record.reference}`, actorName: by });
+        c!.history.push({
+          at: now,
+          from: c!.status,
+          to: 'RESERVED',
+          note: `Allocated to ${record.reference}`,
+          actorName: by,
+        });
         c!.status = 'RESERVED';
         c!.batchId = record.id;
         c!.updatedAt = now;
       }
       db.batches.push(record);
-      recordAudit(db, request, { action: 'batch.confirm', entityType: 'BATCH', entityId: record.id, summary: `Confirmed ${record.reference} for ${s.name} (${record.copyIds.length} copies)`, after: { status: 'CONFIRMED', copyIds: record.copyIds } });
+      recordAudit(db, request, {
+        action: 'batch.confirm',
+        entityType: 'BATCH',
+        entityId: record.id,
+        summary: `Confirmed ${record.reference} for ${s.name} (${record.copyIds.length} copies)`,
+        after: { status: 'CONFIRMED', copyIds: record.copyIds },
+      });
       return json(batch(db, record), 201);
     }),
   ),
@@ -202,16 +279,27 @@ export const batchHandlers = [
       const record = found(findBatch(db, params.batchId), 'batch');
       const body = await readBody(request, CancelBatchSchema);
       if (!canTransition(BATCH_TRANSITIONS, record.status, 'CANCELLED')) {
-        return illegal(`A ${record.status} batch can't be cancelled; only CONFIRMED ones can.`, { from: record.status });
+        return illegal(`A ${record.status} batch can't be cancelled; only CONFIRMED ones can.`, {
+          from: record.status,
+        });
       }
-      const started = db.tasks.find((t) => t.deliveryBatchId === record.id && t.status === 'ASSIGNED' && t.startedAt !== null);
-      if (started) return apiError(409, 'TASK_ALREADY_STARTED', 'The delivery has already started.');
+      const started = db.tasks.find(
+        (t) => t.deliveryBatchId === record.id && t.status === 'ASSIGNED' && t.startedAt !== null,
+      );
+      if (started)
+        return apiError(409, 'TASK_ALREADY_STARTED', 'The delivery has already started.');
       const now = new Date().toISOString();
       const by = actorName(db, request);
       for (const copyId of record.copyIds) {
         const c = db.copies.find((x) => x.id === copyId)!;
         if (!canTransition(COPY_TRANSITIONS, c.status, 'AVAILABLE')) continue;
-        c.history.push({ at: now, from: c.status, to: 'AVAILABLE', note: `${record.reference} cancelled`, actorName: by });
+        c.history.push({
+          at: now,
+          from: c.status,
+          to: 'AVAILABLE',
+          note: `${record.reference} cancelled`,
+          actorName: by,
+        });
         c.status = 'AVAILABLE';
         c.batchId = null;
         c.updatedAt = now;
@@ -223,7 +311,14 @@ export const batchHandlers = [
       record.cancelReason = body.reason;
       record.updatedAt = now;
       record.timeline.push({ status: 'CANCELLED', at: now, note: body.reason });
-      recordAudit(db, request, { action: 'batch.cancel', entityType: 'BATCH', entityId: record.id, summary: `Cancelled ${record.reference}: ${body.reason}`, before: { status: 'CONFIRMED' }, after: { status: 'CANCELLED' } });
+      recordAudit(db, request, {
+        action: 'batch.cancel',
+        entityType: 'BATCH',
+        entityId: record.id,
+        summary: `Cancelled ${record.reference}: ${body.reason}`,
+        before: { status: 'CONFIRMED' },
+        after: { status: 'CANCELLED' },
+      });
       return json(batch(db, record));
     }),
   ),
@@ -239,7 +334,9 @@ export const batchHandlers = [
         .filter((r) => !q.date || findSlot(db, r.slotId)?.date === q.date)
         .filter((r) => matches(q.q, findSubscriber(db, r.subscriberId)?.name))
         .map((r) => replenishment(db, r))
-        .sort((a, b) => `${a.slot.date}${a.slot.startTime}`.localeCompare(`${b.slot.date}${b.slot.startTime}`));
+        .sort((a, b) =>
+          `${a.slot.date}${a.slot.startTime}`.localeCompare(`${b.slot.date}${b.slot.startTime}`),
+        );
       return json(page(items, q));
     }),
   ),
@@ -248,7 +345,15 @@ export const batchHandlers = [
     `${API}/replenishment-requests/:requestId`,
     handle<{ requestId: string }>(({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
-      return json(replenishment(db, found(db.replenishments.find((r) => r.id === params.requestId), 'replenishment request')));
+      return json(
+        replenishment(
+          db,
+          found(
+            db.replenishments.find((r) => r.id === params.requestId),
+            'replenishment request',
+          ),
+        ),
+      );
     }),
   ),
 
@@ -272,7 +377,8 @@ export const batchHandlers = [
     handle<{ batchId: string }>(({ request, params, db }) => {
       requireRole(request, ADMIN_ROLES);
       const record = found(findBatch(db, params.batchId), 'batch');
-      if (record.status !== 'RETURNED' && record.status !== 'CLOSED') return illegal('This batch has not come back yet.');
+      if (record.status !== 'RETURNED' && record.status !== 'CLOSED')
+        return illegal('This batch has not come back yet.');
       return json(inspectionBatch(db, record));
     }),
   ),
@@ -283,10 +389,13 @@ export const batchHandlers = [
       requireRole(request, ADMIN_ROLES);
       const record = found(findBatch(db, params.batchId), 'batch');
       const body = await readBody(request, RecordInspectionSchema);
-      if (record.status !== 'RETURNED') return illegal(`A ${record.status} batch isn't waiting for inspection.`);
-      if (!record.copyIds.includes(params.copyId)) return apiError(404, 'NOT_FOUND', 'This copy is not in the batch.');
+      if (record.status !== 'RETURNED')
+        return illegal(`A ${record.status} batch isn't waiting for inspection.`);
+      if (!record.copyIds.includes(params.copyId))
+        return apiError(404, 'NOT_FOUND', 'This copy is not in the batch.');
       const c = db.copies.find((x) => x.id === params.copyId)!;
-      if (record.inspections[c.id] || c.status !== 'IN_INSPECTION') return illegal('This copy has already been inspected.');
+      if (record.inspections[c.id] || c.status !== 'IN_INSPECTION')
+        return illegal('This copy has already been inspected.');
       const to = INSPECTION_OUTCOME_COPY_STATUS[body.outcome];
       const now = new Date().toISOString();
       const by = actorName(db, request);
@@ -297,12 +406,25 @@ export const batchHandlers = [
         inspectedAt: now,
         inspectedByName: by,
       };
-      c.history.push({ at: now, from: c.status, to, note: body.note ?? 'Inspected: good', actorName: by });
+      c.history.push({
+        at: now,
+        from: c.status,
+        to,
+        note: body.note ?? 'Inspected: good',
+        actorName: by,
+      });
       c.status = to;
       c.batchId = null;
       if (body.outcome === 'GOOD' && body.condition) c.condition = body.condition;
       c.updatedAt = now;
-      recordAudit(db, request, { action: `copy.inspect_${body.outcome.toLowerCase()}`, entityType: 'COPY', entityId: c.id, summary: `${c.code} inspected: ${body.outcome.toLowerCase()}${body.note ? ` (${body.note})` : ''}`, before: { status: 'IN_INSPECTION' }, after: { status: to } });
+      recordAudit(db, request, {
+        action: `copy.inspect_${body.outcome.toLowerCase()}`,
+        entityType: 'COPY',
+        entityId: c.id,
+        summary: `${c.code} inspected: ${body.outcome.toLowerCase()}${body.note ? ` (${body.note})` : ''}`,
+        before: { status: 'IN_INSPECTION' },
+        after: { status: to },
+      });
       if (record.copyIds.every((id) => record.inspections[id])) {
         record.status = 'CLOSED';
         record.timeline.push({ status: 'CLOSED', at: now, note: 'Every copy inspected' });

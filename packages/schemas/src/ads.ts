@@ -1,5 +1,11 @@
 import { z } from 'zod';
-import { FileKeySchema, HttpsUrlSchema, IsoDateTimeSchema, textSchema, UuidSchema } from './common.js';
+import {
+  FileKeySchema,
+  HttpsUrlSchema,
+  IsoDateTimeSchema,
+  textSchema,
+  UuidSchema,
+} from './common.js';
 
 /**
  * The ad banner (BKZ-36): one banner in the Customer app's home slot, shown only inside its

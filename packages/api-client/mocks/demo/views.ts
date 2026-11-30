@@ -50,7 +50,8 @@ export const isOpenBatch = (b: BatchRec) => OPEN_BATCH_STATUSES.includes(b.statu
 
 export const findTitle = (db: DemoStore, id: string) => db.titles.find((t) => t.id === id);
 export const findCopy = (db: DemoStore, id: string) => db.copies.find((c) => c.id === id);
-export const findSubscriber = (db: DemoStore, id: string) => db.subscribers.find((s) => s.id === id);
+export const findSubscriber = (db: DemoStore, id: string) =>
+  db.subscribers.find((s) => s.id === id);
 export const findBatch = (db: DemoStore, id: string) => db.batches.find((b) => b.id === id);
 export const findPlan = (db: DemoStore, id: string) => db.plans.find((p) => p.id === id);
 export const findSlot = (db: DemoStore, id: string) => db.slots.find((s) => s.id === id);
@@ -145,7 +146,9 @@ export function copy(db: DemoStore, c: CopyRec): Copy {
     acquiredOn: c.acquiredOn,
     notes: c.notes,
     currentBatch:
-      batch && holder ? { id: batch.id, reference: batch.reference, subscriberName: holder.name } : null,
+      batch && holder
+        ? { id: batch.id, reference: batch.reference, subscriberName: holder.name }
+        : null,
     updatedAt: c.updatedAt,
   };
 }
@@ -160,7 +163,10 @@ export function plan(db: DemoStore, p: PlanRec): Plan {
   return {
     ...p,
     activeSubscriberCount: db.subscribers.filter(
-      (s) => s.subscription?.planId === p.id && s.subscription.status !== 'CANCELLED' && s.subscription.status !== 'EXPIRED',
+      (s) =>
+        s.subscription?.planId === p.id &&
+        s.subscription.status !== 'CANCELLED' &&
+        s.subscription.status !== 'EXPIRED',
     ).length,
   };
 }
@@ -205,7 +211,10 @@ export function subscriber(db: DemoStore, s: SubscriberRec): Subscriber {
     openBatch: open ? { id: open.id, reference: open.reference, status: open.status } : null,
     bucketList: list ? { id: list.id, status: list.status, itemCount: list.titleIds.length } : null,
     booksOut: db.copies.filter(
-      (c) => c.status === 'OUT_WITH_SUBSCRIBER' && c.batchId !== null && findBatch(db, c.batchId)?.subscriberId === s.id,
+      (c) =>
+        c.status === 'OUT_WITH_SUBSCRIBER' &&
+        c.batchId !== null &&
+        findBatch(db, c.batchId)?.subscriberId === s.id,
     ).length,
     statusReason: s.statusReason,
     approvedAt: s.approvedAt,
@@ -264,7 +273,12 @@ export function allocationProposal(db: DemoStore, l: BucketListRec): AllocationP
       (a, b) => CONDITION_RANK[a.condition] - CONDITION_RANK[b.condition],
     )[0];
     if (!best) {
-      return { priority: i + 1, title: ref(t), copy: null, skippedReason: 'NO_AVAILABLE_COPY' as const };
+      return {
+        priority: i + 1,
+        title: ref(t),
+        copy: null,
+        skippedReason: 'NO_AVAILABLE_COPY' as const,
+      };
     }
     if (proposed.length >= n) {
       return { priority: i + 1, title: ref(t), copy: null, skippedReason: 'BATCH_FULL' as const };
@@ -384,7 +398,8 @@ export function agent(db: DemoStore, a: DemoStore['agents'][number]): Agent {
   return {
     ...a,
     tasksToday: db.tasks.filter(
-      (t) => t.agentId === a.id && t.status !== 'CANCELLED' && findSlot(db, t.slotId)?.date === db.today,
+      (t) =>
+        t.agentId === a.id && t.status !== 'CANCELLED' && findSlot(db, t.slotId)?.date === db.today,
     ).length,
   };
 }
@@ -403,7 +418,14 @@ export function deliveryTask(db: DemoStore, t: TaskRec): DeliveryTask {
     subscriber: ref(s),
     // Tasks only exist for subscribers who still have contact details.
     phone: s.phone ?? '+916000000000',
-    address: s.address ?? { line1: '—', line2: null, landmark: null, city: '—', state: '—', pincode: '100000' },
+    address: s.address ?? {
+      line1: '—',
+      line2: null,
+      landmark: null,
+      city: '—',
+      state: '—',
+      pincode: '100000',
+    },
     slot: { date: sl.date, startTime: sl.startTime, endTime: sl.endTime },
     agent: ref(findAgent(db, t.agentId)!),
     deliveryBatch: batchRef(t.deliveryBatchId),
@@ -421,7 +443,12 @@ export function deliveryTaskDetail(db: DemoStore, t: TaskRec): DeliveryTaskDetai
     proofs: t.proofs,
     pickupChecklist: t.checklist.map((item) => {
       const c = findCopy(db, item.copyId)!;
-      return { copyId: c.id, code: c.code, title: ref(findTitle(db, c.titleId)!), collected: item.collected };
+      return {
+        copyId: c.id,
+        code: c.code,
+        title: ref(findTitle(db, c.titleId)!),
+        collected: item.collected,
+      };
     }),
   };
 }
@@ -450,16 +477,29 @@ export function dashboard(db: DemoStore, canSeeMoney: boolean): Dashboard {
   return {
     activeSubscribers: db.subscribers.filter((s) => s.subscription?.status === 'ACTIVE').length,
     pendingApprovals: db.subscribers.filter((s) => s.status === 'PENDING_APPROVAL').length,
-    submittedBucketLists: db.bucketLists.filter((l) => l.status === 'SUBMITTED' && !openBatchOf(db, l.subscriberId)).length,
+    submittedBucketLists: db.bucketLists.filter(
+      (l) => l.status === 'SUBMITTED' && !openBatchOf(db, l.subscriberId),
+    ).length,
     booksOut: db.copies.filter((c) => c.status === 'OUT_WITH_SUBSCRIBER').length,
     booksAvailable: db.copies.filter((c) => c.status === 'AVAILABLE').length,
-    pendingReplenishments: db.replenishments.filter((r) => r.status === 'REQUESTED' || r.status === 'SCHEDULED').length,
-    deliveriesToday: db.tasks.filter((t) => t.status !== 'CANCELLED' && findSlot(db, t.slotId)?.date === db.today).length,
+    pendingReplenishments: db.replenishments.filter(
+      (r) => r.status === 'REQUESTED' || r.status === 'SCHEDULED',
+    ).length,
+    deliveriesToday: db.tasks.filter(
+      (t) => t.status !== 'CANCELLED' && findSlot(db, t.slotId)?.date === db.today,
+    ).length,
     awaitingInspection: db.copies.filter((c) => c.status === 'IN_INSPECTION').length,
-    failedPaymentsThisMonth: canSeeMoney ? thisMonth.filter((p) => p.status === 'FAILED').length : null,
+    failedPaymentsThisMonth: canSeeMoney
+      ? thisMonth.filter((p) => p.status === 'FAILED').length
+      : null,
     revenueThisMonthPaise: canSeeMoney
       ? thisMonth
-          .filter((p) => p.status === 'CAPTURED' || p.status === 'PARTIALLY_REFUNDED' || p.status === 'REFUNDED')
+          .filter(
+            (p) =>
+              p.status === 'CAPTURED' ||
+              p.status === 'PARTIALLY_REFUNDED' ||
+              p.status === 'REFUNDED',
+          )
           .reduce((sum, p) => sum + p.amountPaise - p.refundedPaise, 0)
       : null,
     asOf: new Date().toISOString(),

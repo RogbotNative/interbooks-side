@@ -147,7 +147,11 @@ describe('copy rules', () => {
   });
 
   it('maps inspection outcomes to IN_INSPECTION edges: good, damaged, missing', () => {
-    expect(INSPECTION_OUTCOME_COPY_STATUS).toEqual({ GOOD: 'AVAILABLE', DAMAGED: 'DAMAGED', MISSING: 'RETIRED' });
+    expect(INSPECTION_OUTCOME_COPY_STATUS).toEqual({
+      GOOD: 'AVAILABLE',
+      DAMAGED: 'DAMAGED',
+      MISSING: 'RETIRED',
+    });
     for (const to of Object.values(INSPECTION_OUTCOME_COPY_STATUS)) {
       expect(canTransition(COPY_TRANSITIONS, 'IN_INSPECTION', to)).toBe(true);
     }
