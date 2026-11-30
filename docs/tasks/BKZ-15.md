@@ -48,7 +48,7 @@
 - this card
 - `docs/PRODUCT.md` §4.1 and §5
 - the contract and hook files the steps name
-- the "copy from" files: `apps/admin/src/App.tsx` and `apps/admin/src/__tests__/App.test.tsx`, until the steps name better ones
+- the "copy from" files: `apps/admin/src/components/shell/ApiStatus.tsx` and `apps/admin/src/components/shell/__tests__/ApiStatus.test.tsx`, plus `apps/admin/src/routes/README.md` (how a section's page plugs in), until the steps name better ones
 
 Each part is one PR. Branch: `feat/bkz-15-admin-inventory-p<number>`.
 

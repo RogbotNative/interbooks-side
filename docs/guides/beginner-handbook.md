@@ -185,7 +185,7 @@ If you're blocked for more than half a day and have nothing else to do, tell Moh
 
 ## 6. Recipe: an admin screen
 
-**Worked example:** `apps/admin/src/App.tsx` and `apps/admin/src/__tests__/App.test.tsx`. Open both side by side.
+**Worked example:** `apps/admin/src/components/shell/ApiStatus.tsx` (the health check at the foot of the sidebar) and `apps/admin/src/components/shell/__tests__/ApiStatus.test.tsx`. Open both side by side. `apps/admin/src/routes/README.md` shows how a page plugs into its section's `route.tsx`.
 
 ### The screen
 
@@ -203,15 +203,16 @@ export function NamePage() {
   // Empty state: if the data is a list with no items, show a friendly message here.
 
   return (
-    <main>
-      <h1>Page title</h1>
+    <section>
+      <h2>Section heading</h2>
       {/* show query.data here */}
-    </main>
+    </section>
   );
 }
 ```
 
 What each part means:
+- **The frame** comes from the admin shell: it already gives every page its `<main>` and shows the page title from your `route.tsx` as the `<h1>`. So your page starts at `<h2>`, and never adds its own `<main>` or `<h1>`.
 - **The hook** (`useGetHealth`, or `useListTitles` and so on) comes from `@bookz/api-client`. It's generated from the contract, so the data's shape is already typed. Never call `fetch` yourself; the lint check blocks it.
 - **The four states** must always be handled: **loading** (`isPending`), **error** (`isError`), **empty** (no items), and **success** (show the data).
 - **Components:** after BKZ-06, use components from `@bookz/ui` (Button, Badge, EmptyState…) instead of plain HTML, so every screen looks the same.
@@ -219,27 +220,18 @@ What each part means:
 
 ### The test
 
-Copy `App.test.tsx` and change three things: the component, the text you look for, and the URL in `server.use(...)`.
+Copy `ApiStatus.test.tsx` and change three things: the component, the text you look for, and the URL in `server.use(...)`.
+
+You never start the fake API yourself. Before every admin test, `src/test/setup.ts` starts it with the answers generated from the contract (`src/test/server.ts`), points the client at it, and resets it afterwards. In a test you only use `server.use(...)` to change one answer, such as making it fail.
 
 ```tsx
 // apps/admin/src/routes/<area>/__tests__/<Name>Page.test.tsx
-import { configureApiClient } from '@bookz/api-client';
-import { handlers } from '@bookz/api-client/mocks';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
-import { setupServer } from 'msw/node';
-import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
+import { server } from '../../../test/server'; // the fake API every admin test already runs
 import { NamePage } from '../NamePage';
-
-const server = setupServer(...handlers); // fake API answers, generated from the contract
-
-beforeAll(() => {
-  server.listen({ onUnhandledRequest: 'error' });
-  configureApiClient({ baseUrl: 'http://localhost' });
-});
-afterEach(() => server.resetHandlers());
-afterAll(() => server.close());
 
 function renderPage() {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -253,7 +245,7 @@ function renderPage() {
 describe('NamePage', () => {
   it('shows the data (success)', async () => {
     renderPage();
-    expect(await screen.findByRole('heading', { name: 'Page title' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Section heading' })).toBeInTheDocument();
   });
 
   it('shows an error message when the API fails (negative)', async () => {

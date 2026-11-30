@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|
 | [BKZ-01](BKZ-01.md) | Close open decisions with the client | 1 | Mohith | 0.5–1 | — |
 | [BKZ-02](BKZ-02.md) | GitHub repo, ruleset on main, CODEOWNERS, project board | 1 | Mohith | 0.5–1 | — |
-| [BKZ-03](BKZ-03.md) | Issue and PR templates, labels, board views, all 51 issues | 1 | Jaishree | 0.5–1 | 02 |
+| [BKZ-03](BKZ-03.md) | Issue and PR templates, labels, board views, all 52 issues | 1 | Jaishree | 0.5–1 | 02 |
 | [BKZ-04](BKZ-04.md) | Monorepo scaffold (mobile, admin, api, shared packages) and CI | 1 | Mohith | 1.5–2.5 | 01, 02 |
 | [BKZ-05](BKZ-05.md) | Environments: local, staging, production (India region), storage, CDN, secrets | 1 | Mohith | 1–2 | 04 |
 | [BKZ-06](BKZ-06.md) | UI kit components (built on BKZ-49) | 1 | Jaishree | 2.5–3 | 04, 49 |

@@ -72,9 +72,12 @@ Bookz-Online/
 ├─ apps/
 │  ├─ admin/            Admin web app: React + Vite + Tailwind
 │  │  └─ src/                             yours   admin screens for BKZ-15, 16, 21, 28, 35, 38
-│  │     ├─ App.tsx                               placeholder home (replaced by the admin shell, BKZ-14)
+│  │     ├─ App.tsx                               the app: session, data fetching, routes (BKZ-14)
+│  │     ├─ routes/<section>/             yours   one folder per admin section (see routes/README.md)
 │  │     ├─ lib/api.ts                            points the generated client at the API
-│  │     └─ __tests__/App.test.tsx                example screen test using the mocks
+│  │     └─ components/shell/
+│  │        ├─ ApiStatus.tsx                      example screen: the health check in the sidebar
+│  │        └─ __tests__/ApiStatus.test.tsx       example screen test using the mocks
 │  ├─ mobile/           Expo app (Customer + Delivery), Expo Router
 │  │  ├─ app/                                     every file here is a screen/route
 │  │  │  ├─ _layout.tsx, index.tsx                placeholders (the mobile shell, BKZ-17, adds the route groups)
@@ -110,8 +113,8 @@ The health check is a tiny, real example of the contract-first flow. Open each f
 | 3. OpenAPI | `packages/api-client/openapi/openapi.json` | `pnpm gen:client` (Mohith) writes the API description from the code |
 | 4. Client | `packages/api-client/src/generated/…` | Generated from step 3: the `useGetHealth()` hook and the `HealthResponse` type |
 | 5. Mocks | `packages/api-client/mocks/…` | Generated MSW handlers that answer `GET /v1/health` with fake but valid data |
-| 6. Screen | `apps/admin/src/App.tsx` | Calls `useGetHealth()` and shows loading, success or error |
-| 7. Test | `apps/admin/src/__tests__/App.test.tsx` | Runs the screen against the mocks, including the failure cases (500 and network down) |
+| 6. Screen | `apps/admin/src/components/shell/ApiStatus.tsx` | Calls `useGetHealth()` and shows loading, success or error (at the foot of the sidebar) |
+| 7. Test | `apps/admin/src/components/shell/__tests__/ApiStatus.test.tsx` | Runs the screen against the mocks, including the failure cases (500 and network down) |
 
 Your screens follow the same steps. Import the hook from `@bookz/api-client` and the types from `@bookz/schemas` or `@bookz/api-client`. Show **loading, empty, error and success** states, and test each one against the mocks.
 
@@ -120,7 +123,7 @@ Three rules you will meet in review:
 - **Never write your own API types.** If a field you need is missing, add `// TODO(CONTRACT): need <field> for <reason>` and ask Mohith in the PR.
 - **Never edit generated files.** Mohith regenerates them.
 
-The admin app can run entirely on the mocks: `pnpm --filter admin dev:mock` (or `VITE_USE_MOCKS=true`) serves every `/v1` call from them in the browser, with no API running, and shows a "Mock data" badge (BKZ-52). The mobile app adds the same switch, `EXPO_PUBLIC_USE_MOCKS`, in BKZ-17. Tests always use the mocks, like `App.test.tsx` does.
+The admin app can run entirely on the mocks: `pnpm --filter admin dev:mock` (or `VITE_USE_MOCKS=true`) serves every `/v1` call from them in the browser, with no API running, and shows a "Mock data" badge (BKZ-52). The mobile app adds the same switch, `EXPO_PUBLIC_USE_MOCKS`, in BKZ-17. Tests always use the mocks, like `ApiStatus.test.tsx` does.
 
 ---
 
