@@ -52,12 +52,12 @@ Both files are gitignored, so they stay on your own machine.
 | `docs/DECISIONS.md` | Open and closed decisions; agents build to the current value |
 | `docs/ROADMAP.md` | 6-week plan, gates, pace targets, fallback |
 | `docs/WORKFLOW.md` | Git, PR and review steps |
-| `docs/tasks/` | 52 task cards (BKZ-01 … BKZ-52) with owner, paths, scope and acceptance; Jaishree's also have step-by-step parts |
+| `docs/tasks/` | 53 task cards (BKZ-01 … BKZ-53) with owner, paths, scope and acceptance; Jaishree's also have step-by-step parts |
 | `.claude/settings.json` | Shared agent permissions (no secrets, no force-push, no prod migrations) |
 | `docs/setup/jaishree.settings.local.json` | Jaishree's extra path restrictions |
 | `.claude/commands/` | `/start-task`, `/pr-ready`, `/review-pr` |
 | `.github/` | CODEOWNERS, PR template, issue template |
-| `scripts/setup-github.sh` | Creates labels, milestones and one issue per card (52) |
+| `scripts/setup-github.sh` | Creates labels, milestones and one issue per card (53) |
 | `prompts/` | First-session prompts and the per-task prompt |
 
 ## Before the first commit (Mohith)

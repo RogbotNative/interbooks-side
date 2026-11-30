@@ -1,4 +1,4 @@
-# BKZ-03 — Issue and PR templates, labels, board views, all 52 issues
+# BKZ-03 — Issue and PR templates, labels, board views, all 53 issues
 
 | Field | Value |
 |---|---|
@@ -25,7 +25,7 @@
 - Assign each issue to its owner and milestone.
 
 ## Acceptance criteria
-- [ ] 52 issues exist, titled 'BKZ-xx — <name>', labelled owner:* and area:*.
+- [ ] 53 issues exist, titled 'BKZ-xx — <name>', labelled owner:* and area:*.
 - [ ] Each issue is in the right milestone.
 - [ ] Three board views saved.
 - [ ] Tests added, including negative cases; `pnpm typecheck && pnpm lint && pnpm test` pass
@@ -54,12 +54,12 @@ This task changes GitHub settings, not code. You only open a PR if you change a 
 4. Read `scripts/setup-github.sh` from top to bottom. It creates the labels, the five milestones (M0–M4) and one issue per card, and skips issues that already exist.
 5. Run `bash scripts/setup-github.sh`. You should see one `created: BKZ-…` line per card, then `Done.`
 6. On GitHub, check three pages:
-   - **Issues:** 52 issues.
+   - **Issues:** 53 issues.
    - **Issues → Labels:** `owner:*`, `area:*`, `blocked:client`, `ai-assisted`.
    - **Issues → Milestones:** M0–M4.
 7. If you see "permission denied" or "Resource not accessible", stop and ask Mohith. Your account may need more access.
 
-**Done when:** 52 issues exist, each with an `owner:*` label, an `area:*` label and a milestone.
+**Done when:** 53 issues exist, each with an `owner:*` label, an `area:*` label and a milestone.
 
 ### Part 2 — Project board and views (GitHub website)
 1. Open the repo, then **Projects → Link a project → New project → Board**, and name it "Bookz delivery". If you can't create one, ask Mohith to create it and give you access.

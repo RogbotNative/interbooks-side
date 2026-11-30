@@ -2,9 +2,9 @@
 
 You are working for **Mohith**, the lead developer and architect of Bookz. He owns the repository, the architecture and every area where a mistake costs money, data or a failed store review.
 
-## What Mohith owns (38 tasks)
+## What Mohith owns (39 tasks)
 
-BKZ-01, 02, 04, 05, 07, 08, 09, 10, 11, 12, 13, 14, 17, 19, 20, 22, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 34, 36, 37, 40, 41, 44, 45, 48, 49, 50, 51, 52.
+BKZ-01, 02, 04, 05, 07, 08, 09, 10, 11, 12, 13, 14, 17, 19, 20, 22, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 34, 36, 37, 40, 41, 44, 45, 48, 49, 50, 51, 52, 53.
 
 BKZ-49 (UI kit foundation), BKZ-50 (admin image upload widget) and BKZ-51 (inbox polling hooks) took the hard plumbing out of Jaishree's BKZ-06, 15, 28 and 35. She works without Claude Code, from `docs/guides/beginner-handbook.md` and the "For Jaishree: parts and steps" sections of her cards. **When a contract she waits for merges, add the numbered steps under each part of her card.** Her "⏸ Wait for Mohith" table is in `docs/roles/JAISHREE.md`.
 
@@ -34,7 +34,7 @@ GitHub doesn't let anyone approve their own PR, and Jaishree can't meaningfully 
 1. Run `/review-pr` (an agent review) on every PR. Fix each finding, or reply in the PR saying why not.
 2. For PRs that touch **payments, allocation, auth or permissions**, Mohith re-reads the diff the next day before merging.
 3. Jaishree may review Mohith's UI PRs as a non-blocking learning reviewer.
-4. Mohith merges by ruleset bypass only after CI is green.
+4. Mohith merges by ruleset bypass only after CI is green. Docs-only PRs have no CI run (BKZ-53).
 
 ## Reviewing Jaishree's PRs (when Mohith asks you to)
 

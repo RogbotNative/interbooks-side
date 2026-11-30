@@ -31,7 +31,7 @@ Or `/pr-ready`. Jaishree opens a **draft PR on day 1** with her plan in the desc
 | Author | Reviewer | Rule |
 |---|---|---|
 | Jaishree | Mohith (required, CODEOWNERS) | Within 4 working hours, weeks 1–5 |
-| Mohith | `/review-pr` agent review + next-day re-read for payments, allocation, auth | Merges by ruleset bypass after green CI |
+| Mohith | `/review-pr` agent review + next-day re-read for payments, allocation, auth | Merges by ruleset bypass after green CI (docs-only PRs have no CI run) |
 | Mohith (UI) | Jaishree, non-blocking | For learning |
 
 Reviewers check: does it do what the card says; is it inside scope; are permissions enforced server-side; are money values integer paise; do the tests prove the rule (including negative cases); is it readable in six months.

@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|
 | [BKZ-01](BKZ-01.md) | Close open decisions with the client | 1 | Mohith | 0.5–1 | — |
 | [BKZ-02](BKZ-02.md) | GitHub repo, ruleset on main, CODEOWNERS, project board | 1 | Mohith | 0.5–1 | — |
-| [BKZ-03](BKZ-03.md) | Issue and PR templates, labels, board views, all 52 issues | 1 | Jaishree | 0.5–1 | 02 |
+| [BKZ-03](BKZ-03.md) | Issue and PR templates, labels, board views, all 53 issues | 1 | Jaishree | 0.5–1 | 02 |
 | [BKZ-04](BKZ-04.md) | Monorepo scaffold (mobile, admin, api, shared packages) and CI | 1 | Mohith | 1.5–2.5 | 01, 02 |
 | [BKZ-05](BKZ-05.md) | Environments: local, staging, production (India region), storage, CDN, secrets | 1 | Mohith | 1–2 | 04 |
 | [BKZ-06](BKZ-06.md) | UI kit components (built on BKZ-49) | 1 | Jaishree | 2.5–3 | 04, 49 |
@@ -54,5 +54,6 @@
 | [BKZ-50](BKZ-50.md) | Admin image upload widget (title images, inspection photos) | 2 | Mohith | 1–1.5 | 09 contract, 14 |
 | [BKZ-51](BKZ-51.md) | Inbox polling and unread badge hooks (mobile) | 5 | Mohith | 0.5–1 | 17, 34 contract |
 | [BKZ-52](BKZ-52.md) | Admin mock mode: every page on the contract's mocks, no API needed | 2 | Mohith | 0.5 | 14 |
+| [BKZ-53](BKZ-53.md) | Cut CI minutes: skip docs-only and draft runs | 2 | Mohith | 0.25 | — |
 
 Jaishree's cards each have a "For Jaishree: parts and steps" section with a ⏸ "Wait for Mohith" box. See `docs/guides/beginner-handbook.md`.

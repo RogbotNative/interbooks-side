@@ -357,7 +357,7 @@ Then:
    - **AI assistance:** if an AI helped, tick it and write the tool's name (for example "ChatGPT"). Paste the plan you followed.
    - **Screenshots:** drag your images into the box.
    - **Follow-ups:** anything you noticed but didn't do, and any `TODO(CONTRACT)` or `TODO(DECISION-xx)`.
-5. Open the dropdown on the green button and choose **Create draft pull request**. Click **Ready for review** when the checks pass.
+5. Open the dropdown on the green button and choose **Create draft pull request**. Click **Ready for review** when the §9 checks pass on your computer. CI doesn't run on drafts, so it runs for the first time when you click **Ready for review**.
 6. Add the labels `owner:jaishree`, the right `area:…`, and `ai-assisted` if you used an AI.
 
 ---
@@ -367,7 +367,7 @@ Then:
 - Mohith reviews within about four working hours.
 - **Reading comments:** each comment points to a line. Fix it on your branch, commit, and push; the PR updates itself.
 - Reply to each comment with "Done" or a short question. Don't resolve a conversation you disagree with; reply instead.
-- **CI** (the automatic check) runs on every push. A red ✗ means something failed. Click **Details**, read the first error, fix it, and push again.
+- **CI** (the automatic check) runs once your PR is ready for review, and on every push after that. It skips drafts and changes that touch only docs. A red ✗ means something failed. Click **Details**, read the first error, fix it, and push again.
 - Only Mohith merges. After the merge, run `git switch main` and `git pull`.
 
 ---

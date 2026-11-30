@@ -27,7 +27,7 @@ If she starts using Claude Code later, the rest of this file is also written for
 
 | Task | What | Week | ⏸ Waits for Mohith |
 |---|---|---|---|
-| BKZ-03 | Issue and PR templates, labels, board views, all 52 issues | 1 | Write access on GitHub; he may need to create the project board |
+| BKZ-03 | Issue and PR templates, labels, board views, all 53 issues | 1 | Write access on GitHub; he may need to create the project board |
 | BKZ-06 | UI kit components, built on Mohith's foundation | 1 | **BKZ-49** (tokens, Button example, galleries) |
 | BKZ-15 | Admin inventory screens | 2 | **BKZ-09** contract, **BKZ-14** admin shell, the written steps; **BKZ-50** for the images part |
 | BKZ-18 | Customer onboarding screens | 2 | **BKZ-09** contract, **BKZ-17** mobile shell, the written steps; policy texts for the consent part |

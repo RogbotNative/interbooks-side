@@ -1,9 +1,23 @@
 name: CI
 
+# The repo is private on GitHub Free, so every run is billed in Actions minutes (BKZ-53).
+# Runs are skipped when nothing CI checks has changed (docs only) and while a PR is a draft.
 on:
   pull_request:
+    # The defaults, plus ready_for_review: a draft gets its first run when it's marked ready.
+    types: [opened, synchronize, reopened, ready_for_review]
+    # Nothing CI checks reads these: Prettier ignores them (.prettierignore) and no test loads them.
+    # A change that also touches anything else still runs.
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+      - '.claude/**'
   push:
     branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+      - '.claude/**'
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -18,8 +32,11 @@ env:
 jobs:
   verify:
     name: verify
+    # Drafts don't run (a skipped job isn't billed); marking the PR ready starts the run.
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # A normal run takes about a minute; this only caps what a hung run can cost.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
