@@ -6,7 +6,7 @@
  * OpenAPI spec version: 1
  */
 import type { BucketListStatus } from './bucketListStatus';
-import type { BucketListSummaryOpenBatch } from './bucketListSummaryOpenBatch';
+import type { BucketListSummaryOutgoingBatch } from './bucketListSummaryOutgoingBatch';
 import type { Ref } from './ref';
 
 export interface BucketListSummary {
@@ -40,5 +40,5 @@ export interface BucketListSummary {
    */
   submittedAt: string | null;
   /** @nullable */
-  openBatch: BucketListSummaryOpenBatch;
+  outgoingBatch: BucketListSummaryOutgoingBatch;
 }

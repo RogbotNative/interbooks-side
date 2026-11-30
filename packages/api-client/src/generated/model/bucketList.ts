@@ -6,7 +6,7 @@
  * OpenAPI spec version: 1
  */
 import type { BucketListItem } from './bucketListItem';
-import type { BucketListOpenBatch } from './bucketListOpenBatch';
+import type { BucketListOutgoingBatch } from './bucketListOutgoingBatch';
 import type { BucketListStatus } from './bucketListStatus';
 import type { Ref } from './ref';
 
@@ -41,7 +41,7 @@ export interface BucketList {
    */
   submittedAt: string | null;
   /** @nullable */
-  openBatch: BucketListOpenBatch;
+  outgoingBatch: BucketListOutgoingBatch;
   /** @maxItems 10 */
   items: BucketListItem[];
   /** @nullable */

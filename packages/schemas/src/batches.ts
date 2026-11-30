@@ -49,8 +49,8 @@ export const AllocationProposalSchema = z
     proposedCopyIds: z.array(UuidSchema).max(BOOKS_PER_BATCH_MAX),
     /** booksPerBatch minus the proposed copies; > 0 means the batch would go out short. */
     shortBy: z.int().min(0),
-    /** BR-03: confirming is refused while the subscriber has an open batch. */
-    hasOpenBatch: z.boolean(),
+    /** BR-03 (swap rule): confirming is refused while a batch is going out or at home. */
+    hasOutgoingBatch: z.boolean(),
   })
   .meta({ id: 'AllocationProposal' });
 export type AllocationProposal = z.infer<typeof AllocationProposalSchema>;
@@ -58,7 +58,8 @@ export type AllocationProposal = z.infer<typeof AllocationProposalSchema>;
 /**
  * Confirms an allocation: copies go AVAILABLE → RESERVED and a CONFIRMED batch is created, all in
  * one transaction. Refused with COPY_NOT_AVAILABLE if any copy was taken meanwhile, with
- * OPEN_BATCH_EXISTS (BR-03) or with BATCH_TOO_LARGE (more copies than the plan's N, BR-01).
+ * OPEN_BATCH_EXISTS while a batch is going out or at home (BR-03; one coming back is fine, so
+ * the next batch can go out in a swap) or with BATCH_TOO_LARGE (more copies than the plan's N, BR-01).
  */
 export const ConfirmAllocationSchema = z
   .strictObject({

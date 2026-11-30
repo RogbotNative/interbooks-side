@@ -40,7 +40,7 @@ import {
   findSlot,
   findSubscriber,
   inspectionBatch,
-  openBatchOf,
+  outgoingBatchOf,
   replenishment,
 } from '../views';
 
@@ -58,7 +58,7 @@ export const batchHandlers = [
         .filter((l) => l.status === status)
         .filter((l) => {
           if (!q.queue) return true;
-          const allocated = openBatchOf(db, l.subscriberId) !== undefined;
+          const allocated = outgoingBatchOf(db, l.subscriberId) !== undefined;
           return l.status === 'SUBMITTED' && (q.queue === 'ALLOCATED') === allocated;
         })
         .filter((l) => {
@@ -178,7 +178,8 @@ export const batchHandlers = [
           'Only an approved subscriber with an active subscription gets a batch (BR-06).',
         );
       }
-      const open = openBatchOf(db, s.id);
+      // BR-03 (swap rule): one batch going out or at home at a time; one coming back is fine.
+      const open = outgoingBatchOf(db, s.id);
       if (open) {
         return apiError(
           409,

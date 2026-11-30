@@ -12,6 +12,8 @@ import {
   INSPECTION_OUTCOME_COPY_STATUS,
   MANUAL_COPY_TRANSITIONS,
   OPEN_BATCH_STATUSES,
+  OUTGOING_BATCH_STATUSES,
+  RETURNING_BATCH_STATUSES,
   REPLENISHMENT_TRANSITIONS,
   ReplenishmentStatusSchema,
   SUBSCRIBER_TRANSITIONS,
@@ -155,6 +157,15 @@ describe('copy rules', () => {
     for (const to of Object.values(INSPECTION_OUTCOME_COPY_STATUS)) {
       expect(canTransition(COPY_TRANSITIONS, 'IN_INSPECTION', to)).toBe(true);
     }
+  });
+
+  it('splits open batches into going out or at home, and coming back (BR-03 swap rule)', () => {
+    expect([...OUTGOING_BATCH_STATUSES]).toEqual(['CONFIRMED', 'DISPATCHED', 'DELIVERED']);
+    expect([...RETURNING_BATCH_STATUSES]).toEqual(['PICKUP_SCHEDULED', 'RETURNED']);
+    expect(OUTGOING_BATCH_STATUSES.some((s) => RETURNING_BATCH_STATUSES.includes(s))).toBe(false);
+    expect([...OPEN_BATCH_STATUSES].sort()).toEqual(
+      [...OUTGOING_BATCH_STATUSES, ...RETURNING_BATCH_STATUSES].sort(),
+    );
   });
 
   it('treats a batch as open until it is closed or cancelled (BR-03)', () => {

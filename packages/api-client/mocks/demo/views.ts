@@ -2,7 +2,7 @@
  * Turns demo records into API responses. Derived fields (counts, names, availability) are computed
  * here on every call, so an action anywhere shows up everywhere at once.
  */
-import { OPEN_BATCH_STATUSES } from '@bookz/schemas';
+import { OPEN_BATCH_STATUSES, OUTGOING_BATCH_STATUSES } from '@bookz/schemas';
 import type {
   AllocationProposal,
   Agent,
@@ -57,8 +57,16 @@ export const findPlan = (db: DemoStore, id: string) => db.plans.find((p) => p.id
 export const findSlot = (db: DemoStore, id: string) => db.slots.find((s) => s.id === id);
 export const findAgent = (db: DemoStore, id: string) => db.agents.find((a) => a.id === id);
 
+/** The subscriber's open batch, preferring the one going out or at home. */
 export const openBatchOf = (db: DemoStore, subscriberId: string) =>
+  outgoingBatchOf(db, subscriberId) ??
   db.batches.find((b) => b.subscriberId === subscriberId && isOpenBatch(b));
+
+/** The batch going out or at home; at most one (BR-03, swap rule). */
+export const outgoingBatchOf = (db: DemoStore, subscriberId: string) =>
+  db.batches.find(
+    (b) => b.subscriberId === subscriberId && OUTGOING_BATCH_STATUSES.includes(b.status),
+  );
 
 export const bucketListOf = (db: DemoStore, subscriberId: string) =>
   db.bucketLists.find((l) => l.subscriberId === subscriberId);
@@ -240,9 +248,9 @@ export function bucketListSummary(db: DemoStore, l: BucketListRec): BucketListSu
     itemCount: l.titleIds.length,
     allocatableCount: l.titleIds.filter((id) => availableCopiesOf(db, id).length > 0).length,
     submittedAt: l.submittedAt,
-    openBatch: (() => {
-      const open = openBatchOf(db, l.subscriberId);
-      return open ? { id: open.id, reference: open.reference, status: open.status } : null;
+    outgoingBatch: (() => {
+      const out = outgoingBatchOf(db, l.subscriberId);
+      return out ? { id: out.id, reference: out.reference, status: out.status } : null;
     })(),
   };
 }
@@ -301,7 +309,7 @@ export function allocationProposal(db: DemoStore, l: BucketListRec): AllocationP
     items,
     proposedCopyIds: proposed,
     shortBy: Math.max(n - proposed.length, 0),
-    hasOpenBatch: openBatchOf(db, s.id) !== undefined,
+    hasOutgoingBatch: outgoingBatchOf(db, s.id) !== undefined,
   };
 }
 
@@ -474,7 +482,7 @@ export function dashboard(db: DemoStore, canSeeMoney: boolean): Dashboard {
     activeSubscribers: db.subscribers.filter((s) => s.subscription?.status === 'ACTIVE').length,
     pendingApprovals: db.subscribers.filter((s) => s.status === 'PENDING_APPROVAL').length,
     bucketListsAwaitingAllocation: db.bucketLists.filter(
-      (l) => l.status === 'SUBMITTED' && !openBatchOf(db, l.subscriberId),
+      (l) => l.status === 'SUBMITTED' && !outgoingBatchOf(db, l.subscriberId),
     ).length,
     booksOut: db.copies.filter((c) => c.status === 'OUT_WITH_SUBSCRIBER').length,
     booksAvailable: db.copies.filter((c) => c.status === 'AVAILABLE').length,

@@ -5,11 +5,12 @@
  *
  * Statuses agree with docs/PRODUCT.md §4: a copy is RESERVED only in a CONFIRMED/DISPATCHED batch,
  * OUT_WITH_SUBSCRIBER only in a DELIVERED/PICKUP_SCHEDULED one, IN_INSPECTION only in a RETURNED
- * one, and no subscriber ever has two open batches (BR-03). Money is integer paise; the fees are
+ * one, and no subscriber has more than one batch going out or at home, or more than one coming
+ * back (BR-03 swap rule). Money is integer paise; the fees are
  * placeholders until DECISION-10.
  */
 import { base, en, en_IN, Faker } from '@faker-js/faker';
-import { OPEN_BATCH_STATUSES } from '@bookz/schemas';
+import { OUTGOING_BATCH_STATUSES, RETURNING_BATCH_STATUSES } from '@bookz/schemas';
 import type {
   AdBanner,
   Address,
@@ -1013,8 +1014,8 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
           requestedAt: at(2, '21:05'),
         };
         if (scenario === 'PICKUP_SCHEDULED') {
-          // BR-03 keeps one open batch per subscriber, so the demo schedules a PICKUP (see
-          // TODO(DECISION-06) in the PR: a same-visit SWAP needs the next batch confirmed first).
+          // A PICKUP for now. Once staff confirms the next batch (allowed while this one is
+          // coming back, BR-03 swap rule), the visit can be a SWAP instead.
           const task = addTask({
             type: 'PICKUP',
             status: 'ASSIGNED',
@@ -1416,12 +1417,12 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
     );
   audit.sort((a, b) => b.at.localeCompare(a.at));
 
-  // Every open batch must be the subscriber's only one (BR-03).
+  // BR-03 (swap rule): at most one batch going out or at home, and one coming back.
   for (const s of subscribers) {
-    const open = batches.filter(
-      (b) => b.subscriberId === s.id && OPEN_BATCH_STATUSES.includes(b.status),
-    );
-    if (open.length > 1) throw new Error(`Demo data broke BR-03 for ${s.name}`);
+    for (const group of [OUTGOING_BATCH_STATUSES, RETURNING_BATCH_STATUSES]) {
+      const held = batches.filter((b) => b.subscriberId === s.id && group.includes(b.status));
+      if (held.length > 1) throw new Error(`Demo data broke BR-03 for ${s.name}`);
+    }
   }
 
   return {

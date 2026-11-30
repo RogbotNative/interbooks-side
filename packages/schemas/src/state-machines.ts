@@ -79,13 +79,25 @@ export const BATCH_TRANSITIONS: TransitionTable<BatchStatus> = {
   CANCELLED: [],
 };
 
-/** A batch is open until it is closed or cancelled (BR-03: at most one open batch). */
-export const OPEN_BATCH_STATUSES: readonly BatchStatus[] = [
+/**
+ * BR-03 as decided on 2026-11-30 so a swap can happen in one visit: a subscriber has at most ONE
+ * batch going out or at home (OUTGOING) and at most ONE coming back (RETURNING) at a time. The next
+ * batch can be confirmed while the old one waits for pickup or inspection, never while one is
+ * still going out or at home. The database enforces both (partial unique indexes on batches).
+ */
+export const OUTGOING_BATCH_STATUSES: readonly BatchStatus[] = [
   'CONFIRMED',
   'DISPATCHED',
   'DELIVERED',
-  'PICKUP_SCHEDULED',
-  'RETURNED',
+];
+
+/** Coming back: pickup scheduled, or returned and waiting for inspection. */
+export const RETURNING_BATCH_STATUSES: readonly BatchStatus[] = ['PICKUP_SCHEDULED', 'RETURNED'];
+
+/** A batch is open until it is closed or cancelled: outgoing or returning. */
+export const OPEN_BATCH_STATUSES: readonly BatchStatus[] = [
+  ...OUTGOING_BATCH_STATUSES,
+  ...RETURNING_BATCH_STATUSES,
 ];
 
 /* §4.3 Subscription -------------------------------------------------------------------------- */

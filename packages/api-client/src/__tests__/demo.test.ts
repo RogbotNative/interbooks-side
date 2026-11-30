@@ -1,6 +1,8 @@
 import {
   CopyCodeSchema,
   OPEN_BATCH_STATUSES,
+  OUTGOING_BATCH_STATUSES,
+  RETURNING_BATCH_STATUSES,
   PaiseSchema,
   type BatchStatus,
   type CopyStatus,
@@ -18,6 +20,7 @@ import {
   changeCopyStatus,
   configureApiClient,
   confirmAllocation,
+  createDeliveryTask,
   exportInventory,
   exportPayments,
   getAllocationProposal,
@@ -84,12 +87,12 @@ describe('demo data', () => {
     expect(again.copies.map((c) => c.status)).toEqual(db.copies.map((c) => c.status));
   });
 
-  it('never gives a subscriber two open batches (BR-03)', () => {
+  it('gives a subscriber at most one batch going out and one coming back (BR-03 swap rule)', () => {
     for (const s of db.subscribers) {
-      const open = db.batches.filter(
-        (b) => b.subscriberId === s.id && OPEN_BATCH_STATUSES.includes(b.status),
-      );
-      expect(open.length).toBeLessThanOrEqual(1);
+      for (const group of [OUTGOING_BATCH_STATUSES, RETURNING_BATCH_STATUSES]) {
+        const held = db.batches.filter((b) => b.subscriberId === s.id && group.includes(b.status));
+        expect(held.length).toBeLessThanOrEqual(1);
+      }
     }
   });
 
@@ -282,11 +285,68 @@ describe('allocation (hard rule 5, BR-01..03)', () => {
     const page = await listBucketLists({ queue: 'AWAITING_ALLOCATION', limit: 100 });
     const { bucketListsAwaitingAllocation } = await getDashboard();
     expect(page.items).toHaveLength(bucketListsAwaitingAllocation);
-    for (const item of page.items) expect(item.openBatch).toBeNull();
+    for (const item of page.items) expect(item.outgoingBatch).toBeNull();
 
     const allocated = await listBucketLists({ queue: 'ALLOCATED', limit: 100 });
     expect(allocated.items.length).toBeGreaterThan(0);
-    for (const item of allocated.items) expect(item.openBatch).not.toBeNull();
+    for (const item of allocated.items) expect(item.outgoingBatch).not.toBeNull();
+  });
+
+  it('confirms the next batch while the old one is coming back, so one visit can swap them', async () => {
+    // A subscriber whose batch waits for pickup, with no pickup task yet, and a submitted list.
+    const returning = db.batches.find(
+      (b) =>
+        b.status === 'PICKUP_SCHEDULED' &&
+        !db.tasks.some((t) => t.pickupBatchId === b.id && t.status === 'ASSIGNED') &&
+        db.bucketLists.some((l) => l.subscriberId === b.subscriberId && l.status === 'SUBMITTED'),
+    );
+    if (!returning) throw new Error('The demo data has no subscriber waiting for a swap');
+    const list = db.bucketLists.find((l) => l.subscriberId === returning.subscriberId)!;
+
+    const proposal = await getAllocationProposal(list.id);
+    expect(proposal.hasOutgoingBatch).toBe(false);
+    const next = await confirmAllocation({
+      bucketListId: list.id,
+      copyIds: proposal.proposedCopyIds,
+      allowShort: true,
+    });
+    expect(next.status).toBe('CONFIRMED');
+
+    const slot = db.slots.find((s) => s.date > db.today)!;
+    const swap = await createDeliveryTask({
+      type: 'SWAP',
+      agentId: db.agents[0]!.id,
+      slotId: slot.id,
+      deliveryBatchId: next.id,
+      pickupBatchId: returning.id,
+    });
+    expect(swap).toMatchObject({ type: 'SWAP', status: 'ASSIGNED' });
+
+    // Now one is going out: a third batch is refused until this one comes back.
+    const again = await failure(
+      confirmAllocation({
+        bucketListId: list.id,
+        copyIds: proposal.proposedCopyIds,
+        allowShort: true,
+      }),
+    );
+    expect(again).toMatchObject({ status: 409 });
+  });
+
+  it('refuses a new batch while one is still at home (DELIVERED)', async () => {
+    const home = db.batches.find(
+      (b) =>
+        b.status === 'DELIVERED' &&
+        db.subscribers.find((s) => s.id === b.subscriberId)?.subscription?.status === 'ACTIVE',
+    )!;
+    const list = db.bucketLists.find((l) => l.subscriberId === home.subscriberId)!;
+    const copy = db.copies.find((c) => c.status === 'AVAILABLE')!;
+    list.status = 'SUBMITTED';
+    list.titleIds = [copy.titleId];
+    const error = await failure(
+      confirmAllocation({ bucketListId: list.id, copyIds: [copy.id], allowShort: true }),
+    );
+    expect(error).toMatchObject({ status: 409, code: 'OPEN_BATCH_EXISTS' });
   });
 
   it('confirms a proposal: a CONFIRMED batch with RESERVED copies', async () => {

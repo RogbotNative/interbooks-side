@@ -28,5 +28,5 @@ export interface AllocationProposal {
    * @maximum 9007199254740991
    */
   shortBy: number;
-  hasOpenBatch: boolean;
+  hasOutgoingBatch: boolean;
 }

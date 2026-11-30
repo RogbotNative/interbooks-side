@@ -40,7 +40,7 @@ export const getListBucketListsResponseMock = (
       faker.date.past().toISOString().slice(0, 19) + 'Z',
       null,
     ]),
-    openBatch: faker.helpers.arrayElement([
+    outgoingBatch: faker.helpers.arrayElement([
       {
         id: faker.string.uuid(),
         reference: (() => `B-${faker.string.numeric(5)}`)(),
@@ -77,7 +77,7 @@ export const getGetBucketListResponseMock = (
     faker.date.past().toISOString().slice(0, 19) + 'Z',
     null,
   ]),
-  openBatch: faker.helpers.arrayElement([
+  outgoingBatch: faker.helpers.arrayElement([
     {
       id: faker.string.uuid(),
       reference: (() => `B-${faker.string.numeric(5)}`)(),
@@ -123,7 +123,7 @@ export const getReturnBucketListResponseMock = (
     faker.date.past().toISOString().slice(0, 19) + 'Z',
     null,
   ]),
-  openBatch: faker.helpers.arrayElement([
+  outgoingBatch: faker.helpers.arrayElement([
     {
       id: faker.string.uuid(),
       reference: (() => `B-${faker.string.numeric(5)}`)(),
@@ -178,7 +178,7 @@ export const getGetAllocationProposalResponseMock = (
     (_, i) => i + 1,
   ).map(() => faker.string.uuid()),
   shortBy: faker.number.int({ min: 0, max: 9007199254740991 }),
-  hasOpenBatch: faker.datatype.boolean(),
+  hasOutgoingBatch: faker.datatype.boolean(),
   ...overrideResponse,
 });
 

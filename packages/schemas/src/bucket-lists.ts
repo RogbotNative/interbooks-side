@@ -43,11 +43,12 @@ export const BucketListSummarySchema = z
     allocatableCount: z.int().min(0).max(BUCKET_LIST_MAX_TITLES),
     submittedAt: IsoDateTimeSchema.nullable(),
     /**
-     * The subscriber's open batch, if any. A SUBMITTED list with a CONFIRMED batch is already
-     * allocated and stays locked until dispatch (BR-04); with any open batch, confirming another
-     * is refused (BR-03).
+     * The subscriber's batch going out or at home (CONFIRMED, DISPATCHED or DELIVERED), if any.
+     * While there is one, confirming another is refused (BR-03, swap rule). A SUBMITTED list with
+     * a CONFIRMED batch is already allocated and stays locked until dispatch (BR-04). A batch
+     * coming back (PICKUP_SCHEDULED, RETURNED) doesn't count: the next batch can go out with it.
      */
-    openBatch: z
+    outgoingBatch: z
       .strictObject({ id: UuidSchema, reference: z.string(), status: BatchStatusSchema })
       .nullable(),
   })
