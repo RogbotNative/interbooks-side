@@ -55,5 +55,6 @@
 | [BKZ-51](BKZ-51.md) | Inbox polling and unread badge hooks (mobile) | 5 | Mohith | 0.5–1 | 17, 34 contract |
 | [BKZ-52](BKZ-52.md) | Admin mock mode: every page on the contract's mocks, no API needed | 2 | Mohith | 0.5 | 14 |
 | [BKZ-53](BKZ-53.md) | Cut CI minutes: skip docs-only and draft runs | 2 | Mohith | 0.25 | — |
+| [BKZ-54](BKZ-54.md) | Admin mock mode answers as the signed-in role | 2 | Mohith | 0.25 | 09, 52 |
 
 Jaishree's cards each have a "For Jaishree: parts and steps" section with a ⏸ "Wait for Mohith" box. See `docs/guides/beginner-handbook.md`.

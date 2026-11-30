@@ -1,5 +1,7 @@
-import { handlers } from '@bookz/api-client/mocks';
+import { handlers, setDemoRole } from '@bookz/api-client/mocks';
 import { setupWorker } from 'msw/browser';
+import type { AuthAdapter } from '../lib/auth/adapter';
+import { followSignIns as followSignInsWith } from './followSignIns';
 import { onUnhandledRequest } from './unhandledRequest';
 
 /**
@@ -16,4 +18,9 @@ export async function startWorker(): Promise<void> {
     onUnhandledRequest,
     serviceWorker: { url: '/mockServiceWorker.js' },
   });
+}
+
+/** The sign-in adapter, wrapped so the mocks answer as whoever signs in (see followSignIns.ts). */
+export function followSignIns(adapter: AuthAdapter): AuthAdapter {
+  return followSignInsWith(adapter, setDemoRole);
 }

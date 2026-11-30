@@ -13,17 +13,17 @@ import { buildRoutes } from './router/routes';
 initApi();
 loadWebFonts();
 
-const adapter = createAuthAdapter();
-
 const root = document.getElementById('root');
 if (!root) {
   throw new Error('index.html is missing the #root element');
 }
 
 // Mock mode (dev only) must answer before the first API call. The router is created afterwards
-// too, because creating it runs the first page's loaders straight away.
+// too, because creating it runs the first page's loaders straight away. In mock mode the sign-in
+// adapter is wrapped so the mocks answer as whoever signs in (Staff never sees Super Admin data).
 startMockMode().then(
-  () => {
+  (mockMode) => {
+    const adapter = mockMode ? mockMode.followSignIns(createAuthAdapter()) : createAuthAdapter();
     const router = createBrowserRouter(buildRoutes(adminRoutes));
     createRoot(root).render(
       <StrictMode>

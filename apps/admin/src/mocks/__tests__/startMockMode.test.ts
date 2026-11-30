@@ -2,8 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { startMockMode } from '../startMockMode';
 
 // The real worker needs a browser with service workers; here we only check whether it is started.
-const { startWorker } = vi.hoisted(() => ({ startWorker: vi.fn<() => Promise<void>>() }));
-vi.mock('../browser', () => ({ startWorker }));
+const { startWorker, followSignIns } = vi.hoisted(() => ({
+  startWorker: vi.fn<() => Promise<void>>(),
+  followSignIns: vi.fn(),
+}));
+vi.mock('../browser', () => ({ startWorker, followSignIns }));
 
 beforeEach(() => {
   startWorker.mockReset();
@@ -23,16 +26,18 @@ describe('startMockMode', () => {
       started = true;
     });
 
-    await expect(startMockMode()).resolves.toBe(true);
+    const mockMode = await startMockMode();
     expect(startWorker).toHaveBeenCalledTimes(1);
     expect(started).toBe(true);
+    // The app gets the sign-in wrapper that keeps the mocks on the signed-in role.
+    expect(mockMode).toEqual({ followSignIns });
   });
 
   it('leaves the worker alone in the dev server without the flag', async () => {
     vi.stubEnv('DEV', true);
     vi.stubEnv('VITE_USE_MOCKS', undefined);
 
-    await expect(startMockMode()).resolves.toBe(false);
+    await expect(startMockMode()).resolves.toBeNull();
     expect(startWorker).not.toHaveBeenCalled();
   });
 
@@ -40,7 +45,7 @@ describe('startMockMode', () => {
     vi.stubEnv('DEV', false);
     vi.stubEnv('VITE_USE_MOCKS', 'true');
 
-    await expect(startMockMode()).resolves.toBe(false);
+    await expect(startMockMode()).resolves.toBeNull();
     expect(startWorker).not.toHaveBeenCalled();
   });
 

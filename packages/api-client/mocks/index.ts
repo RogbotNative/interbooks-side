@@ -8,7 +8,7 @@ import { demoHandlers } from './demo';
 import * as generated from './generated/index.msw';
 
 export * from './generated/index.msw';
-export { DEMO_ROLE_HEADER, demoHandlers, demoStore, resetDemoStore } from './demo';
+export { DEMO_ROLE_HEADER, demoHandlers, demoStore, resetDemoStore, setDemoRole } from './demo';
 
 /** One random handler per documented operation, picked up automatically as tags are generated. */
 export const generatedHandlers = Object.values(generated).flatMap((tagHandlers) => tagHandlers());

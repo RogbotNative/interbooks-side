@@ -7,7 +7,7 @@ import {
 } from '@bookz/schemas';
 import { setupServer } from 'msw/node';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { DEMO_ROLE_HEADER, demoHandlers, resetDemoStore } from '../../mocks';
+import { DEMO_ROLE_HEADER, demoHandlers, resetDemoStore, setDemoRole } from '../../mocks';
 import type { DemoStore } from '../../mocks/demo/store';
 import {
   ApiError,
@@ -46,6 +46,7 @@ beforeAll(() => {
 });
 beforeEach(() => {
   db = resetDemoStore(new Date('2026-11-30T05:30:00.000Z'));
+  setDemoRole(null);
 });
 afterAll(() => server.close());
 
@@ -226,6 +227,39 @@ describe('subscriber actions', () => {
     const error = await failure(approveSubscriber(pending.id, {}, asStaff));
     expect(error).toMatchObject({ status: 403, code: 'FORBIDDEN' });
     expect(db.subscribers.find((s) => s.id === pending.id)!.status).toBe('PENDING_APPROVAL');
+  });
+});
+
+describe('the demo answers as whoever is signed in (admin mock mode)', () => {
+  it('scopes to Staff once Staff signs in, with no header on the request', async () => {
+    setDemoRole('STAFF');
+    expect((await getDashboard()).revenueThisMonthPaise).toBeNull();
+    expect(await failure(listPayments({}))).toMatchObject({ status: 403, code: 'FORBIDDEN' });
+  });
+
+  it('answers as Super Admin again after Super Admin signs in', async () => {
+    setDemoRole('STAFF');
+    setDemoRole('SUPER_ADMIN');
+    expect(Number.isInteger((await getDashboard()).revenueThisMonthPaise)).toBe(true);
+  });
+
+  it('falls back to Super Admin when nobody is signed in', async () => {
+    setDemoRole(null);
+    expect((await listPayments({})).items.length).toBeGreaterThan(0);
+  });
+
+  it('lets the request header override the signed-in role, either way', async () => {
+    setDemoRole('STAFF');
+    const asSuperAdmin = { headers: { [DEMO_ROLE_HEADER]: 'SUPER_ADMIN' } };
+    expect(Number.isInteger((await getDashboard(asSuperAdmin)).revenueThisMonthPaise)).toBe(true);
+    setDemoRole('SUPER_ADMIN');
+    expect((await getDashboard(asStaff)).revenueThisMonthPaise).toBeNull();
+  });
+
+  it('ignores an unknown role in the header and keeps the signed-in role', async () => {
+    setDemoRole('STAFF');
+    const forged = { headers: { [DEMO_ROLE_HEADER]: 'ROOT' } };
+    expect((await getDashboard(forged)).revenueThisMonthPaise).toBeNull();
   });
 });
 
