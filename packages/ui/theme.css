@@ -1,0 +1,95 @@
+/*
+ * Bookz Tailwind theme — the "Designer's cut" look (DECISION-16).
+ * Mirrors packages/ui/src/tokens/tokens.ts; a test fails if they drift apart.
+ *
+ * Use it from a Tailwind entry CSS file:
+ *   @import 'tailwindcss';
+ *   @import '@bookz/ui/theme.css';
+ *
+ * Tailwind's default colours, fonts, text sizes, radii and shadows are cleared, so only these
+ * token classes exist: bg-forest, text-ink, font-serif, text-heading, rounded-lg, shadow-raised…
+ * Spacing keeps Tailwind's 4 px scale, which matches the `space` tokens.
+ */
+@theme {
+  --color-*: initial;
+  --color-forest: #1f3d33;
+  --color-ink: #1c1a17;
+  --color-muted: #665f55;
+  --color-background: #f6f1e8;
+  --color-surface: #fffdf9;
+  --color-sand: #e5dccd;
+  --color-sand-soft: #efe7da;
+  --color-sage: #c7d6cd;
+  --color-green-soft: #e2eae3;
+  --color-amber: #e9a23b;
+  --color-amber-soft: #faebcf;
+  --color-terracotta: #a9472a;
+  --color-rose-soft: #f4e0d6;
+  --color-slate-soft: #e3e7ec;
+  --color-white: #ffffff;
+
+  --font-*: initial;
+  --font-serif: 'Literata', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-*: initial;
+  --text-display: 34px;
+  --text-display--line-height: 38px;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 600;
+  --text-title: 26px;
+  --text-title--line-height: 30px;
+  --text-title--letter-spacing: -0.01em;
+  --text-title--font-weight: 600;
+  --text-heading: 22px;
+  --text-heading--line-height: 28px;
+  --text-heading--letter-spacing: -0.01em;
+  --text-heading--font-weight: 600;
+  --text-subheading: 20px;
+  --text-subheading--line-height: 26px;
+  --text-subheading--letter-spacing: 0em;
+  --text-subheading--font-weight: 600;
+  --text-body-large: 15px;
+  --text-body-large--line-height: 22px;
+  --text-body-large--letter-spacing: 0em;
+  --text-body-large--font-weight: 400;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-body--letter-spacing: 0em;
+  --text-body--font-weight: 400;
+  --text-body-small: 13px;
+  --text-body-small--line-height: 18px;
+  --text-body-small--letter-spacing: 0em;
+  --text-body-small--font-weight: 400;
+  --text-caption: 12.5px;
+  --text-caption--line-height: 18px;
+  --text-caption--letter-spacing: 0em;
+  --text-caption--font-weight: 400;
+  --text-label: 11px;
+  --text-label--line-height: 15px;
+  --text-label--letter-spacing: 0.1em;
+  --text-label--font-weight: 700;
+  --text-button-large: 16.5px;
+  --text-button-large--line-height: 20px;
+  --text-button-large--letter-spacing: 0em;
+  --text-button-large--font-weight: 800;
+  --text-button: 14px;
+  --text-button--line-height: 18px;
+  --text-button--letter-spacing: 0em;
+  --text-button--font-weight: 800;
+
+  --radius-*: initial;
+  --radius-cover: 2px;
+  --radius-xs: 4px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 18px;
+  --radius-xxl: 22px;
+  --radius-pill: 9999px;
+
+  --shadow-*: initial;
+  --shadow-raised: 0 10px 22px -12px rgba(22, 48, 42, 0.8);
+  --shadow-card: 0 8px 12px -6px rgba(40, 28, 10, 0.55);
+  --shadow-cover: 0 16px 24px -14px rgba(0, 0, 0, 0.7);
+}

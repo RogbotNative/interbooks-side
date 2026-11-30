@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+@import '@bookz/ui/theme.css';
+
+/* Let Tailwind see the class names used inside the UI kit. */
+@source '../../../../packages/ui/src';
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+}

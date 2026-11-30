@@ -1,3 +1,6 @@
-// @bookz/ui — monochrome design system shared by admin (web) and mobile (native).
-// Tokens and base components are built in BKZ-06 (see docs/tasks/BKZ-06.md and docs/PRODUCT.md §6).
-export {};
+// @bookz/ui — the Bookz design system in the "Designer's cut" look (DECISION-16).
+// Tokens are the single source of truth; components use nothing else.
+// How to add a component: packages/ui/README.md.
+export * from './tokens';
+export { GOOGLE_FONTS_URL, useBookzFonts } from './fonts';
+export * from './button';
