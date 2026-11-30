@@ -114,6 +114,25 @@ describe('demo data', () => {
     }
   });
 
+  it.each([0, 1, 2, 3, 4, 5, 6])(
+    'stays consistent whatever day the demo runs (today + %d days)',
+    (days) => {
+      const d = resetDemoStore(
+        new Date(Date.parse('2026-11-30T05:30:00.000Z') + days * 86_400_000),
+      );
+      const ist = (iso: string) =>
+        new Date(Date.parse(iso) + 330 * 60_000).toISOString().slice(0, 10);
+      for (const t of d.tasks) {
+        const slotDate = d.slots.find((s) => s.id === t.slotId)!.date;
+        if (t.startedAt) expect(ist(t.startedAt)).toBe(slotDate);
+        if (t.completedAt) expect(ist(t.completedAt)).toBe(slotDate);
+      }
+      expect(d.tasks.some((t) => d.slots.find((s) => s.id === t.slotId)!.date === d.today)).toBe(
+        true,
+      );
+    },
+  );
+
   it('stores money as integer paise only', () => {
     const amounts = [
       ...db.plans.flatMap((p) => [p.monthlyFeePaise, p.depositPaise]),

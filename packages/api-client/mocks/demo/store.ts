@@ -402,9 +402,11 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
     { startTime: '14:00', endTime: '17:00', capacity: 8 },
     { startTime: '17:00', endTime: '20:00', capacity: 6 },
   ];
-  const slotTemplates = [1, 2, 3, 4, 5, 6].flatMap((weekday) =>
-    windows.map((w) => ({ id: id(), weekday, ...w })),
-  );
+  // Monday to Saturday all day, Sunday mornings only, so a demo on any day has a delivery board.
+  const slotTemplates = [
+    ...[1, 2, 3, 4, 5, 6].flatMap((weekday) => windows.map((w) => ({ id: id(), weekday, ...w }))),
+    { id: id(), weekday: 7, ...windows[0]! },
+  ];
   const settings: Settings = {
     support: {
       phone: '+918045671234',
@@ -438,13 +440,26 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
       });
     }
   }
-  /** The n-th slot on or after `offset` days from today (Sundays have none). */
+  /**
+   * The n-th slot `offset` days from today. If that day has none, the nearest day that does:
+   * earlier for past offsets (so history stays in the past), later otherwise.
+   */
   const slotOn = (offset: number, n = 0): SlotRec => {
-    for (let o = offset; o <= 7; o += 1) {
+    const step = offset < 0 ? -1 : 1;
+    for (let o = offset; o >= -2 && o <= 7; o += step) {
       const daySlots = slots.filter((s) => s.date === addDays(today, o));
       if (daySlots.length > 0) return daySlots[n % daySlots.length]!;
     }
-    return slots[slots.length - 1]!;
+    return slots[0]!;
+  };
+  /** `HH:mm` plus some minutes, as an instant on the slot's day. */
+  const during = (slot: SlotRec, minutes: number) => {
+    const [h, m] = slot.startTime.split(':').map(Number) as [number, number];
+    const total = h * 60 + m + minutes;
+    return istInstant(
+      slot.date,
+      `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`,
+    );
   };
 
   /* Catalogue ------------------------------------------------------------------------------- */
@@ -1018,7 +1033,8 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
       case 'RETURNED':
       case 'RETURNED_PARTLY_INSPECTED': {
         const list = makeList(s, 'SUBMITTED', size, 3);
-        const returnedAt = istInstant(addDays(today, -1), '15:30');
+        const pickupSlot = slotOn(-1, scenario === 'RETURNED' ? 0 : 1);
+        const returnedAt = during(pickupSlot, 85);
         const batch = makeBatch(
           s,
           list,
@@ -1031,11 +1047,11 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
           type: 'PICKUP',
           status: 'COMPLETED',
           subscriberId: s.id,
-          slotId: slotOn(-1, 1).id,
+          slotId: pickupSlot.id,
           agentId: nextAgent().id,
           deliveryBatchId: null,
           pickupBatchId: batch.id,
-          startedAt: istInstant(addDays(today, -1), '15:05'),
+          startedAt: during(pickupSlot, 60),
           completedAt: returnedAt,
           proofs: [
             {
