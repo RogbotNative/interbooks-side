@@ -27,7 +27,8 @@ export const getListAuditLogResponseMock = (
       },
       null,
     ]),
-    action: faker.helpers.fromRegExp('^[a-z_]+\\.[a-z_]+$'),
+    action: (() =>
+      faker.helpers.arrayElement(['subscriber.approve', 'copy.retire', 'batch.confirm']))(),
     entityType: faker.helpers.arrayElement(Object.values(AuditEntityType)),
     entityId: faker.string.uuid(),
     summary: faker.string.alpha({ length: { min: 1, max: 20 } }),

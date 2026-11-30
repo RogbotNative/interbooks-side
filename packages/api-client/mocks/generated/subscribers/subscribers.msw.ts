@@ -30,7 +30,10 @@ export const getListSubscribersResponseMock = (
   items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({
     id: faker.string.uuid(),
     name: faker.string.alpha({ length: { min: 1, max: 20 } }),
-    phone: faker.helpers.fromRegExp('^\\+91[6-9]\\d{9}$'),
+    phone: faker.helpers.arrayElement([
+      (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+      null,
+    ]),
     email: faker.helpers.arrayElement([faker.internet.email(), null]),
     status: faker.helpers.arrayElement(Object.values(SubscriberStatus)),
     city: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 10, max: 20 } }), null]),
@@ -60,7 +63,10 @@ export const getGetSubscriberResponseMock = (
 ): Subscriber => ({
   id: faker.string.uuid(),
   name: faker.string.alpha({ length: { min: 1, max: 20 } }),
-  phone: faker.helpers.fromRegExp('^\\+91[6-9]\\d{9}$'),
+  phone: faker.helpers.arrayElement([
+    (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+    null,
+  ]),
   email: faker.helpers.arrayElement([faker.internet.email(), null]),
   status: faker.helpers.arrayElement(Object.values(SubscriberStatus)),
   city: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 10, max: 20 } }), null]),
@@ -90,7 +96,7 @@ export const getGetSubscriberResponseMock = (
       ]),
       city: faker.string.alpha({ length: { min: 1, max: 100 } }),
       state: faker.string.alpha({ length: { min: 1, max: 100 } }),
-      pincode: faker.helpers.fromRegExp('^[1-9]\\d{5}$'),
+      pincode: (() => `5600${faker.string.numeric(2)}`)(),
     },
     null,
   ]),
@@ -125,7 +131,7 @@ export const getGetSubscriberResponseMock = (
   openBatch: faker.helpers.arrayElement([
     {
       id: faker.string.uuid(),
-      reference: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      reference: (() => `B-${faker.string.numeric(5)}`)(),
       status: faker.helpers.arrayElement(Object.values(BatchStatus)),
     },
     null,
@@ -159,7 +165,10 @@ export const getApproveSubscriberResponseMock = (
 ): Subscriber => ({
   id: faker.string.uuid(),
   name: faker.string.alpha({ length: { min: 1, max: 20 } }),
-  phone: faker.helpers.fromRegExp('^\\+91[6-9]\\d{9}$'),
+  phone: faker.helpers.arrayElement([
+    (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+    null,
+  ]),
   email: faker.helpers.arrayElement([faker.internet.email(), null]),
   status: faker.helpers.arrayElement(Object.values(SubscriberStatus)),
   city: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 10, max: 20 } }), null]),
@@ -189,7 +198,7 @@ export const getApproveSubscriberResponseMock = (
       ]),
       city: faker.string.alpha({ length: { min: 1, max: 100 } }),
       state: faker.string.alpha({ length: { min: 1, max: 100 } }),
-      pincode: faker.helpers.fromRegExp('^[1-9]\\d{5}$'),
+      pincode: (() => `5600${faker.string.numeric(2)}`)(),
     },
     null,
   ]),
@@ -224,7 +233,7 @@ export const getApproveSubscriberResponseMock = (
   openBatch: faker.helpers.arrayElement([
     {
       id: faker.string.uuid(),
-      reference: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      reference: (() => `B-${faker.string.numeric(5)}`)(),
       status: faker.helpers.arrayElement(Object.values(BatchStatus)),
     },
     null,
@@ -258,7 +267,10 @@ export const getRejectSubscriberResponseMock = (
 ): Subscriber => ({
   id: faker.string.uuid(),
   name: faker.string.alpha({ length: { min: 1, max: 20 } }),
-  phone: faker.helpers.fromRegExp('^\\+91[6-9]\\d{9}$'),
+  phone: faker.helpers.arrayElement([
+    (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+    null,
+  ]),
   email: faker.helpers.arrayElement([faker.internet.email(), null]),
   status: faker.helpers.arrayElement(Object.values(SubscriberStatus)),
   city: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 10, max: 20 } }), null]),
@@ -288,7 +300,7 @@ export const getRejectSubscriberResponseMock = (
       ]),
       city: faker.string.alpha({ length: { min: 1, max: 100 } }),
       state: faker.string.alpha({ length: { min: 1, max: 100 } }),
-      pincode: faker.helpers.fromRegExp('^[1-9]\\d{5}$'),
+      pincode: (() => `5600${faker.string.numeric(2)}`)(),
     },
     null,
   ]),
@@ -323,7 +335,7 @@ export const getRejectSubscriberResponseMock = (
   openBatch: faker.helpers.arrayElement([
     {
       id: faker.string.uuid(),
-      reference: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      reference: (() => `B-${faker.string.numeric(5)}`)(),
       status: faker.helpers.arrayElement(Object.values(BatchStatus)),
     },
     null,
@@ -357,7 +369,10 @@ export const getSuspendSubscriberResponseMock = (
 ): Subscriber => ({
   id: faker.string.uuid(),
   name: faker.string.alpha({ length: { min: 1, max: 20 } }),
-  phone: faker.helpers.fromRegExp('^\\+91[6-9]\\d{9}$'),
+  phone: faker.helpers.arrayElement([
+    (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+    null,
+  ]),
   email: faker.helpers.arrayElement([faker.internet.email(), null]),
   status: faker.helpers.arrayElement(Object.values(SubscriberStatus)),
   city: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 10, max: 20 } }), null]),
@@ -387,7 +402,7 @@ export const getSuspendSubscriberResponseMock = (
       ]),
       city: faker.string.alpha({ length: { min: 1, max: 100 } }),
       state: faker.string.alpha({ length: { min: 1, max: 100 } }),
-      pincode: faker.helpers.fromRegExp('^[1-9]\\d{5}$'),
+      pincode: (() => `5600${faker.string.numeric(2)}`)(),
     },
     null,
   ]),
@@ -422,7 +437,7 @@ export const getSuspendSubscriberResponseMock = (
   openBatch: faker.helpers.arrayElement([
     {
       id: faker.string.uuid(),
-      reference: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      reference: (() => `B-${faker.string.numeric(5)}`)(),
       status: faker.helpers.arrayElement(Object.values(BatchStatus)),
     },
     null,
@@ -456,7 +471,10 @@ export const getReinstateSubscriberResponseMock = (
 ): Subscriber => ({
   id: faker.string.uuid(),
   name: faker.string.alpha({ length: { min: 1, max: 20 } }),
-  phone: faker.helpers.fromRegExp('^\\+91[6-9]\\d{9}$'),
+  phone: faker.helpers.arrayElement([
+    (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+    null,
+  ]),
   email: faker.helpers.arrayElement([faker.internet.email(), null]),
   status: faker.helpers.arrayElement(Object.values(SubscriberStatus)),
   city: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 10, max: 20 } }), null]),
@@ -486,7 +504,7 @@ export const getReinstateSubscriberResponseMock = (
       ]),
       city: faker.string.alpha({ length: { min: 1, max: 100 } }),
       state: faker.string.alpha({ length: { min: 1, max: 100 } }),
-      pincode: faker.helpers.fromRegExp('^[1-9]\\d{5}$'),
+      pincode: (() => `5600${faker.string.numeric(2)}`)(),
     },
     null,
   ]),
@@ -521,7 +539,7 @@ export const getReinstateSubscriberResponseMock = (
   openBatch: faker.helpers.arrayElement([
     {
       id: faker.string.uuid(),
-      reference: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      reference: (() => `B-${faker.string.numeric(5)}`)(),
       status: faker.helpers.arrayElement(Object.values(BatchStatus)),
     },
     null,
@@ -555,7 +573,10 @@ export const getAssignPlanResponseMock = (
 ): Subscriber => ({
   id: faker.string.uuid(),
   name: faker.string.alpha({ length: { min: 1, max: 20 } }),
-  phone: faker.helpers.fromRegExp('^\\+91[6-9]\\d{9}$'),
+  phone: faker.helpers.arrayElement([
+    (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+    null,
+  ]),
   email: faker.helpers.arrayElement([faker.internet.email(), null]),
   status: faker.helpers.arrayElement(Object.values(SubscriberStatus)),
   city: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 10, max: 20 } }), null]),
@@ -585,7 +606,7 @@ export const getAssignPlanResponseMock = (
       ]),
       city: faker.string.alpha({ length: { min: 1, max: 100 } }),
       state: faker.string.alpha({ length: { min: 1, max: 100 } }),
-      pincode: faker.helpers.fromRegExp('^[1-9]\\d{5}$'),
+      pincode: (() => `5600${faker.string.numeric(2)}`)(),
     },
     null,
   ]),
@@ -620,7 +641,7 @@ export const getAssignPlanResponseMock = (
   openBatch: faker.helpers.arrayElement([
     {
       id: faker.string.uuid(),
-      reference: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      reference: (() => `B-${faker.string.numeric(5)}`)(),
       status: faker.helpers.arrayElement(Object.values(BatchStatus)),
     },
     null,
@@ -654,7 +675,10 @@ export const getCompleteSubscriberDeletionResponseMock = (
 ): Subscriber => ({
   id: faker.string.uuid(),
   name: faker.string.alpha({ length: { min: 1, max: 20 } }),
-  phone: faker.helpers.fromRegExp('^\\+91[6-9]\\d{9}$'),
+  phone: faker.helpers.arrayElement([
+    (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+    null,
+  ]),
   email: faker.helpers.arrayElement([faker.internet.email(), null]),
   status: faker.helpers.arrayElement(Object.values(SubscriberStatus)),
   city: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 10, max: 20 } }), null]),
@@ -684,7 +708,7 @@ export const getCompleteSubscriberDeletionResponseMock = (
       ]),
       city: faker.string.alpha({ length: { min: 1, max: 100 } }),
       state: faker.string.alpha({ length: { min: 1, max: 100 } }),
-      pincode: faker.helpers.fromRegExp('^[1-9]\\d{5}$'),
+      pincode: (() => `5600${faker.string.numeric(2)}`)(),
     },
     null,
   ]),
@@ -719,7 +743,7 @@ export const getCompleteSubscriberDeletionResponseMock = (
   openBatch: faker.helpers.arrayElement([
     {
       id: faker.string.uuid(),
-      reference: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      reference: (() => `B-${faker.string.numeric(5)}`)(),
       status: faker.helpers.arrayElement(Object.values(BatchStatus)),
     },
     null,

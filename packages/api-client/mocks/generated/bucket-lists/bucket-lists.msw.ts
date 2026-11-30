@@ -141,7 +141,7 @@ export const getGetAllocationProposalResponseMock = (
     copy: faker.helpers.arrayElement([
       {
         id: faker.string.uuid(),
-        code: faker.helpers.fromRegExp('^BKZ-\\d{6}$'),
+        code: (() => `BKZ-${faker.string.numeric(6)}`)(),
         condition: faker.helpers.arrayElement(Object.values(CopyCondition)),
       },
       null,

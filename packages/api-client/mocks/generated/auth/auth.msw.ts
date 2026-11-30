@@ -34,7 +34,10 @@ export const getLoginResponseMock = (
     id: faker.string.uuid(),
     name: faker.string.alpha({ length: { min: 1, max: 20 } }),
     email: faker.helpers.arrayElement([faker.internet.email(), null]),
-    phone: faker.helpers.arrayElement([faker.helpers.fromRegExp('^\\+91[6-9]\\d{9}$'), null]),
+    phone: faker.helpers.arrayElement([
+      (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+      null,
+    ]),
     role: faker.helpers.arrayElement(Object.values(Role)),
   },
   ...overrideResponse,
@@ -53,7 +56,10 @@ export const getRefreshSessionResponseMock = (
     id: faker.string.uuid(),
     name: faker.string.alpha({ length: { min: 1, max: 20 } }),
     email: faker.helpers.arrayElement([faker.internet.email(), null]),
-    phone: faker.helpers.arrayElement([faker.helpers.fromRegExp('^\\+91[6-9]\\d{9}$'), null]),
+    phone: faker.helpers.arrayElement([
+      (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+      null,
+    ]),
     role: faker.helpers.arrayElement(Object.values(Role)),
   },
   ...overrideResponse,
@@ -63,7 +69,10 @@ export const getGetMeResponseMock = (overrideResponse: Partial<Extract<Me, objec
   id: faker.string.uuid(),
   name: faker.string.alpha({ length: { min: 1, max: 20 } }),
   email: faker.helpers.arrayElement([faker.internet.email(), null]),
-  phone: faker.helpers.arrayElement([faker.helpers.fromRegExp('^\\+91[6-9]\\d{9}$'), null]),
+  phone: faker.helpers.arrayElement([
+    (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+    null,
+  ]),
   role: faker.helpers.arrayElement(Object.values(Role)),
   ...overrideResponse,
 });

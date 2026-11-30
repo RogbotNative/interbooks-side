@@ -23,15 +23,12 @@ export const getListReplenishmentRequestsResponseMock = (
       name: faker.string.alpha({ length: { min: 1, max: 20 } }),
     },
     city: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 10, max: 20 } }), null]),
-    currentBatch: {
-      id: faker.string.uuid(),
-      reference: faker.string.alpha({ length: { min: 10, max: 20 } }),
-    },
+    currentBatch: { id: faker.string.uuid(), reference: (() => `B-${faker.string.numeric(5)}`)() },
     billingPeriodStart: faker.date.past().toISOString().slice(0, 10),
     slot: {
       date: faker.date.past().toISOString().slice(0, 10),
-      startTime: faker.helpers.fromRegExp('^(?:[01]\\d|2[0-3]):[0-5]\\d$'),
-      endTime: faker.helpers.fromRegExp('^(?:[01]\\d|2[0-3]):[0-5]\\d$'),
+      startTime: (() => faker.helpers.arrayElement(['10:00', '14:00']))(),
+      endTime: (() => faker.helpers.arrayElement(['13:00', '17:00', '20:00']))(),
     },
     status: faker.helpers.arrayElement(Object.values(ReplenishmentStatus)),
     bucketListStatus: faker.helpers.arrayElement([
@@ -57,15 +54,12 @@ export const getGetReplenishmentRequestResponseMock = (
     name: faker.string.alpha({ length: { min: 1, max: 20 } }),
   },
   city: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 10, max: 20 } }), null]),
-  currentBatch: {
-    id: faker.string.uuid(),
-    reference: faker.string.alpha({ length: { min: 10, max: 20 } }),
-  },
+  currentBatch: { id: faker.string.uuid(), reference: (() => `B-${faker.string.numeric(5)}`)() },
   billingPeriodStart: faker.date.past().toISOString().slice(0, 10),
   slot: {
     date: faker.date.past().toISOString().slice(0, 10),
-    startTime: faker.helpers.fromRegExp('^(?:[01]\\d|2[0-3]):[0-5]\\d$'),
-    endTime: faker.helpers.fromRegExp('^(?:[01]\\d|2[0-3]):[0-5]\\d$'),
+    startTime: (() => faker.helpers.arrayElement(['10:00', '14:00']))(),
+    endTime: (() => faker.helpers.arrayElement(['13:00', '17:00', '20:00']))(),
   },
   status: faker.helpers.arrayElement(Object.values(ReplenishmentStatus)),
   bucketListStatus: faker.helpers.arrayElement([

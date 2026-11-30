@@ -9357,7 +9357,8 @@
           },
           "phone": {
             "type": "string",
-            "pattern": "^\\+91[6-9]\\d{9}$"
+            "pattern": "^\\+91[6-9]\\d{9}$",
+            "nullable": true
           },
           "email": {
             "type": "string",
@@ -9609,7 +9610,8 @@
           },
           "phone": {
             "type": "string",
-            "pattern": "^\\+91[6-9]\\d{9}$"
+            "pattern": "^\\+91[6-9]\\d{9}$",
+            "nullable": true
           },
           "email": {
             "type": "string",

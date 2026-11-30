@@ -59,7 +59,8 @@ export const SubscriberSummarySchema = z
   .strictObject({
     id: UuidSchema,
     name: z.string().min(1),
-    phone: IndianMobileSchema,
+    /** null once the account is DELETED (personal data anonymised). */
+    phone: IndianMobileSchema.nullable(),
     email: EmailSchema.nullable(),
     status: SubscriberStatusSchema,
     city: z.string().nullable(),

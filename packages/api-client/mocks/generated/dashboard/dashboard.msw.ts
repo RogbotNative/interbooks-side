@@ -28,7 +28,7 @@ export const getGetDashboardResponseMock = (
     null,
   ]),
   revenueThisMonthPaise: faker.helpers.arrayElement([
-    faker.number.int({ min: 0, max: 9007199254740991 }),
+    (() => faker.number.int({ min: 0, max: 500_000 }))(),
     null,
   ]),
   asOf: faker.date.past().toISOString().slice(0, 19) + 'Z',

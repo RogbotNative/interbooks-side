@@ -30,7 +30,7 @@ export const getListBatchesResponseMock = (
 ): BatchPage => ({
   items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({
     id: faker.string.uuid(),
-    reference: faker.helpers.fromRegExp('^B-\\d{5}$'),
+    reference: (() => `B-${faker.string.numeric(5)}`)(),
     subscriber: {
       id: faker.string.uuid(),
       name: faker.string.alpha({ length: { min: 1, max: 20 } }),
@@ -56,7 +56,7 @@ export const getConfirmAllocationResponseMock = (
   overrideResponse: Partial<Extract<Batch, object>> = {},
 ): Batch => ({
   id: faker.string.uuid(),
-  reference: faker.helpers.fromRegExp('^B-\\d{5}$'),
+  reference: (() => `B-${faker.string.numeric(5)}`)(),
   subscriber: {
     id: faker.string.uuid(),
     name: faker.string.alpha({ length: { min: 1, max: 20 } }),
@@ -73,7 +73,7 @@ export const getConfirmAllocationResponseMock = (
   bucketListId: faker.helpers.arrayElement([faker.string.uuid(), null]),
   items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({
     copyId: faker.string.uuid(),
-    code: faker.helpers.fromRegExp('^BKZ-\\d{6}$'),
+    code: (() => `BKZ-${faker.string.numeric(6)}`)(),
     title: { id: faker.string.uuid(), name: faker.string.alpha({ length: { min: 1, max: 20 } }) },
     copyStatus: faker.helpers.arrayElement(Object.values(CopyStatus)),
     condition: faker.helpers.arrayElement(Object.values(CopyCondition)),
@@ -119,7 +119,7 @@ export const getGetBatchResponseMock = (
   overrideResponse: Partial<Extract<Batch, object>> = {},
 ): Batch => ({
   id: faker.string.uuid(),
-  reference: faker.helpers.fromRegExp('^B-\\d{5}$'),
+  reference: (() => `B-${faker.string.numeric(5)}`)(),
   subscriber: {
     id: faker.string.uuid(),
     name: faker.string.alpha({ length: { min: 1, max: 20 } }),
@@ -136,7 +136,7 @@ export const getGetBatchResponseMock = (
   bucketListId: faker.helpers.arrayElement([faker.string.uuid(), null]),
   items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({
     copyId: faker.string.uuid(),
-    code: faker.helpers.fromRegExp('^BKZ-\\d{6}$'),
+    code: (() => `BKZ-${faker.string.numeric(6)}`)(),
     title: { id: faker.string.uuid(), name: faker.string.alpha({ length: { min: 1, max: 20 } }) },
     copyStatus: faker.helpers.arrayElement(Object.values(CopyStatus)),
     condition: faker.helpers.arrayElement(Object.values(CopyCondition)),
@@ -182,7 +182,7 @@ export const getCancelBatchResponseMock = (
   overrideResponse: Partial<Extract<Batch, object>> = {},
 ): Batch => ({
   id: faker.string.uuid(),
-  reference: faker.helpers.fromRegExp('^B-\\d{5}$'),
+  reference: (() => `B-${faker.string.numeric(5)}`)(),
   subscriber: {
     id: faker.string.uuid(),
     name: faker.string.alpha({ length: { min: 1, max: 20 } }),
@@ -199,7 +199,7 @@ export const getCancelBatchResponseMock = (
   bucketListId: faker.helpers.arrayElement([faker.string.uuid(), null]),
   items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({
     copyId: faker.string.uuid(),
-    code: faker.helpers.fromRegExp('^BKZ-\\d{6}$'),
+    code: (() => `BKZ-${faker.string.numeric(6)}`)(),
     title: { id: faker.string.uuid(), name: faker.string.alpha({ length: { min: 1, max: 20 } }) },
     copyStatus: faker.helpers.arrayElement(Object.values(CopyStatus)),
     condition: faker.helpers.arrayElement(Object.values(CopyCondition)),

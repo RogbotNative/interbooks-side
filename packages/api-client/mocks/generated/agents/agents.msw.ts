@@ -18,7 +18,8 @@ export const getListAgentsResponseMock = (
   items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({
     id: faker.string.uuid(),
     name: faker.string.alpha({ length: { min: 1, max: 20 } }),
-    phone: faker.helpers.fromRegExp('^\\+91[6-9]\\d{9}$'),
+    phone: (() =>
+      `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
     email: faker.helpers.arrayElement([faker.internet.email(), null]),
     active: faker.datatype.boolean(),
     tasksToday: faker.number.int({ min: 0, max: 9007199254740991 }),
@@ -32,7 +33,8 @@ export const getCreateAgentResponseMock = (
 ): Agent => ({
   id: faker.string.uuid(),
   name: faker.string.alpha({ length: { min: 1, max: 20 } }),
-  phone: faker.helpers.fromRegExp('^\\+91[6-9]\\d{9}$'),
+  phone: (() =>
+    `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
   email: faker.helpers.arrayElement([faker.internet.email(), null]),
   active: faker.datatype.boolean(),
   tasksToday: faker.number.int({ min: 0, max: 9007199254740991 }),
@@ -45,7 +47,8 @@ export const getUpdateAgentResponseMock = (
 ): Agent => ({
   id: faker.string.uuid(),
   name: faker.string.alpha({ length: { min: 1, max: 20 } }),
-  phone: faker.helpers.fromRegExp('^\\+91[6-9]\\d{9}$'),
+  phone: (() =>
+    `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
   email: faker.helpers.arrayElement([faker.internet.email(), null]),
   active: faker.datatype.boolean(),
   tasksToday: faker.number.int({ min: 0, max: 9007199254740991 }),

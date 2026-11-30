@@ -22,7 +22,7 @@ export const getListInspectionQueueResponseMock = (
 ): InspectionQueuePage => ({
   items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({
     batchId: faker.string.uuid(),
-    reference: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    reference: (() => `B-${faker.string.numeric(5)}`)(),
     subscriber: {
       id: faker.string.uuid(),
       name: faker.string.alpha({ length: { min: 1, max: 20 } }),
@@ -31,7 +31,7 @@ export const getListInspectionQueueResponseMock = (
     items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
       () => ({
         copyId: faker.string.uuid(),
-        code: faker.helpers.fromRegExp('^BKZ-\\d{6}$'),
+        code: (() => `BKZ-${faker.string.numeric(6)}`)(),
         title: {
           id: faker.string.uuid(),
           name: faker.string.alpha({ length: { min: 1, max: 20 } }),
@@ -66,7 +66,7 @@ export const getGetInspectionBatchResponseMock = (
   overrideResponse: Partial<Extract<InspectionBatch, object>> = {},
 ): InspectionBatch => ({
   batchId: faker.string.uuid(),
-  reference: faker.string.alpha({ length: { min: 10, max: 20 } }),
+  reference: (() => `B-${faker.string.numeric(5)}`)(),
   subscriber: {
     id: faker.string.uuid(),
     name: faker.string.alpha({ length: { min: 1, max: 20 } }),
@@ -74,7 +74,7 @@ export const getGetInspectionBatchResponseMock = (
   returnedAt: faker.date.past().toISOString().slice(0, 19) + 'Z',
   items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({
     copyId: faker.string.uuid(),
-    code: faker.helpers.fromRegExp('^BKZ-\\d{6}$'),
+    code: (() => `BKZ-${faker.string.numeric(6)}`)(),
     title: { id: faker.string.uuid(), name: faker.string.alpha({ length: { min: 1, max: 20 } }) },
     copyStatus: faker.helpers.arrayElement(Object.values(CopyStatus)),
     condition: faker.helpers.arrayElement(Object.values(CopyCondition)),
@@ -100,7 +100,7 @@ export const getRecordInspectionResponseMock = (
   overrideResponse: Partial<Extract<InspectionBatch, object>> = {},
 ): InspectionBatch => ({
   batchId: faker.string.uuid(),
-  reference: faker.string.alpha({ length: { min: 10, max: 20 } }),
+  reference: (() => `B-${faker.string.numeric(5)}`)(),
   subscriber: {
     id: faker.string.uuid(),
     name: faker.string.alpha({ length: { min: 1, max: 20 } }),
@@ -108,7 +108,7 @@ export const getRecordInspectionResponseMock = (
   returnedAt: faker.date.past().toISOString().slice(0, 19) + 'Z',
   items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({
     copyId: faker.string.uuid(),
-    code: faker.helpers.fromRegExp('^BKZ-\\d{6}$'),
+    code: (() => `BKZ-${faker.string.numeric(6)}`)(),
     title: { id: faker.string.uuid(), name: faker.string.alpha({ length: { min: 1, max: 20 } }) },
     copyStatus: faker.helpers.arrayElement(Object.values(CopyStatus)),
     condition: faker.helpers.arrayElement(Object.values(CopyCondition)),

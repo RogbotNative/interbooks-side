@@ -14,8 +14,11 @@ export interface SubscriberSummary {
   id: string;
   /** @minLength 1 */
   name: string;
-  /** @pattern ^\+91[6-9]\d{9}$ */
-  phone: string;
+  /**
+   * @nullable
+   * @pattern ^\+91[6-9]\d{9}$
+   */
+  phone: string | null;
   /**
    * @maxLength 254
    * @nullable

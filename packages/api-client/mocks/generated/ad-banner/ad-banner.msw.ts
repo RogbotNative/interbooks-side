@@ -18,7 +18,7 @@ export const getGetAdBannerResponseMock = (
   banner: faker.helpers.arrayElement([
     {
       id: faker.string.uuid(),
-      imageKey: faker.helpers.fromRegExp('^[a-z0-9][a-z0-9/_.-]{2,255}$'),
+      imageKey: (() => `media/${faker.string.alphanumeric({ length: 10, casing: 'lower' })}.jpg`)(),
       imageUrl: faker.internet.url(),
       altText: faker.string.alpha({ length: { min: 1, max: 20 } }),
       linkUrl: faker.helpers.arrayElement([faker.internet.url(), null]),
@@ -37,7 +37,7 @@ export const getSaveAdBannerResponseMock = (
   overrideResponse: Partial<Extract<AdBanner, object>> = {},
 ): AdBanner => ({
   id: faker.string.uuid(),
-  imageKey: faker.helpers.fromRegExp('^[a-z0-9][a-z0-9/_.-]{2,255}$'),
+  imageKey: (() => `media/${faker.string.alphanumeric({ length: 10, casing: 'lower' })}.jpg`)(),
   imageUrl: faker.internet.url(),
   altText: faker.string.alpha({ length: { min: 1, max: 20 } }),
   linkUrl: faker.helpers.arrayElement([faker.internet.url(), null]),

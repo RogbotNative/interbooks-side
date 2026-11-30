@@ -16,17 +16,21 @@ export const getGetSettingsResponseMock = (
   overrideResponse: Partial<Extract<Settings, object>> = {},
 ): Settings => ({
   support: {
-    phone: faker.helpers.fromRegExp('^\\+91[6-9]\\d{9}$'),
+    phone: (() =>
+      `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
     email: faker.internet.email(),
-    whatsapp: faker.helpers.arrayElement([faker.helpers.fromRegExp('^\\+91[6-9]\\d{9}$'), null]),
+    whatsapp: faker.helpers.arrayElement([
+      (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+      null,
+    ]),
     hours: faker.string.alpha({ length: { min: 1, max: 100 } }),
   },
   slotTemplates: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
     () => ({
       id: faker.string.uuid(),
       weekday: faker.number.int({ min: 1, max: 7 }),
-      startTime: faker.helpers.fromRegExp('^(?:[01]\\d|2[0-3]):[0-5]\\d$'),
-      endTime: faker.helpers.fromRegExp('^(?:[01]\\d|2[0-3]):[0-5]\\d$'),
+      startTime: (() => faker.helpers.arrayElement(['10:00', '14:00']))(),
+      endTime: (() => faker.helpers.arrayElement(['13:00', '17:00', '20:00']))(),
       capacity: faker.number.int({ min: 0, max: 500 }),
     }),
   ),
@@ -34,7 +38,7 @@ export const getGetSettingsResponseMock = (
     { length: faker.number.int({ min: 1, max: 10 }) },
     (_, i) => i + 1,
   ).map(() => ({
-    code: faker.helpers.fromRegExp('^[A-Z][A-Z0-9_]{1,39}$'),
+    code: (() => faker.helpers.arrayElement(['NOT_HOME', 'WRONG_ADDRESS', 'OTHER']))(),
     label: faker.string.alpha({ length: { min: 1, max: 80 } }),
     active: faker.datatype.boolean(),
   })),
@@ -50,17 +54,21 @@ export const getUpdateSettingsResponseMock = (
   overrideResponse: Partial<Extract<Settings, object>> = {},
 ): Settings => ({
   support: {
-    phone: faker.helpers.fromRegExp('^\\+91[6-9]\\d{9}$'),
+    phone: (() =>
+      `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
     email: faker.internet.email(),
-    whatsapp: faker.helpers.arrayElement([faker.helpers.fromRegExp('^\\+91[6-9]\\d{9}$'), null]),
+    whatsapp: faker.helpers.arrayElement([
+      (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+      null,
+    ]),
     hours: faker.string.alpha({ length: { min: 1, max: 100 } }),
   },
   slotTemplates: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
     () => ({
       id: faker.string.uuid(),
       weekday: faker.number.int({ min: 1, max: 7 }),
-      startTime: faker.helpers.fromRegExp('^(?:[01]\\d|2[0-3]):[0-5]\\d$'),
-      endTime: faker.helpers.fromRegExp('^(?:[01]\\d|2[0-3]):[0-5]\\d$'),
+      startTime: (() => faker.helpers.arrayElement(['10:00', '14:00']))(),
+      endTime: (() => faker.helpers.arrayElement(['13:00', '17:00', '20:00']))(),
       capacity: faker.number.int({ min: 0, max: 500 }),
     }),
   ),
@@ -68,7 +76,7 @@ export const getUpdateSettingsResponseMock = (
     { length: faker.number.int({ min: 1, max: 10 }) },
     (_, i) => i + 1,
   ).map(() => ({
-    code: faker.helpers.fromRegExp('^[A-Z][A-Z0-9_]{1,39}$'),
+    code: (() => faker.helpers.arrayElement(['NOT_HOME', 'WRONG_ADDRESS', 'OTHER']))(),
     label: faker.string.alpha({ length: { min: 1, max: 80 } }),
     active: faker.datatype.boolean(),
   })),

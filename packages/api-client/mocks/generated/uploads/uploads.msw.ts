@@ -15,7 +15,7 @@ import type { UploadRequest, UploadTicket } from '../../../src/generated/model';
 export const getCreateUploadResponseMock = (
   overrideResponse: Partial<Extract<UploadTicket, object>> = {},
 ): UploadTicket => ({
-  fileKey: faker.helpers.fromRegExp('^[a-z0-9][a-z0-9/_.-]{2,255}$'),
+  fileKey: (() => `media/${faker.string.alphanumeric({ length: 10, casing: 'lower' })}.jpg`)(),
   uploadUrl: faker.internet.url(),
   method: faker.helpers.arrayElement(['PUT'] as const),
   headers: {

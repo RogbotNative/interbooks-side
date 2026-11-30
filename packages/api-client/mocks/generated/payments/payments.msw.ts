@@ -29,8 +29,8 @@ export const getListPaymentsResponseMock = (
     },
     kind: faker.helpers.arrayElement(Object.values(PaymentKind)),
     status: faker.helpers.arrayElement(Object.values(PaymentStatus)),
-    amountPaise: faker.number.int({ min: 0, max: 9007199254740991 }),
-    refundedPaise: faker.number.int({ min: 0, max: 9007199254740991 }),
+    amountPaise: (() => faker.number.int({ min: 0, max: 500_000 }))(),
+    refundedPaise: (() => faker.number.int({ min: 0, max: 500_000 }))(),
     method: faker.helpers.arrayElement([
       faker.helpers.arrayElement(Object.values(PaymentMethod)),
       null,
@@ -65,8 +65,8 @@ export const getGetPaymentResponseMock = (
   },
   kind: faker.helpers.arrayElement(Object.values(PaymentKind)),
   status: faker.helpers.arrayElement(Object.values(PaymentStatus)),
-  amountPaise: faker.number.int({ min: 0, max: 9007199254740991 }),
-  refundedPaise: faker.number.int({ min: 0, max: 9007199254740991 }),
+  amountPaise: (() => faker.number.int({ min: 0, max: 500_000 }))(),
+  refundedPaise: (() => faker.number.int({ min: 0, max: 500_000 }))(),
   method: faker.helpers.arrayElement([
     faker.helpers.arrayElement(Object.values(PaymentMethod)),
     null,
@@ -86,7 +86,7 @@ export const getGetPaymentResponseMock = (
   refunds: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
     () => ({
       id: faker.string.uuid(),
-      amountPaise: faker.number.int({ min: 1, max: 9007199254740991 }),
+      amountPaise: (() => faker.number.int({ min: 0, max: 500_000 }))(),
       gatewayRefundId: faker.string.alpha({ length: { min: 1, max: 20 } }),
       createdAt: faker.date.past().toISOString().slice(0, 19) + 'Z',
     }),

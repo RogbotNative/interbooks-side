@@ -41,7 +41,7 @@ export const getListTitlesResponseMock = (
       () => faker.string.alpha({ length: { min: 1, max: 20 } }),
     ),
     publisher: faker.string.alpha({ length: { min: 1, max: 20 } }),
-    isbn13: faker.helpers.arrayElement([faker.helpers.fromRegExp('^97[89]\\d{10}$'), null]),
+    isbn13: faker.helpers.arrayElement([(() => `978${faker.string.numeric(10)}`)(), null]),
     coverUrl: faker.helpers.arrayElement([faker.internet.url(), null]),
     status: faker.helpers.arrayElement(Object.values(TitleStatus)),
     categories: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
@@ -77,7 +77,7 @@ export const getCreateTitleResponseMock = (
     faker.string.alpha({ length: { min: 1, max: 20 } }),
   ),
   publisher: faker.string.alpha({ length: { min: 1, max: 20 } }),
-  isbn13: faker.helpers.arrayElement([faker.helpers.fromRegExp('^97[89]\\d{10}$'), null]),
+  isbn13: faker.helpers.arrayElement([(() => `978${faker.string.numeric(10)}`)(), null]),
   coverUrl: faker.helpers.arrayElement([faker.internet.url(), null]),
   status: faker.helpers.arrayElement(Object.values(TitleStatus)),
   categories: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
@@ -110,7 +110,7 @@ export const getCreateTitleResponseMock = (
   })),
   images: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
     () => ({
-      fileKey: faker.helpers.fromRegExp('^[a-z0-9][a-z0-9/_.-]{2,255}$'),
+      fileKey: (() => `media/${faker.string.alphanumeric({ length: 10, casing: 'lower' })}.jpg`)(),
       url: faker.internet.url(),
       alt: faker.string.alpha({ length: { min: 10, max: 200 } }),
       position: faker.number.int({ min: 0, max: 9007199254740991 }),
@@ -129,7 +129,7 @@ export const getGetTitleResponseMock = (
     faker.string.alpha({ length: { min: 1, max: 20 } }),
   ),
   publisher: faker.string.alpha({ length: { min: 1, max: 20 } }),
-  isbn13: faker.helpers.arrayElement([faker.helpers.fromRegExp('^97[89]\\d{10}$'), null]),
+  isbn13: faker.helpers.arrayElement([(() => `978${faker.string.numeric(10)}`)(), null]),
   coverUrl: faker.helpers.arrayElement([faker.internet.url(), null]),
   status: faker.helpers.arrayElement(Object.values(TitleStatus)),
   categories: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
@@ -162,7 +162,7 @@ export const getGetTitleResponseMock = (
   })),
   images: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
     () => ({
-      fileKey: faker.helpers.fromRegExp('^[a-z0-9][a-z0-9/_.-]{2,255}$'),
+      fileKey: (() => `media/${faker.string.alphanumeric({ length: 10, casing: 'lower' })}.jpg`)(),
       url: faker.internet.url(),
       alt: faker.string.alpha({ length: { min: 10, max: 200 } }),
       position: faker.number.int({ min: 0, max: 9007199254740991 }),
@@ -181,7 +181,7 @@ export const getUpdateTitleResponseMock = (
     faker.string.alpha({ length: { min: 1, max: 20 } }),
   ),
   publisher: faker.string.alpha({ length: { min: 1, max: 20 } }),
-  isbn13: faker.helpers.arrayElement([faker.helpers.fromRegExp('^97[89]\\d{10}$'), null]),
+  isbn13: faker.helpers.arrayElement([(() => `978${faker.string.numeric(10)}`)(), null]),
   coverUrl: faker.helpers.arrayElement([faker.internet.url(), null]),
   status: faker.helpers.arrayElement(Object.values(TitleStatus)),
   categories: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
@@ -214,7 +214,7 @@ export const getUpdateTitleResponseMock = (
   })),
   images: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
     () => ({
-      fileKey: faker.helpers.fromRegExp('^[a-z0-9][a-z0-9/_.-]{2,255}$'),
+      fileKey: (() => `media/${faker.string.alphanumeric({ length: 10, casing: 'lower' })}.jpg`)(),
       url: faker.internet.url(),
       alt: faker.string.alpha({ length: { min: 10, max: 200 } }),
       position: faker.number.int({ min: 0, max: 9007199254740991 }),
@@ -233,7 +233,7 @@ export const getArchiveTitleResponseMock = (
     faker.string.alpha({ length: { min: 1, max: 20 } }),
   ),
   publisher: faker.string.alpha({ length: { min: 1, max: 20 } }),
-  isbn13: faker.helpers.arrayElement([faker.helpers.fromRegExp('^97[89]\\d{10}$'), null]),
+  isbn13: faker.helpers.arrayElement([(() => `978${faker.string.numeric(10)}`)(), null]),
   coverUrl: faker.helpers.arrayElement([faker.internet.url(), null]),
   status: faker.helpers.arrayElement(Object.values(TitleStatus)),
   categories: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
@@ -266,7 +266,7 @@ export const getArchiveTitleResponseMock = (
   })),
   images: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
     () => ({
-      fileKey: faker.helpers.fromRegExp('^[a-z0-9][a-z0-9/_.-]{2,255}$'),
+      fileKey: (() => `media/${faker.string.alphanumeric({ length: 10, casing: 'lower' })}.jpg`)(),
       url: faker.internet.url(),
       alt: faker.string.alpha({ length: { min: 10, max: 200 } }),
       position: faker.number.int({ min: 0, max: 9007199254740991 }),
@@ -285,7 +285,7 @@ export const getRestoreTitleResponseMock = (
     faker.string.alpha({ length: { min: 1, max: 20 } }),
   ),
   publisher: faker.string.alpha({ length: { min: 1, max: 20 } }),
-  isbn13: faker.helpers.arrayElement([faker.helpers.fromRegExp('^97[89]\\d{10}$'), null]),
+  isbn13: faker.helpers.arrayElement([(() => `978${faker.string.numeric(10)}`)(), null]),
   coverUrl: faker.helpers.arrayElement([faker.internet.url(), null]),
   status: faker.helpers.arrayElement(Object.values(TitleStatus)),
   categories: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
@@ -318,7 +318,7 @@ export const getRestoreTitleResponseMock = (
   })),
   images: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
     () => ({
-      fileKey: faker.helpers.fromRegExp('^[a-z0-9][a-z0-9/_.-]{2,255}$'),
+      fileKey: (() => `media/${faker.string.alphanumeric({ length: 10, casing: 'lower' })}.jpg`)(),
       url: faker.internet.url(),
       alt: faker.string.alpha({ length: { min: 10, max: 200 } }),
       position: faker.number.int({ min: 0, max: 9007199254740991 }),
@@ -333,7 +333,7 @@ export const getAddCopiesResponseMock = (
 ): AddedCopies => ({
   items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({
     id: faker.string.uuid(),
-    code: faker.helpers.fromRegExp('^BKZ-\\d{6}$'),
+    code: (() => `BKZ-${faker.string.numeric(6)}`)(),
     title: { id: faker.string.uuid(), name: faker.string.alpha({ length: { min: 1, max: 20 } }) },
     status: faker.helpers.arrayElement(Object.values(CopyStatus)),
     condition: faker.helpers.arrayElement(Object.values(CopyCondition)),
@@ -342,7 +342,7 @@ export const getAddCopiesResponseMock = (
     currentBatch: faker.helpers.arrayElement([
       {
         id: faker.string.uuid(),
-        reference: faker.string.alpha({ length: { min: 1, max: 20 } }),
+        reference: (() => `B-${faker.string.numeric(5)}`)(),
         subscriberName: faker.string.alpha({ length: { min: 10, max: 20 } }),
       },
       null,
@@ -357,7 +357,7 @@ export const getListCopiesResponseMock = (
 ): CopyPage => ({
   items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({
     id: faker.string.uuid(),
-    code: faker.helpers.fromRegExp('^BKZ-\\d{6}$'),
+    code: (() => `BKZ-${faker.string.numeric(6)}`)(),
     title: { id: faker.string.uuid(), name: faker.string.alpha({ length: { min: 1, max: 20 } }) },
     status: faker.helpers.arrayElement(Object.values(CopyStatus)),
     condition: faker.helpers.arrayElement(Object.values(CopyCondition)),
@@ -366,7 +366,7 @@ export const getListCopiesResponseMock = (
     currentBatch: faker.helpers.arrayElement([
       {
         id: faker.string.uuid(),
-        reference: faker.string.alpha({ length: { min: 1, max: 20 } }),
+        reference: (() => `B-${faker.string.numeric(5)}`)(),
         subscriberName: faker.string.alpha({ length: { min: 10, max: 20 } }),
       },
       null,
@@ -384,7 +384,7 @@ export const getGetCopyResponseMock = (
   overrideResponse: Partial<Extract<CopyDetail, object>> = {},
 ): CopyDetail => ({
   id: faker.string.uuid(),
-  code: faker.helpers.fromRegExp('^BKZ-\\d{6}$'),
+  code: (() => `BKZ-${faker.string.numeric(6)}`)(),
   title: { id: faker.string.uuid(), name: faker.string.alpha({ length: { min: 1, max: 20 } }) },
   status: faker.helpers.arrayElement(Object.values(CopyStatus)),
   condition: faker.helpers.arrayElement(Object.values(CopyCondition)),
@@ -393,7 +393,7 @@ export const getGetCopyResponseMock = (
   currentBatch: faker.helpers.arrayElement([
     {
       id: faker.string.uuid(),
-      reference: faker.string.alpha({ length: { min: 1, max: 20 } }),
+      reference: (() => `B-${faker.string.numeric(5)}`)(),
       subscriberName: faker.string.alpha({ length: { min: 10, max: 20 } }),
     },
     null,
@@ -424,7 +424,7 @@ export const getUpdateCopyResponseMock = (
   overrideResponse: Partial<Extract<Copy, object>> = {},
 ): Copy => ({
   id: faker.string.uuid(),
-  code: faker.helpers.fromRegExp('^BKZ-\\d{6}$'),
+  code: (() => `BKZ-${faker.string.numeric(6)}`)(),
   title: { id: faker.string.uuid(), name: faker.string.alpha({ length: { min: 1, max: 20 } }) },
   status: faker.helpers.arrayElement(Object.values(CopyStatus)),
   condition: faker.helpers.arrayElement(Object.values(CopyCondition)),
@@ -433,7 +433,7 @@ export const getUpdateCopyResponseMock = (
   currentBatch: faker.helpers.arrayElement([
     {
       id: faker.string.uuid(),
-      reference: faker.string.alpha({ length: { min: 1, max: 20 } }),
+      reference: (() => `B-${faker.string.numeric(5)}`)(),
       subscriberName: faker.string.alpha({ length: { min: 10, max: 20 } }),
     },
     null,
@@ -446,7 +446,7 @@ export const getChangeCopyStatusResponseMock = (
   overrideResponse: Partial<Extract<Copy, object>> = {},
 ): Copy => ({
   id: faker.string.uuid(),
-  code: faker.helpers.fromRegExp('^BKZ-\\d{6}$'),
+  code: (() => `BKZ-${faker.string.numeric(6)}`)(),
   title: { id: faker.string.uuid(), name: faker.string.alpha({ length: { min: 1, max: 20 } }) },
   status: faker.helpers.arrayElement(Object.values(CopyStatus)),
   condition: faker.helpers.arrayElement(Object.values(CopyCondition)),
@@ -455,7 +455,7 @@ export const getChangeCopyStatusResponseMock = (
   currentBatch: faker.helpers.arrayElement([
     {
       id: faker.string.uuid(),
-      reference: faker.string.alpha({ length: { min: 1, max: 20 } }),
+      reference: (() => `B-${faker.string.numeric(5)}`)(),
       subscriberName: faker.string.alpha({ length: { min: 10, max: 20 } }),
     },
     null,
@@ -470,7 +470,7 @@ export const getListCategoriesResponseMock = (
   items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({
     id: faker.string.uuid(),
     name: faker.string.alpha({ length: { min: 1, max: 20 } }),
-    slug: faker.helpers.fromRegExp('^[a-z0-9]+(?:-[a-z0-9]+)*$'),
+    slug: (() => faker.helpers.arrayElement(['art-and-design', 'architecture', 'photography']))(),
     titleCount: faker.number.int({ min: 0, max: 9007199254740991 }),
   })),
   ...overrideResponse,
@@ -481,7 +481,7 @@ export const getCreateCategoryResponseMock = (
 ): Category => ({
   id: faker.string.uuid(),
   name: faker.string.alpha({ length: { min: 1, max: 20 } }),
-  slug: faker.helpers.fromRegExp('^[a-z0-9]+(?:-[a-z0-9]+)*$'),
+  slug: (() => faker.helpers.arrayElement(['art-and-design', 'architecture', 'photography']))(),
   titleCount: faker.number.int({ min: 0, max: 9007199254740991 }),
   ...overrideResponse,
 });
@@ -491,7 +491,7 @@ export const getUpdateCategoryResponseMock = (
 ): Category => ({
   id: faker.string.uuid(),
   name: faker.string.alpha({ length: { min: 1, max: 20 } }),
-  slug: faker.helpers.fromRegExp('^[a-z0-9]+(?:-[a-z0-9]+)*$'),
+  slug: (() => faker.helpers.arrayElement(['art-and-design', 'architecture', 'photography']))(),
   titleCount: faker.number.int({ min: 0, max: 9007199254740991 }),
   ...overrideResponse,
 });
