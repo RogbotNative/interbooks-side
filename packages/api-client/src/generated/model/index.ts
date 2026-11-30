@@ -6,5 +6,16 @@
  * OpenAPI spec version: 1
  */
 
+export * from './apiError';
+export * from './apiErrorDetails';
+export * from './authSession';
+export * from './errorCode';
 export * from './healthResponse';
 export * from './healthResponseStatus';
+export * from './loginRequest';
+export * from './logoutRequest';
+export * from './me';
+export * from './passwordResetConfirm';
+export * from './passwordResetRequest';
+export * from './refreshRequest';
+export * from './role';
