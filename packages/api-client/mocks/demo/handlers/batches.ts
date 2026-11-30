@@ -57,6 +57,11 @@ export const batchHandlers = [
       const items = db.bucketLists
         .filter((l) => l.status === status)
         .filter((l) => {
+          if (!q.queue) return true;
+          const allocated = openBatchOf(db, l.subscriberId) !== undefined;
+          return l.status === 'SUBMITTED' && (q.queue === 'ALLOCATED') === allocated;
+        })
+        .filter((l) => {
           const s = findSubscriber(db, l.subscriberId);
           return matches(q.q, s?.name, s?.phone);
         })

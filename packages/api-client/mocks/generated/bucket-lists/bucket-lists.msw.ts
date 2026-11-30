@@ -10,7 +10,7 @@ import { faker } from '@faker-js/faker';
 import { HttpResponse, http } from 'msw';
 import type { HttpResponseResolver, RequestHandlerOptions } from 'msw';
 
-import { BucketListStatus, CopyCondition } from '../../../src/generated/model';
+import { BatchStatus, BucketListStatus, CopyCondition } from '../../../src/generated/model';
 import type {
   AllocationProposal,
   BucketList,
@@ -38,6 +38,14 @@ export const getListBucketListsResponseMock = (
     allocatableCount: faker.number.int({ min: 0, max: 10 }),
     submittedAt: faker.helpers.arrayElement([
       faker.date.past().toISOString().slice(0, 19) + 'Z',
+      null,
+    ]),
+    openBatch: faker.helpers.arrayElement([
+      {
+        id: faker.string.uuid(),
+        reference: (() => `B-${faker.string.numeric(5)}`)(),
+        status: faker.helpers.arrayElement(Object.values(BatchStatus)),
+      },
       null,
     ]),
   })),
@@ -69,6 +77,14 @@ export const getGetBucketListResponseMock = (
     faker.date.past().toISOString().slice(0, 19) + 'Z',
     null,
   ]),
+  openBatch: faker.helpers.arrayElement([
+    {
+      id: faker.string.uuid(),
+      reference: (() => `B-${faker.string.numeric(5)}`)(),
+      status: faker.helpers.arrayElement(Object.values(BatchStatus)),
+    },
+    null,
+  ]),
   items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({
     priority: faker.number.int({ min: 1, max: 10 }),
     title: { id: faker.string.uuid(), name: faker.string.alpha({ length: { min: 1, max: 20 } }) },
@@ -82,7 +98,6 @@ export const getGetBucketListResponseMock = (
     faker.string.alpha({ length: { min: 10, max: 20 } }),
     null,
   ]),
-  hasOpenBatch: faker.datatype.boolean(),
   updatedAt: faker.date.past().toISOString().slice(0, 19) + 'Z',
   ...overrideResponse,
 });
@@ -108,6 +123,14 @@ export const getReturnBucketListResponseMock = (
     faker.date.past().toISOString().slice(0, 19) + 'Z',
     null,
   ]),
+  openBatch: faker.helpers.arrayElement([
+    {
+      id: faker.string.uuid(),
+      reference: (() => `B-${faker.string.numeric(5)}`)(),
+      status: faker.helpers.arrayElement(Object.values(BatchStatus)),
+    },
+    null,
+  ]),
   items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({
     priority: faker.number.int({ min: 1, max: 10 }),
     title: { id: faker.string.uuid(), name: faker.string.alpha({ length: { min: 1, max: 20 } }) },
@@ -121,7 +144,6 @@ export const getReturnBucketListResponseMock = (
     faker.string.alpha({ length: { min: 10, max: 20 } }),
     null,
   ]),
-  hasOpenBatch: faker.datatype.boolean(),
   updatedAt: faker.date.past().toISOString().slice(0, 19) + 'Z',
   ...overrideResponse,
 });

@@ -103,8 +103,12 @@ export const DeliveryTaskSchema = z
     type: DeliveryTaskTypeSchema,
     status: DeliveryTaskStatusSchema,
     subscriber: RefSchema,
-    phone: IndianMobileSchema,
-    address: AddressSchema,
+    /**
+     * null only on old tasks whose subscriber's data was deleted (anonymised, PRODUCT.md §4.4).
+     * An open task always has them: deletion is refused while books are out.
+     */
+    phone: IndianMobileSchema.nullable(),
+    address: AddressSchema.nullable(),
     slot: SlotWindowSchema,
     agent: RefSchema,
     /** The batch going out (DELIVERY, SWAP). */

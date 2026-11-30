@@ -8,7 +8,7 @@ import {
   UuidSchema,
 } from './common.js';
 import { BooksPerBatchSchema } from './plans.js';
-import { BucketListStatusSchema } from './state-machines.js';
+import { BatchStatusSchema, BucketListStatusSchema } from './state-machines.js';
 
 /** Bucket lists (BKZ-24): 6–10 titles in priority order, locked on submit (BR-02, BR-04). */
 
@@ -42,6 +42,14 @@ export const BucketListSummarySchema = z
     /** Titles in the list that have at least one AVAILABLE copy. */
     allocatableCount: z.int().min(0).max(BUCKET_LIST_MAX_TITLES),
     submittedAt: IsoDateTimeSchema.nullable(),
+    /**
+     * The subscriber's open batch, if any. A SUBMITTED list with a CONFIRMED batch is already
+     * allocated and stays locked until dispatch (BR-04); with any open batch, confirming another
+     * is refused (BR-03).
+     */
+    openBatch: z
+      .strictObject({ id: UuidSchema, reference: z.string(), status: BatchStatusSchema })
+      .nullable(),
   })
   .meta({ id: 'BucketListSummary' });
 export type BucketListSummary = z.infer<typeof BucketListSummarySchema>;
@@ -50,8 +58,6 @@ export const BucketListSchema = BucketListSummarySchema.extend({
   items: z.array(BucketListItemSchema).max(BUCKET_LIST_MAX_TITLES),
   /** Staff's note when the list was returned to the subscriber. */
   returnNote: z.string().nullable(),
-  /** Whether the subscriber already has an open batch (BR-03 blocks a second one). */
-  hasOpenBatch: z.boolean(),
   updatedAt: IsoDateTimeSchema,
 }).meta({ id: 'BucketList' });
 export type BucketList = z.infer<typeof BucketListSchema>;
@@ -62,6 +68,11 @@ export type BucketListPage = z.infer<typeof BucketListPageSchema>;
 export const ListBucketListsQuerySchema = PageQuerySchema.extend({
   /** Defaults to SUBMITTED: the allocation queue. */
   status: BucketListStatusSchema.optional(),
+  /**
+   * AWAITING_ALLOCATION: SUBMITTED lists whose subscriber has no open batch (the dashboard tile).
+   * ALLOCATED: SUBMITTED lists whose subscriber has one.
+   */
+  queue: z.enum(['AWAITING_ALLOCATION', 'ALLOCATED']).optional(),
   /** Matches the subscriber's name or phone. */
   q: z.string().trim().min(1).max(100).optional(),
 }).meta({ id: 'ListBucketListsQuery' });

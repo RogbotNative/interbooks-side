@@ -21,7 +21,7 @@ export interface Dashboard {
    * @minimum 0
    * @maximum 9007199254740991
    */
-  submittedBucketLists: number;
+  bucketListsAwaitingAllocation: number;
   /**
    * @minimum 0
    * @maximum 9007199254740991

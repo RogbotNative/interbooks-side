@@ -240,6 +240,10 @@ export function bucketListSummary(db: DemoStore, l: BucketListRec): BucketListSu
     itemCount: l.titleIds.length,
     allocatableCount: l.titleIds.filter((id) => availableCopiesOf(db, id).length > 0).length,
     submittedAt: l.submittedAt,
+    openBatch: (() => {
+      const open = openBatchOf(db, l.subscriberId);
+      return open ? { id: open.id, reference: open.reference, status: open.status } : null;
+    })(),
   };
 }
 
@@ -257,7 +261,6 @@ export function bucketList(db: DemoStore, l: BucketListRec): BucketList {
       };
     }),
     returnNote: l.returnNote,
-    hasOpenBatch: openBatchOf(db, l.subscriberId) !== undefined,
     updatedAt: l.updatedAt,
   };
 }
@@ -416,16 +419,9 @@ export function deliveryTask(db: DemoStore, t: TaskRec): DeliveryTask {
     type: t.type,
     status: t.status,
     subscriber: ref(s),
-    // Tasks only exist for subscribers who still have contact details.
-    phone: s.phone ?? '+916000000000',
-    address: s.address ?? {
-      line1: '—',
-      line2: null,
-      landmark: null,
-      city: '—',
-      state: '—',
-      pincode: '100000',
-    },
+    // Never invented: null once the subscriber's personal data is deleted.
+    phone: s.phone,
+    address: s.address,
     slot: { date: sl.date, startTime: sl.startTime, endTime: sl.endTime },
     agent: ref(findAgent(db, t.agentId)!),
     deliveryBatch: batchRef(t.deliveryBatchId),
@@ -477,7 +473,7 @@ export function dashboard(db: DemoStore, canSeeMoney: boolean): Dashboard {
   return {
     activeSubscribers: db.subscribers.filter((s) => s.subscription?.status === 'ACTIVE').length,
     pendingApprovals: db.subscribers.filter((s) => s.status === 'PENDING_APPROVAL').length,
-    submittedBucketLists: db.bucketLists.filter(
+    bucketListsAwaitingAllocation: db.bucketLists.filter(
       (l) => l.status === 'SUBMITTED' && !openBatchOf(db, l.subscriberId),
     ).length,
     booksOut: db.copies.filter((c) => c.status === 'OUT_WITH_SUBSCRIBER').length,

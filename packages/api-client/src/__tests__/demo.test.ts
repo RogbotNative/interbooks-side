@@ -24,6 +24,7 @@ import {
   getDashboard,
   getSubscriber,
   listAuditLog,
+  listBucketLists,
   listPayments,
   listSubscribers,
   listTitles,
@@ -257,16 +258,36 @@ describe('money stays with Super Admin (PRODUCT.md §2)', () => {
 });
 
 describe('allocation (hard rule 5, BR-01..03)', () => {
+  const booksPerBatchOf = (subscriberId: string) => {
+    const s = db.subscribers.find((x) => x.id === subscriberId)!;
+    return db.plans.find((p) => p.id === s.subscription!.planId)!.booksPerBatch;
+  };
+
   /** A submitted list whose subscriber is active and has no open batch. */
-  function queuedList() {
-    return db.bucketLists.find((l) => {
+  function queuedList(accept: (subscriberId: string) => boolean = () => true) {
+    const list = db.bucketLists.find((l) => {
       const s = db.subscribers.find((x) => x.id === l.subscriberId)!;
       const open = db.batches.some(
         (b) => b.subscriberId === s.id && OPEN_BATCH_STATUSES.includes(b.status),
       );
-      return l.status === 'SUBMITTED' && !open && s.subscription?.status === 'ACTIVE';
-    })!;
+      return (
+        l.status === 'SUBMITTED' && !open && s.subscription?.status === 'ACTIVE' && accept(s.id)
+      );
+    });
+    if (!list) throw new Error('The demo data has no bucket list for this test');
+    return list;
   }
+
+  it('lists exactly the lists the dashboard counts as awaiting allocation', async () => {
+    const page = await listBucketLists({ queue: 'AWAITING_ALLOCATION', limit: 100 });
+    const { bucketListsAwaitingAllocation } = await getDashboard();
+    expect(page.items).toHaveLength(bucketListsAwaitingAllocation);
+    for (const item of page.items) expect(item.openBatch).toBeNull();
+
+    const allocated = await listBucketLists({ queue: 'ALLOCATED', limit: 100 });
+    expect(allocated.items.length).toBeGreaterThan(0);
+    for (const item of allocated.items) expect(item.openBatch).not.toBeNull();
+  });
 
   it('confirms a proposal: a CONFIRMED batch with RESERVED copies', async () => {
     const list = queuedList();
@@ -309,10 +330,9 @@ describe('allocation (hard rule 5, BR-01..03)', () => {
   });
 
   it('refuses more copies than the plan’s books per batch (BATCH_TOO_LARGE)', async () => {
-    const list = queuedList();
-    const s = db.subscribers.find((x) => x.id === list.subscriberId)!;
-    const n = db.plans.find((p) => p.id === s.subscription!.planId)!.booksPerBatch;
-    if (n === 10) return; // 11 copies is already refused by the schema (max 10).
+    // A plan below 10: 11 copies would already be refused by the schema (max 10).
+    const list = queuedList((subscriberId) => booksPerBatchOf(subscriberId) < 10);
+    const n = booksPerBatchOf(list.subscriberId);
     const copies = db.copies
       .filter((c) => c.status === 'AVAILABLE')
       .slice(0, n + 1)

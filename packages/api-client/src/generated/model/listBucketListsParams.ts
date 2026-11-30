@@ -6,6 +6,7 @@
  * OpenAPI spec version: 1
  */
 import type { BucketListStatus } from './bucketListStatus';
+import type { ListBucketListsQueue } from './listBucketListsQueue';
 
 export type ListBucketListsParams = {
   /**
@@ -19,6 +20,7 @@ export type ListBucketListsParams = {
    */
   limit?: number;
   status?: BucketListStatus;
+  queue?: ListBucketListsQueue;
   /**
    * @minLength 1
    * @maxLength 100

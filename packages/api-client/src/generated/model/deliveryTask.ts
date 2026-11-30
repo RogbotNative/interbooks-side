@@ -20,9 +20,12 @@ export interface DeliveryTask {
   type: DeliveryTaskType;
   status: DeliveryTaskStatus;
   subscriber: Ref;
-  /** @pattern ^\+91[6-9]\d{9}$ */
-  phone: string;
-  address: Address;
+  /**
+   * @nullable
+   * @pattern ^\+91[6-9]\d{9}$
+   */
+  phone: string | null;
+  address: Address | null;
   slot: SlotWindow;
   agent: Ref;
   /** @nullable */

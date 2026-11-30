@@ -47,22 +47,27 @@ export const getListDeliveryTasksResponseMock = (
       id: faker.string.uuid(),
       name: faker.string.alpha({ length: { min: 1, max: 20 } }),
     },
-    phone: (() =>
-      `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
-    address: {
-      line1: faker.string.alpha({ length: { min: 1, max: 200 } }),
-      line2: faker.helpers.arrayElement([
-        faker.string.alpha({ length: { min: 10, max: 200 } }),
-        null,
-      ]),
-      landmark: faker.helpers.arrayElement([
-        faker.string.alpha({ length: { min: 10, max: 200 } }),
-        null,
-      ]),
-      city: faker.string.alpha({ length: { min: 1, max: 100 } }),
-      state: faker.string.alpha({ length: { min: 1, max: 100 } }),
-      pincode: (() => `5600${faker.string.numeric(2)}`)(),
-    },
+    phone: faker.helpers.arrayElement([
+      (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+      null,
+    ]),
+    address: faker.helpers.arrayElement([
+      {
+        line1: faker.string.alpha({ length: { min: 1, max: 200 } }),
+        line2: faker.helpers.arrayElement([
+          faker.string.alpha({ length: { min: 10, max: 200 } }),
+          null,
+        ]),
+        landmark: faker.helpers.arrayElement([
+          faker.string.alpha({ length: { min: 10, max: 200 } }),
+          null,
+        ]),
+        city: faker.string.alpha({ length: { min: 1, max: 100 } }),
+        state: faker.string.alpha({ length: { min: 1, max: 100 } }),
+        pincode: (() => `5600${faker.string.numeric(2)}`)(),
+      },
+      null,
+    ]),
     slot: {
       date: faker.date.past().toISOString().slice(0, 10),
       startTime: (() => faker.helpers.arrayElement(['10:00', '14:00']))(),
@@ -116,22 +121,27 @@ export const getCreateDeliveryTaskResponseMock = (
     id: faker.string.uuid(),
     name: faker.string.alpha({ length: { min: 1, max: 20 } }),
   },
-  phone: (() =>
-    `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
-  address: {
-    line1: faker.string.alpha({ length: { min: 1, max: 200 } }),
-    line2: faker.helpers.arrayElement([
-      faker.string.alpha({ length: { min: 10, max: 200 } }),
-      null,
-    ]),
-    landmark: faker.helpers.arrayElement([
-      faker.string.alpha({ length: { min: 10, max: 200 } }),
-      null,
-    ]),
-    city: faker.string.alpha({ length: { min: 1, max: 100 } }),
-    state: faker.string.alpha({ length: { min: 1, max: 100 } }),
-    pincode: (() => `5600${faker.string.numeric(2)}`)(),
-  },
+  phone: faker.helpers.arrayElement([
+    (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+    null,
+  ]),
+  address: faker.helpers.arrayElement([
+    {
+      line1: faker.string.alpha({ length: { min: 1, max: 200 } }),
+      line2: faker.helpers.arrayElement([
+        faker.string.alpha({ length: { min: 10, max: 200 } }),
+        null,
+      ]),
+      landmark: faker.helpers.arrayElement([
+        faker.string.alpha({ length: { min: 10, max: 200 } }),
+        null,
+      ]),
+      city: faker.string.alpha({ length: { min: 1, max: 100 } }),
+      state: faker.string.alpha({ length: { min: 1, max: 100 } }),
+      pincode: (() => `5600${faker.string.numeric(2)}`)(),
+    },
+    null,
+  ]),
   slot: {
     date: faker.date.past().toISOString().slice(0, 10),
     startTime: (() => faker.helpers.arrayElement(['10:00', '14:00']))(),
@@ -177,22 +187,27 @@ export const getGetDeliveryTaskResponseMock = (
     id: faker.string.uuid(),
     name: faker.string.alpha({ length: { min: 1, max: 20 } }),
   },
-  phone: (() =>
-    `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
-  address: {
-    line1: faker.string.alpha({ length: { min: 1, max: 200 } }),
-    line2: faker.helpers.arrayElement([
-      faker.string.alpha({ length: { min: 10, max: 200 } }),
-      null,
-    ]),
-    landmark: faker.helpers.arrayElement([
-      faker.string.alpha({ length: { min: 10, max: 200 } }),
-      null,
-    ]),
-    city: faker.string.alpha({ length: { min: 1, max: 100 } }),
-    state: faker.string.alpha({ length: { min: 1, max: 100 } }),
-    pincode: (() => `5600${faker.string.numeric(2)}`)(),
-  },
+  phone: faker.helpers.arrayElement([
+    (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+    null,
+  ]),
+  address: faker.helpers.arrayElement([
+    {
+      line1: faker.string.alpha({ length: { min: 1, max: 200 } }),
+      line2: faker.helpers.arrayElement([
+        faker.string.alpha({ length: { min: 10, max: 200 } }),
+        null,
+      ]),
+      landmark: faker.helpers.arrayElement([
+        faker.string.alpha({ length: { min: 10, max: 200 } }),
+        null,
+      ]),
+      city: faker.string.alpha({ length: { min: 1, max: 100 } }),
+      state: faker.string.alpha({ length: { min: 1, max: 100 } }),
+      pincode: (() => `5600${faker.string.numeric(2)}`)(),
+    },
+    null,
+  ]),
   slot: {
     date: faker.date.past().toISOString().slice(0, 10),
     startTime: (() => faker.helpers.arrayElement(['10:00', '14:00']))(),
@@ -256,22 +271,27 @@ export const getReassignDeliveryTaskResponseMock = (
     id: faker.string.uuid(),
     name: faker.string.alpha({ length: { min: 1, max: 20 } }),
   },
-  phone: (() =>
-    `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
-  address: {
-    line1: faker.string.alpha({ length: { min: 1, max: 200 } }),
-    line2: faker.helpers.arrayElement([
-      faker.string.alpha({ length: { min: 10, max: 200 } }),
-      null,
-    ]),
-    landmark: faker.helpers.arrayElement([
-      faker.string.alpha({ length: { min: 10, max: 200 } }),
-      null,
-    ]),
-    city: faker.string.alpha({ length: { min: 1, max: 100 } }),
-    state: faker.string.alpha({ length: { min: 1, max: 100 } }),
-    pincode: (() => `5600${faker.string.numeric(2)}`)(),
-  },
+  phone: faker.helpers.arrayElement([
+    (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+    null,
+  ]),
+  address: faker.helpers.arrayElement([
+    {
+      line1: faker.string.alpha({ length: { min: 1, max: 200 } }),
+      line2: faker.helpers.arrayElement([
+        faker.string.alpha({ length: { min: 10, max: 200 } }),
+        null,
+      ]),
+      landmark: faker.helpers.arrayElement([
+        faker.string.alpha({ length: { min: 10, max: 200 } }),
+        null,
+      ]),
+      city: faker.string.alpha({ length: { min: 1, max: 100 } }),
+      state: faker.string.alpha({ length: { min: 1, max: 100 } }),
+      pincode: (() => `5600${faker.string.numeric(2)}`)(),
+    },
+    null,
+  ]),
   slot: {
     date: faker.date.past().toISOString().slice(0, 10),
     startTime: (() => faker.helpers.arrayElement(['10:00', '14:00']))(),
@@ -317,22 +337,27 @@ export const getRescheduleDeliveryTaskResponseMock = (
     id: faker.string.uuid(),
     name: faker.string.alpha({ length: { min: 1, max: 20 } }),
   },
-  phone: (() =>
-    `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
-  address: {
-    line1: faker.string.alpha({ length: { min: 1, max: 200 } }),
-    line2: faker.helpers.arrayElement([
-      faker.string.alpha({ length: { min: 10, max: 200 } }),
-      null,
-    ]),
-    landmark: faker.helpers.arrayElement([
-      faker.string.alpha({ length: { min: 10, max: 200 } }),
-      null,
-    ]),
-    city: faker.string.alpha({ length: { min: 1, max: 100 } }),
-    state: faker.string.alpha({ length: { min: 1, max: 100 } }),
-    pincode: (() => `5600${faker.string.numeric(2)}`)(),
-  },
+  phone: faker.helpers.arrayElement([
+    (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+    null,
+  ]),
+  address: faker.helpers.arrayElement([
+    {
+      line1: faker.string.alpha({ length: { min: 1, max: 200 } }),
+      line2: faker.helpers.arrayElement([
+        faker.string.alpha({ length: { min: 10, max: 200 } }),
+        null,
+      ]),
+      landmark: faker.helpers.arrayElement([
+        faker.string.alpha({ length: { min: 10, max: 200 } }),
+        null,
+      ]),
+      city: faker.string.alpha({ length: { min: 1, max: 100 } }),
+      state: faker.string.alpha({ length: { min: 1, max: 100 } }),
+      pincode: (() => `5600${faker.string.numeric(2)}`)(),
+    },
+    null,
+  ]),
   slot: {
     date: faker.date.past().toISOString().slice(0, 10),
     startTime: (() => faker.helpers.arrayElement(['10:00', '14:00']))(),
@@ -378,22 +403,27 @@ export const getCancelDeliveryTaskResponseMock = (
     id: faker.string.uuid(),
     name: faker.string.alpha({ length: { min: 1, max: 20 } }),
   },
-  phone: (() =>
-    `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
-  address: {
-    line1: faker.string.alpha({ length: { min: 1, max: 200 } }),
-    line2: faker.helpers.arrayElement([
-      faker.string.alpha({ length: { min: 10, max: 200 } }),
-      null,
-    ]),
-    landmark: faker.helpers.arrayElement([
-      faker.string.alpha({ length: { min: 10, max: 200 } }),
-      null,
-    ]),
-    city: faker.string.alpha({ length: { min: 1, max: 100 } }),
-    state: faker.string.alpha({ length: { min: 1, max: 100 } }),
-    pincode: (() => `5600${faker.string.numeric(2)}`)(),
-  },
+  phone: faker.helpers.arrayElement([
+    (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+    null,
+  ]),
+  address: faker.helpers.arrayElement([
+    {
+      line1: faker.string.alpha({ length: { min: 1, max: 200 } }),
+      line2: faker.helpers.arrayElement([
+        faker.string.alpha({ length: { min: 10, max: 200 } }),
+        null,
+      ]),
+      landmark: faker.helpers.arrayElement([
+        faker.string.alpha({ length: { min: 10, max: 200 } }),
+        null,
+      ]),
+      city: faker.string.alpha({ length: { min: 1, max: 100 } }),
+      state: faker.string.alpha({ length: { min: 1, max: 100 } }),
+      pincode: (() => `5600${faker.string.numeric(2)}`)(),
+    },
+    null,
+  ]),
   slot: {
     date: faker.date.past().toISOString().slice(0, 10),
     startTime: (() => faker.helpers.arrayElement(['10:00', '14:00']))(),

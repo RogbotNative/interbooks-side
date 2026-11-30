@@ -6,7 +6,8 @@ export const DashboardSchema = z
   .strictObject({
     activeSubscribers: z.int().min(0),
     pendingApprovals: z.int().min(0),
-    submittedBucketLists: z.int().min(0),
+    /** SUBMITTED lists with no open batch: the allocation queue (?queue=AWAITING_ALLOCATION). */
+    bucketListsAwaitingAllocation: z.int().min(0),
     booksOut: z.int().min(0),
     booksAvailable: z.int().min(0),
     pendingReplenishments: z.int().min(0),

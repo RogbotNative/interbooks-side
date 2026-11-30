@@ -17,7 +17,7 @@ export const getGetDashboardResponseMock = (
 ): Dashboard => ({
   activeSubscribers: faker.number.int({ min: 0, max: 9007199254740991 }),
   pendingApprovals: faker.number.int({ min: 0, max: 9007199254740991 }),
-  submittedBucketLists: faker.number.int({ min: 0, max: 9007199254740991 }),
+  bucketListsAwaitingAllocation: faker.number.int({ min: 0, max: 9007199254740991 }),
   booksOut: faker.number.int({ min: 0, max: 9007199254740991 }),
   booksAvailable: faker.number.int({ min: 0, max: 9007199254740991 }),
   pendingReplenishments: faker.number.int({ min: 0, max: 9007199254740991 }),
