@@ -22,7 +22,7 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
-  ApiError,
+  ApiErrorBody,
   AuthSession,
   LoginRequest,
   LogoutRequest,
@@ -103,7 +103,7 @@ export const login = async (
 export const getLoginMutationKey = () => ['login'] as const;
 
 export const getLoginMutationOptions = <
-  TError = ErrorType<ApiError>,
+  TError = ErrorType<ApiErrorBody>,
   TContext = unknown,
 >(options?: {
   mutation?: UseMutationOptions<
@@ -139,11 +139,11 @@ export const getLoginMutationOptions = <
 
 export type LoginMutationResult = NonNullable<Awaited<ReturnType<typeof login>>>;
 export type LoginMutationBody = LoginRequest;
-export type LoginMutationError = ErrorType<ApiError>;
+export type LoginMutationError = ErrorType<ApiErrorBody>;
 export type LoginMutationVariables = { data: LoginRequest };
 
 /** @summary Sign in with email and password (5 failures lock for 15 minutes) */
-export const useLogin = <TError = ErrorType<ApiError>, TContext = unknown>(
+export const useLogin = <TError = ErrorType<ApiErrorBody>, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof login>>,
@@ -184,7 +184,7 @@ export const refreshSession = async (
 export const getRefreshSessionMutationKey = () => ['refreshSession'] as const;
 
 export const getRefreshSessionMutationOptions = <
-  TError = ErrorType<ApiError>,
+  TError = ErrorType<ApiErrorBody>,
   TContext = unknown,
 >(options?: {
   mutation?: UseMutationOptions<
@@ -221,11 +221,11 @@ export const getRefreshSessionMutationOptions = <
 
 export type RefreshSessionMutationResult = NonNullable<Awaited<ReturnType<typeof refreshSession>>>;
 export type RefreshSessionMutationBody = RefreshRequest;
-export type RefreshSessionMutationError = ErrorType<ApiError>;
+export type RefreshSessionMutationError = ErrorType<ApiErrorBody>;
 export type RefreshSessionMutationVariables = { data: RefreshRequest };
 
 /** @summary Swap a refresh token for new tokens (the old one stops working) */
-export const useRefreshSession = <TError = ErrorType<ApiError>, TContext = unknown>(
+export const useRefreshSession = <TError = ErrorType<ApiErrorBody>, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof refreshSession>>,
@@ -266,7 +266,7 @@ export const logout = async (
 export const getLogoutMutationKey = () => ['logout'] as const;
 
 export const getLogoutMutationOptions = <
-  TError = ErrorType<ApiError>,
+  TError = ErrorType<ApiErrorBody>,
   TContext = unknown,
 >(options?: {
   mutation?: UseMutationOptions<
@@ -303,11 +303,11 @@ export const getLogoutMutationOptions = <
 
 export type LogoutMutationResult = NonNullable<Awaited<ReturnType<typeof logout>>>;
 export type LogoutMutationBody = LogoutRequest;
-export type LogoutMutationError = ErrorType<ApiError>;
+export type LogoutMutationError = ErrorType<ApiErrorBody>;
 export type LogoutMutationVariables = { data: LogoutRequest };
 
 /** @summary Sign out and revoke the refresh token */
-export const useLogout = <TError = ErrorType<ApiError>, TContext = unknown>(
+export const useLogout = <TError = ErrorType<ApiErrorBody>, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof logout>>,
@@ -346,7 +346,7 @@ export const getGetMeQueryKey = () => {
 
 export const getGetMeQueryOptions = <
   TData = Awaited<ReturnType<typeof getMe>>,
-  TError = ErrorType<ApiError>,
+  TError = ErrorType<ApiErrorBody>,
 >(options?: {
   query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData>>;
   request?: SecondParameter<typeof apiFetch>;
@@ -366,10 +366,13 @@ export const getGetMeQueryOptions = <
 };
 
 export type GetMeQueryResult = NonNullable<Awaited<ReturnType<typeof getMe>>>;
-export type GetMeQueryError = ErrorType<ApiError>;
+export type GetMeQueryError = ErrorType<ApiErrorBody>;
 
 /** @summary The signed-in account and its role */
-export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = ErrorType<ApiError>>(
+export function useGetMe<
+  TData = Awaited<ReturnType<typeof getMe>>,
+  TError = ErrorType<ApiErrorBody>,
+>(
   options: {
     query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData>> &
       Pick<
@@ -385,7 +388,10 @@ export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = Err
   queryClient?: QueryClient,
 ): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 /** @summary The signed-in account and its role */
-export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = ErrorType<ApiError>>(
+export function useGetMe<
+  TData = Awaited<ReturnType<typeof getMe>>,
+  TError = ErrorType<ApiErrorBody>,
+>(
   options?: {
     query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData>> &
       Pick<
@@ -401,7 +407,10 @@ export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = Err
   queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 /** @summary The signed-in account and its role */
-export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = ErrorType<ApiError>>(
+export function useGetMe<
+  TData = Awaited<ReturnType<typeof getMe>>,
+  TError = ErrorType<ApiErrorBody>,
+>(
   options?: {
     query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData>>;
     request?: SecondParameter<typeof apiFetch>;
@@ -409,7 +418,10 @@ export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = Err
   queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 /** @summary The signed-in account and its role */
-export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = ErrorType<ApiError>>(
+export function useGetMe<
+  TData = Awaited<ReturnType<typeof getMe>>,
+  TError = ErrorType<ApiErrorBody>,
+>(
   options?: {
     query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData>>;
     request?: SecondParameter<typeof apiFetch>;
@@ -447,7 +459,7 @@ export const requestPasswordReset = async (
 export const getRequestPasswordResetMutationKey = () => ['requestPasswordReset'] as const;
 
 export const getRequestPasswordResetMutationOptions = <
-  TError = ErrorType<ApiError>,
+  TError = ErrorType<ApiErrorBody>,
   TContext = unknown,
 >(options?: {
   mutation?: UseMutationOptions<
@@ -486,11 +498,11 @@ export type RequestPasswordResetMutationResult = NonNullable<
   Awaited<ReturnType<typeof requestPasswordReset>>
 >;
 export type RequestPasswordResetMutationBody = PasswordResetRequest;
-export type RequestPasswordResetMutationError = ErrorType<ApiError>;
+export type RequestPasswordResetMutationError = ErrorType<ApiErrorBody>;
 export type RequestPasswordResetMutationVariables = { data: PasswordResetRequest };
 
 /** @summary Email a single-use reset link (always 202, even for unknown emails) */
-export const useRequestPasswordReset = <TError = ErrorType<ApiError>, TContext = unknown>(
+export const useRequestPasswordReset = <TError = ErrorType<ApiErrorBody>, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof requestPasswordReset>>,
@@ -531,7 +543,7 @@ export const confirmPasswordReset = async (
 export const getConfirmPasswordResetMutationKey = () => ['confirmPasswordReset'] as const;
 
 export const getConfirmPasswordResetMutationOptions = <
-  TError = ErrorType<ApiError>,
+  TError = ErrorType<ApiErrorBody>,
   TContext = unknown,
 >(options?: {
   mutation?: UseMutationOptions<
@@ -570,11 +582,11 @@ export type ConfirmPasswordResetMutationResult = NonNullable<
   Awaited<ReturnType<typeof confirmPasswordReset>>
 >;
 export type ConfirmPasswordResetMutationBody = PasswordResetConfirm;
-export type ConfirmPasswordResetMutationError = ErrorType<ApiError>;
+export type ConfirmPasswordResetMutationError = ErrorType<ApiErrorBody>;
 export type ConfirmPasswordResetMutationVariables = { data: PasswordResetConfirm };
 
 /** @summary Set a new password with the emailed token (valid 30 minutes) */
-export const useConfirmPasswordReset = <TError = ErrorType<ApiError>, TContext = unknown>(
+export const useConfirmPasswordReset = <TError = ErrorType<ApiErrorBody>, TContext = unknown>(
   options?: {
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof confirmPasswordReset>>,

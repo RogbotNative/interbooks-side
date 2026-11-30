@@ -6,4 +6,11 @@
  * OpenAPI spec version: 1
  */
 
-export type ApiErrorDetails = { [key: string]: unknown };
+/**
+ * @nullable
+ */
+export type AnnouncementRecipient = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$ */
+  id: string;
+  name: string;
+} | null;

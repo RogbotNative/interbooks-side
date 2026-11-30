@@ -1,5 +1,12 @@
 import { z } from 'zod';
-import { IsoDateSchema, IsoDateTimeSchema, PageQuerySchema, pageOf, UuidSchema } from './common.js';
+import {
+  IsoDateSchema,
+  IsoDateTimeSchema,
+  JsonObjectSchema,
+  PageQuerySchema,
+  pageOf,
+  UuidSchema,
+} from './common.js';
 import { RoleSchema } from './roles.js';
 
 /**
@@ -43,8 +50,8 @@ export const AuditEntrySchema = z
     entityId: UuidSchema,
     /** One line for the list, e.g. "Approved Priya Raghavan". */
     summary: z.string().min(1),
-    before: z.record(z.string(), z.unknown()).nullable(),
-    after: z.record(z.string(), z.unknown()).nullable(),
+    before: JsonObjectSchema.nullable(),
+    after: JsonObjectSchema.nullable(),
     ip: z.string().nullable(),
   })
   .meta({ id: 'AuditEntry' });

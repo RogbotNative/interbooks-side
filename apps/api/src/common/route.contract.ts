@@ -1,6 +1,19 @@
 import { ApiErrorSchema, type Role } from '@bookz/schemas';
-import { applyDecorators, HttpException, HttpStatus, SetMetadata } from '@nestjs/common';
-import { ApiBearerAuth, ApiExtension, ApiResponse } from '@nestjs/swagger';
+import {
+  applyDecorators,
+  HttpException,
+  HttpStatus,
+  Param,
+  ParseUUIDPipe,
+  SetMetadata,
+} from '@nestjs/common';
+import {
+  ApiBearerAuth,
+  ApiExtension,
+  ApiOkResponse,
+  ApiProduces,
+  ApiResponse,
+} from '@nestjs/swagger';
 import { createZodDto } from 'nestjs-zod';
 
 /**
@@ -61,6 +74,21 @@ export function ApiPublic(): MethodDecorator {
     SetMetadata(PUBLIC_KEY, true),
     ApiExtension(PUBLIC_EXTENSION, true),
     ApiErrors(501),
+  );
+}
+
+/** A UUID v4 path parameter, e.g. `@IdParam('titleId') titleId: string`. Others answer 400. */
+export const IdParam = (name: string): ParameterDecorator =>
+  Param(name, new ParseUUIDPipe({ version: '4' }));
+
+/** A CSV download (UTF-8, header row). */
+export function ApiCsvResponse(description: string): MethodDecorator {
+  return applyDecorators(
+    ApiProduces('text/csv'),
+    ApiOkResponse({
+      description,
+      content: { 'text/csv': { schema: { type: 'string', description: 'UTF-8 CSV, header row' } } },
+    }),
   );
 }
 

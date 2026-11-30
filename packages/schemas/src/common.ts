@@ -63,6 +63,12 @@ export const RefSchema = z.strictObject({ id: UuidSchema, name: z.string().min(1
 });
 export type Ref = z.infer<typeof RefSchema>;
 
+/**
+ * Any JSON object (audit snapshots). A loose object rather than z.record, whose OpenAPI form the
+ * client generator rejects when nullable.
+ */
+export const JsonObjectSchema = z.looseObject({});
+
 /* ------------------------------------------------------------------------------------------ */
 /* Cursor pagination: `?cursor=…&limit=…` → `{ items, nextCursor }`                            */
 /* ------------------------------------------------------------------------------------------ */
@@ -145,5 +151,5 @@ export const ApiErrorSchema = z
     message: z.string().min(1),
     details: z.record(z.string(), z.unknown()).optional(),
   })
-  .meta({ id: 'ApiError', description: 'Every error response body' });
+  .meta({ id: 'ApiErrorBody', description: 'Every error response body' });
 export type ApiErrorBody = z.infer<typeof ApiErrorSchema>;

@@ -25,6 +25,9 @@ export default defineConfig({
         generators: [{ type: 'msw', delay: false }],
       },
       override: {
+        // Fallback mocks speak Indian English (names, addresses). The consistent demo data for the
+        // admin lives in mocks/demo and answers first; these cover every other operation.
+        mock: { locale: 'en_IN' },
         mutator: { path: '../http.ts', name: 'apiFetch' },
         // Hooks return the response body itself; failures reject with ApiError (see src/http.ts).
         fetch: { includeHttpResponseReturnType: false },

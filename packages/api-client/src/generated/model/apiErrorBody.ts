@@ -5,15 +5,15 @@
  * Contract for the Bookz admin web and mobile apps. Generated from the NestJS routes; do not edit by hand.
  * OpenAPI spec version: 1
  */
-import type { ApiErrorDetails } from './apiErrorDetails';
+import type { ApiErrorBodyDetails } from './apiErrorBodyDetails';
 import type { ErrorCode } from './errorCode';
 
 /**
  * Every error response body
  */
-export interface ApiError {
+export interface ApiErrorBody {
   code: ErrorCode;
   /** @minLength 1 */
   message: string;
-  details?: ApiErrorDetails;
+  details?: ApiErrorBodyDetails;
 }
