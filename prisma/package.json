@@ -9,9 +9,9 @@
     "migrate:diff": "prisma migrate diff --from-empty --to-schema schema.prisma --script",
     "migrate": "prisma migrate dev",
     "seed": "turbo run build --filter=@bookz/db^... --output-logs=errors-only && prisma db seed",
-    "typecheck": "prisma generate && tsc --noEmit",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "prisma generate && vitest run"
+    "test": "vitest run"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
