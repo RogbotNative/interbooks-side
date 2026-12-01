@@ -18,12 +18,17 @@ describe('dev auth adapter (demo accounts)', () => {
     ).resolves.toMatchObject({ role: 'STAFF' });
   });
 
-  it('refuses an unknown email', async () => {
+  it.each([
+    ['an unknown email', 'someone@interbooks.test'],
+    // BKZ-55: the demo accounts moved from bookz.test; the old addresses must stop working.
+    ['the old Super Admin address', 'admin@bookz.test'],
+    ['the old Staff address', 'staff@bookz.test'],
+  ])('refuses %s', async (_case, email) => {
     const adapter = createDevAuthAdapter(sessionStorage);
 
-    await expect(
-      adapter.signIn({ email: 'someone@interbooks.test', password: 'x' }),
-    ).rejects.toEqual(new AuthError('INVALID_CREDENTIALS', 'Wrong email or password.'));
+    await expect(adapter.signIn({ email, password: 'x' })).rejects.toEqual(
+      new AuthError('INVALID_CREDENTIALS', 'Wrong email or password.'),
+    );
     expect(sessionStorage.getItem(DEV_SESSION_KEY)).toBeNull();
   });
 
@@ -49,6 +54,7 @@ describe('dev auth adapter (demo accounts)', () => {
 
   it.each([
     ['an unknown email', 'someone@interbooks.test'],
+    ['a session saved before the rename', 'admin@bookz.test'],
     ['a forged session with a role', JSON.stringify({ email: 'x', role: 'SUPER_ADMIN' })],
   ])('ignores and clears %s in storage', async (_case, stored) => {
     sessionStorage.setItem(DEV_SESSION_KEY, stored);
