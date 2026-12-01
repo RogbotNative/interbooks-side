@@ -23,7 +23,7 @@ Each folder here is one admin section: one page in the sidebar. The shell finds 
    });
    ```
 
-2. **The page.** Put the screen in its own file next to `route.tsx` (for example `InventoryPage.tsx`) and its tests in `__tests__/`. When you build a section that has a placeholder, replace `placeholder({ … })` with your page. Keep the `roles` as they are unless Mohith says otherwise.
+2. **The page.** Put the screen in its own file next to `route.tsx` (for example `InventoryPage.tsx`) and its tests in `__tests__/`. When you build a section that has a placeholder, replace `placeholder({ … })` with your page. If the section has a `Preview.tsx` (BKZ-56: read-only demo data under the placeholder), delete it in the same PR. Keep the `roles` as they are unless Mohith says otherwise.
 
 3. **Check it.** Run `pnpm dev --filter admin` and sign in as each demo account. The section should appear in the sidebar only for the roles you listed. Staff opening a Super-Admin-only URL gets the 403 page.
 
