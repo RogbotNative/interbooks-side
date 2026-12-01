@@ -25,7 +25,9 @@ export function formatRupees(paise: number): string {
 export function formatDate(value: string | null): string {
   if (!value) return '—';
   // A bare date is a calendar day, not midnight UTC: pin it to IST so it never shifts a day.
-  const date = /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(`${value}T00:00:00+05:30`) : new Date(value);
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(value)
+    ? new Date(`${value}T00:00:00+05:30`)
+    : new Date(value);
   return day.format(date);
 }
 

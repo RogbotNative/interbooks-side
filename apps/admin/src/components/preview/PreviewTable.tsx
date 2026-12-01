@@ -21,7 +21,13 @@ export interface PreviewTableProps<Row> {
  * A plain, read-only table for the previews (BKZ-56): no sorting, filtering or actions.
  * TODO(BKZ-06): use the UI kit's table once it exists.
  */
-export function PreviewTable<Row>({ caption, rows, columns, rowKey, more }: PreviewTableProps<Row>) {
+export function PreviewTable<Row>({
+  caption,
+  rows,
+  columns,
+  rowKey,
+  more,
+}: PreviewTableProps<Row>) {
   return (
     <div className="overflow-x-auto rounded-lg border border-sand bg-surface">
       <table className="w-full border-collapse text-left text-body-small text-ink">
