@@ -1,10 +1,11 @@
 /**
- * Bookz UI gallery (admin, dev only): every token and component in the Designer's cut look.
+ * InterBooks Café UI gallery (admin, dev only): every token and component in the Designer's cut look.
  * Open http://localhost:5173/gallery.html while `pnpm dev` runs.
  *
  * To add a component: import it from '@bookz/ui' and add one <GallerySection> block below.
  */
 import {
+  BRAND_NAME,
   Button,
   colors,
   contrastRatio,
@@ -32,7 +33,7 @@ export function Gallery() {
     <main className="mx-auto flex max-w-5xl flex-col gap-12 px-6 py-10">
       <header className="flex flex-col gap-2">
         <p className="text-label uppercase text-muted">Dev only · BKZ-49</p>
-        <h1 className="font-serif text-display text-forest">Bookz UI gallery</h1>
+        <h1 className="font-serif text-display text-forest">{BRAND_NAME} UI gallery</h1>
         <p className="text-body text-muted">
           Tokens and components in the Designer&apos;s cut look (DECISION-16).
         </p>

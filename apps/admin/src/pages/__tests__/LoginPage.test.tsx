@@ -8,11 +8,12 @@ afterEach(() => {
 });
 
 describe('LoginPage', () => {
-  it('titles the browser tab', async () => {
+  it('shows the app name and titles the browser tab', async () => {
     renderAdmin({ path: '/login' });
 
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
-    expect(document.title).toBe('Sign in · Bookz Admin');
+    expect(screen.getByText('InterBooks Café')).toBeInTheDocument();
+    expect(document.title).toBe('Sign in · InterBooks Café Admin');
   });
 
   it('asks for both fields and sends nothing when they are empty', async () => {

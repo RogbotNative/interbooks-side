@@ -1,4 +1,4 @@
-import { Button } from '@bookz/ui';
+import { BRAND_NAME, Button } from '@bookz/ui';
 import { useState, type FormEvent } from 'react';
 import { AuthError } from '../lib/auth/adapter';
 import { DEMO_ACCOUNTS } from '../lib/auth/devAuthAdapter';
@@ -64,7 +64,7 @@ export function LoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
       <div className="w-full max-w-md">
-        <p className="text-center font-serif text-display text-forest">Bookz</p>
+        <p className="text-center font-serif text-display text-forest">{BRAND_NAME}</p>
         <p className="mt-1 text-center text-label uppercase text-muted">Admin</p>
 
         <form

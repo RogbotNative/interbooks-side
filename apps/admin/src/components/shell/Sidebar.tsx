@@ -1,3 +1,4 @@
+import { BRAND_NAME } from '@bookz/ui';
 import { NavLink } from 'react-router';
 import { useSession } from '../../lib/auth/session';
 import type { AdminRoute } from '../../router/defineRoute';
@@ -16,7 +17,7 @@ export function Sidebar({ sections }: { sections: readonly AdminRoute[] }) {
   return (
     <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col bg-forest">
       <div className="px-6 pb-6 pt-7">
-        <p className="font-serif text-title text-white">Bookz</p>
+        <p className="font-serif text-title text-white">{BRAND_NAME}</p>
         <p className="mt-1 text-label uppercase text-sage">Admin</p>
       </div>
 
