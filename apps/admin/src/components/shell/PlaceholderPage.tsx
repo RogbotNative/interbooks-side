@@ -7,7 +7,7 @@ export interface PlaceholderPageProps {
   /** The task card that builds it, such as "BKZ-15". Leave out when no card exists yet. */
   card?: string;
   /**
-   * Read-only demo data shown under the placeholder until the card lands (BKZ-56). The card
+   * Read-only data shown under the placeholder until the card lands (BKZ-56). The card
    * deletes the section's Preview.tsx along with the placeholder.
    */
   preview?: ComponentType;
@@ -34,7 +34,7 @@ export function PlaceholderPage({ summary, card, preview: Preview }: Placeholder
               Preview
             </h2>
             <p className="mt-1 text-body text-muted">
-              Read-only demo data.{' '}
+              Read-only.{' '}
               {card
                 ? `Filters and actions arrive with ${card}.`
                 : 'Filters and actions arrive with the real page.'}
