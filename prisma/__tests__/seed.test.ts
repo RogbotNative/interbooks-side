@@ -1,4 +1,4 @@
-import { CopyCodeSchema, OUTGOING_BATCH_STATUSES, RoleSchema } from '@bookz/schemas';
+import { CopyCodeSchema, RoleSchema } from '@bookz/schemas';
 import { describe, expect, it } from 'vitest';
 import { buildSeedRows } from '../seed-data.ts';
 import { checkSeedTarget, DEV_PROJECT_REF } from '../seed-guard.ts';
@@ -84,7 +84,6 @@ describe('seed rows', () => {
     for (const c of rows.copies) {
       expect(['AVAILABLE', 'DAMAGED', 'RETIRED']).toContain(c.status);
     }
-    expect(OUTGOING_BATCH_STATUSES.length).toBeGreaterThan(0);
   });
 
   it('keeps at most one live subscription per subscriber', () => {

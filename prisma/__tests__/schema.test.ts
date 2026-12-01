@@ -103,6 +103,12 @@ describe('init migration', () => {
     expect(migration).toContain(`CREATE UNIQUE INDEX "${name}" ON "${table}"("${column}");`);
   });
 
+  it('also enables RLS on Prisma’s own _prisma_migrations table when it exists', () => {
+    expect(migration).toMatch(
+      /IF to_regclass\('public\._prisma_migrations'\) IS NOT NULL THEN\s+EXECUTE 'ALTER TABLE "_prisma_migrations" ENABLE ROW LEVEL SECURITY';/,
+    );
+  });
+
   it('enables Row Level Security on every table it creates (DECISION-14)', () => {
     const tables = [...migration.matchAll(/CREATE TABLE "([a-z_]+)"/g)].map((m) => m[1]);
     expect(tables.length).toBeGreaterThan(30);

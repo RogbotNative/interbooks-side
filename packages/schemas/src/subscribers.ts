@@ -64,7 +64,8 @@ export type SubscriptionSummary = z.infer<typeof SubscriptionSummarySchema>;
 export const SubscriberSummarySchema = z
   .strictObject({
     id: UuidSchema,
-    name: z.string().min(1),
+    /** null until the subscriber does the onboarding profile step (OTP sign-ups); show the phone. */
+    name: z.string().min(1).nullable(),
     /** null once the account is DELETED (personal data anonymised). */
     phone: IndianMobileSchema.nullable(),
     email: EmailSchema.nullable(),

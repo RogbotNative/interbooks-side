@@ -71,7 +71,7 @@ CREATE TYPE "AppPlatform" AS ENUM ('ANDROID', 'IOS');
 CREATE TABLE "users" (
     "id" UUID NOT NULL DEFAULT gen_random_uuid(),
     "role" "Role" NOT NULL,
-    "name" TEXT NOT NULL,
+    "name" TEXT,
     "email" TEXT,
     "phone" TEXT,
     "password_hash" TEXT,
@@ -967,6 +967,15 @@ ALTER TABLE "ad_banners" ADD CONSTRAINT "ad_banners_window_check" CHECK ("ends_a
 -- Row Level Security on every table, with no policies (ARCHITECTURE.md §10, DECISION-14), so
 -- Supabase's auto-generated Data API can never expose a table. Our API connects as the table
 -- owner through Prisma and is unaffected. Every new table needs the same line.
+-- Prisma's own bookkeeping table exists when Prisma applies this migration, but not in the shadow
+-- database it uses to diff, hence the check.
+DO $
+BEGIN
+  IF to_regclass('public._prisma_migrations') IS NOT NULL THEN
+    EXECUTE 'ALTER TABLE "_prisma_migrations" ENABLE ROW LEVEL SECURITY';
+  END IF;
+END
+$;
 ALTER TABLE "users" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "refresh_tokens" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "otp_challenges" ENABLE ROW LEVEL SECURITY;

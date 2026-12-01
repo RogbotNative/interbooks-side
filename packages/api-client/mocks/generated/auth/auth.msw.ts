@@ -36,7 +36,7 @@ export const getLoginResponseMock = (
   ]),
   user: {
     id: faker.string.uuid(),
-    name: faker.string.alpha({ length: { min: 1, max: 20 } }),
+    name: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 1, max: 20 } }), null]),
     email: faker.helpers.arrayElement([faker.internet.email(), null]),
     phone: faker.helpers.arrayElement([
       (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
@@ -58,7 +58,7 @@ export const getRefreshSessionResponseMock = (
   ]),
   user: {
     id: faker.string.uuid(),
-    name: faker.string.alpha({ length: { min: 1, max: 20 } }),
+    name: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 1, max: 20 } }), null]),
     email: faker.helpers.arrayElement([faker.internet.email(), null]),
     phone: faker.helpers.arrayElement([
       (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
@@ -71,7 +71,7 @@ export const getRefreshSessionResponseMock = (
 
 export const getGetMeResponseMock = (overrideResponse: Partial<Extract<Me, object>> = {}): Me => ({
   id: faker.string.uuid(),
-  name: faker.string.alpha({ length: { min: 1, max: 20 } }),
+  name: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 1, max: 20 } }), null]),
   email: faker.helpers.arrayElement([faker.internet.email(), null]),
   phone: faker.helpers.arrayElement([
     (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
@@ -103,7 +103,7 @@ export const getVerifyOtpResponseMock = (
   ]),
   user: {
     id: faker.string.uuid(),
-    name: faker.string.alpha({ length: { min: 1, max: 20 } }),
+    name: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 1, max: 20 } }), null]),
     email: faker.helpers.arrayElement([faker.internet.email(), null]),
     phone: faker.helpers.arrayElement([
       (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
@@ -125,7 +125,7 @@ export const getSignUpWithEmailResponseMock = (
   ]),
   user: {
     id: faker.string.uuid(),
-    name: faker.string.alpha({ length: { min: 1, max: 20 } }),
+    name: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 1, max: 20 } }), null]),
     email: faker.helpers.arrayElement([faker.internet.email(), null]),
     phone: faker.helpers.arrayElement([
       (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),

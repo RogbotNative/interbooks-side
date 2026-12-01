@@ -203,7 +203,8 @@ enum AppPlatform {
 model User {
   id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   role              Role
-  name              String
+  /// Null only for a subscriber who signed up by OTP and hasn't done the profile step yet.
+  name              String?
   /// Lower-cased by the API. Subscribers who signed up with mobile OTP may have none.
   email             String?   @unique
   /// E.164, e.g. +919876543210. Agents and OTP subscribers sign in with it.

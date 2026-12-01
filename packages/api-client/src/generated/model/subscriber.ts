@@ -21,8 +21,11 @@ import type { SubscriptionSummary } from './subscriptionSummary';
 export interface Subscriber {
   /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$ */
   id: string;
-  /** @minLength 1 */
-  name: string;
+  /**
+   * @minLength 1
+   * @nullable
+   */
+  name: string | null;
   /**
    * @nullable
    * @pattern ^\+91[6-9]\d{9}$

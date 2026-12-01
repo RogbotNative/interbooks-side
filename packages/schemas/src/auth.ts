@@ -12,7 +12,8 @@ import { RoleSchema } from './roles.js';
 export const MeSchema = z
   .strictObject({
     id: UuidSchema,
-    name: z.string().min(1),
+    /** null for a subscriber who signed up by OTP and hasn't done the profile step yet. */
+    name: z.string().min(1).nullable(),
     /** Subscribers who signed up with mobile OTP may have no email. */
     email: EmailSchema.nullable(),
     phone: IndianMobileSchema.nullable(),

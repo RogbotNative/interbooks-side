@@ -11033,7 +11033,8 @@
           },
           "name": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "nullable": true
           },
           "email": {
             "type": "string",
@@ -12552,7 +12553,8 @@
           },
           "name": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "nullable": true
           },
           "phone": {
             "type": "string",
@@ -12809,7 +12811,8 @@
           },
           "name": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "nullable": true
           },
           "phone": {
             "type": "string",

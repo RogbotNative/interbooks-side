@@ -8,7 +8,7 @@
     "generate": "prisma generate",
     "migrate:diff": "prisma migrate diff --from-empty --to-schema schema.prisma --script",
     "migrate": "prisma migrate dev",
-    "seed": "prisma db seed",
+    "seed": "turbo run build --filter=@bookz/db^... --output-logs=errors-only && prisma db seed",
     "typecheck": "prisma generate && tsc --noEmit",
     "lint": "eslint .",
     "test": "prisma generate && vitest run"

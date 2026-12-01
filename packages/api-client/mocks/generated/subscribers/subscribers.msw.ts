@@ -30,7 +30,7 @@ export const getListSubscribersResponseMock = (
 ): SubscriberPage => ({
   items: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({
     id: faker.string.uuid(),
-    name: faker.string.alpha({ length: { min: 1, max: 20 } }),
+    name: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 1, max: 20 } }), null]),
     phone: faker.helpers.arrayElement([
       (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
       null,
@@ -63,7 +63,7 @@ export const getGetSubscriberResponseMock = (
   overrideResponse: Partial<Extract<Subscriber, object>> = {},
 ): Subscriber => ({
   id: faker.string.uuid(),
-  name: faker.string.alpha({ length: { min: 1, max: 20 } }),
+  name: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 1, max: 20 } }), null]),
   phone: faker.helpers.arrayElement([
     (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
     null,
@@ -165,7 +165,7 @@ export const getApproveSubscriberResponseMock = (
   overrideResponse: Partial<Extract<Subscriber, object>> = {},
 ): Subscriber => ({
   id: faker.string.uuid(),
-  name: faker.string.alpha({ length: { min: 1, max: 20 } }),
+  name: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 1, max: 20 } }), null]),
   phone: faker.helpers.arrayElement([
     (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
     null,
@@ -267,7 +267,7 @@ export const getRejectSubscriberResponseMock = (
   overrideResponse: Partial<Extract<Subscriber, object>> = {},
 ): Subscriber => ({
   id: faker.string.uuid(),
-  name: faker.string.alpha({ length: { min: 1, max: 20 } }),
+  name: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 1, max: 20 } }), null]),
   phone: faker.helpers.arrayElement([
     (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
     null,
@@ -369,7 +369,7 @@ export const getSuspendSubscriberResponseMock = (
   overrideResponse: Partial<Extract<Subscriber, object>> = {},
 ): Subscriber => ({
   id: faker.string.uuid(),
-  name: faker.string.alpha({ length: { min: 1, max: 20 } }),
+  name: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 1, max: 20 } }), null]),
   phone: faker.helpers.arrayElement([
     (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
     null,
@@ -471,7 +471,7 @@ export const getReinstateSubscriberResponseMock = (
   overrideResponse: Partial<Extract<Subscriber, object>> = {},
 ): Subscriber => ({
   id: faker.string.uuid(),
-  name: faker.string.alpha({ length: { min: 1, max: 20 } }),
+  name: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 1, max: 20 } }), null]),
   phone: faker.helpers.arrayElement([
     (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
     null,
@@ -573,7 +573,7 @@ export const getAssignPlanResponseMock = (
   overrideResponse: Partial<Extract<Subscriber, object>> = {},
 ): Subscriber => ({
   id: faker.string.uuid(),
-  name: faker.string.alpha({ length: { min: 1, max: 20 } }),
+  name: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 1, max: 20 } }), null]),
   phone: faker.helpers.arrayElement([
     (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
     null,
@@ -675,7 +675,7 @@ export const getCompleteSubscriberDeletionResponseMock = (
   overrideResponse: Partial<Extract<Subscriber, object>> = {},
 ): Subscriber => ({
   id: faker.string.uuid(),
-  name: faker.string.alpha({ length: { min: 1, max: 20 } }),
+  name: faker.helpers.arrayElement([faker.string.alpha({ length: { min: 1, max: 20 } }), null]),
   phone: faker.helpers.arrayElement([
     (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
     null,
