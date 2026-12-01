@@ -13,6 +13,7 @@ import type { HttpResponseResolver, RequestHandlerOptions } from 'msw';
 import {
   BatchStatus,
   BucketListStatus,
+  ConsentKind,
   SubscriberStatus,
   SubscriptionStatus,
 } from '../../../src/generated/model';
@@ -102,7 +103,7 @@ export const getGetSubscriberResponseMock = (
   ]),
   consents: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
     () => ({
-      kind: faker.helpers.arrayElement(['TERMS', 'PRIVACY'] as const),
+      kind: faker.helpers.arrayElement(Object.values(ConsentKind)),
       version: faker.string.alpha({ length: { min: 1, max: 20 } }),
       acceptedAt: faker.date.past().toISOString().slice(0, 19) + 'Z',
     }),
@@ -204,7 +205,7 @@ export const getApproveSubscriberResponseMock = (
   ]),
   consents: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
     () => ({
-      kind: faker.helpers.arrayElement(['TERMS', 'PRIVACY'] as const),
+      kind: faker.helpers.arrayElement(Object.values(ConsentKind)),
       version: faker.string.alpha({ length: { min: 1, max: 20 } }),
       acceptedAt: faker.date.past().toISOString().slice(0, 19) + 'Z',
     }),
@@ -306,7 +307,7 @@ export const getRejectSubscriberResponseMock = (
   ]),
   consents: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
     () => ({
-      kind: faker.helpers.arrayElement(['TERMS', 'PRIVACY'] as const),
+      kind: faker.helpers.arrayElement(Object.values(ConsentKind)),
       version: faker.string.alpha({ length: { min: 1, max: 20 } }),
       acceptedAt: faker.date.past().toISOString().slice(0, 19) + 'Z',
     }),
@@ -408,7 +409,7 @@ export const getSuspendSubscriberResponseMock = (
   ]),
   consents: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
     () => ({
-      kind: faker.helpers.arrayElement(['TERMS', 'PRIVACY'] as const),
+      kind: faker.helpers.arrayElement(Object.values(ConsentKind)),
       version: faker.string.alpha({ length: { min: 1, max: 20 } }),
       acceptedAt: faker.date.past().toISOString().slice(0, 19) + 'Z',
     }),
@@ -510,7 +511,7 @@ export const getReinstateSubscriberResponseMock = (
   ]),
   consents: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
     () => ({
-      kind: faker.helpers.arrayElement(['TERMS', 'PRIVACY'] as const),
+      kind: faker.helpers.arrayElement(Object.values(ConsentKind)),
       version: faker.string.alpha({ length: { min: 1, max: 20 } }),
       acceptedAt: faker.date.past().toISOString().slice(0, 19) + 'Z',
     }),
@@ -612,7 +613,7 @@ export const getAssignPlanResponseMock = (
   ]),
   consents: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
     () => ({
-      kind: faker.helpers.arrayElement(['TERMS', 'PRIVACY'] as const),
+      kind: faker.helpers.arrayElement(Object.values(ConsentKind)),
       version: faker.string.alpha({ length: { min: 1, max: 20 } }),
       acceptedAt: faker.date.past().toISOString().slice(0, 19) + 'Z',
     }),
@@ -714,7 +715,7 @@ export const getCompleteSubscriberDeletionResponseMock = (
   ]),
   consents: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
     () => ({
-      kind: faker.helpers.arrayElement(['TERMS', 'PRIVACY'] as const),
+      kind: faker.helpers.arrayElement(Object.values(ConsentKind)),
       version: faker.string.alpha({ length: { min: 1, max: 20 } }),
       acceptedAt: faker.date.past().toISOString().slice(0, 19) + 'Z',
     }),

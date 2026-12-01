@@ -9,6 +9,7 @@ import {
   SettingsContract,
   StaffContract,
 } from './admin/admin.contract';
+import { AgentContract } from './agent/agent.contract';
 import { AuthContract } from './auth/auth.contract';
 import {
   BatchesContract,
@@ -21,7 +22,9 @@ import {
   CatalogueImportsContract,
   UploadsContract,
 } from './catalogue/catalogue.contract';
+import { CustomerContract } from './customer/customer.contract';
 import { AgentsContract, DeliveriesContract } from './deliveries/deliveries.contract';
+import { AppInfoContract, InboxContract } from './inbox/inbox.contract';
 import { PlansContract, SubscribersContract } from './subscribers/subscribers.contract';
 
 /**
@@ -50,6 +53,11 @@ export const CONTRACT_CONTROLLERS = [
   StaffContract,
   SettingsContract,
   AuditContract,
+  // Mobile personas (hard rule 8) and shared app info.
+  CustomerContract,
+  AgentContract,
+  InboxContract,
+  AppInfoContract,
 ];
 
 @Module({ controllers: CONTRACT_CONTROLLERS })

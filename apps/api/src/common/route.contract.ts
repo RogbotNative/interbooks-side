@@ -10,6 +10,7 @@ import {
 import {
   ApiBearerAuth,
   ApiExtension,
+  ApiHeader,
   ApiOkResponse,
   ApiProduces,
   ApiResponse,
@@ -100,7 +101,27 @@ export function notImplemented(task: `BKZ-${number}`): never {
   );
 }
 
-/** Shorthands for the role lists used across the admin contracts. */
+/** The header name for retry-safe writes (ARCHITECTURE.md §3). */
+export const IDEMPOTENCY_HEADER = 'Idempotency-Key';
+
+/**
+ * Requires an Idempotency-Key header: payment start, task completion and proof upload. A retry
+ * with the same key gets the first answer back; the same key with a different body is refused
+ * with IDEMPOTENCY_KEY_REUSED. The API checks it (BKZ-22/29); this documents it.
+ */
+export function ApiIdempotencyKey(): MethodDecorator {
+  return applyDecorators(
+    ApiHeader({
+      name: IDEMPOTENCY_HEADER,
+      required: true,
+      description: 'A fresh UUID per user action; reuse it only to retry the same request',
+      schema: { type: 'string', minLength: 8, maxLength: 128 },
+    }),
+    ApiErrors(409),
+  );
+}
+
+/** Shorthands for the role lists used across the contracts. */
 export const SUPER_ADMIN_ONLY = ['SUPER_ADMIN'] as const satisfies readonly Role[];
 export const ADMIN_STAFF = ['SUPER_ADMIN', 'STAFF'] as const satisfies readonly Role[];
 export const ANY_SIGNED_IN = [
@@ -109,3 +130,8 @@ export const ANY_SIGNED_IN = [
   'SUBSCRIBER',
   'AGENT',
 ] as const satisfies readonly Role[];
+
+/** Persona route groups (hard rule 8): a subscriber never reaches agent routes, and the reverse. */
+export const SUBSCRIBER_ONLY = ['SUBSCRIBER'] as const satisfies readonly Role[];
+export const AGENT_ONLY = ['AGENT'] as const satisfies readonly Role[];
+export const MOBILE_PERSONAS = ['SUBSCRIBER', 'AGENT'] as const satisfies readonly Role[];

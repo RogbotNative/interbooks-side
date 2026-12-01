@@ -3,10 +3,13 @@ import {
   AgentCreateSchema,
   AgentUpdateSchema,
   AssignPlanSchema,
+  EmailSignUpSchema,
   canTransition,
   ListSubscribersQuerySchema,
   LoginRequestSchema,
   OptionalNoteSchema,
+  OtpRequestSchema,
+  OtpVerifySchema,
   PlanCreateSchema,
   PlanUpdateSchema,
   ReasonInputSchema,
@@ -108,6 +111,68 @@ export const peopleHandlers = [
   http.get(
     `${API}/auth/me`,
     handle(({ request, db }) => json(meFor(db, request))),
+  ),
+  // Mobile sign-in. Mock mode never sends an SMS: the demo code is 123456, and any other is refused.
+  http.post(
+    `${API}/auth/otp/request`,
+    handle(async ({ request, db }) => {
+      await readBody(request, OtpRequestSchema);
+      const now = Date.now();
+      return json(
+        {
+          challengeId: db.rng.string.uuid(),
+          expiresAt: new Date(now + 5 * 60 * 1000).toISOString(),
+          resendAvailableAt: new Date(now + 30 * 1000).toISOString(),
+          resendsLeft: 3,
+          codeLength: 6,
+        },
+        202,
+      );
+    }),
+  ),
+  http.post(
+    `${API}/auth/otp/verify`,
+    handle(async ({ request, db }) => {
+      const body = await readBody(request, OtpVerifySchema);
+      if (body.code !== '123456') return apiError(401, 'OTP_INVALID', 'That code is not right.');
+      const subscriber = db.subscribers.find((s) => s.status === 'APPROVED' && s.phone)!;
+      return json({
+        accessToken: `demo.${db.rng.string.alphanumeric({ length: 32 })}`,
+        accessTokenExpiresAt: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
+        refreshToken: `demo-refresh.${db.rng.string.alphanumeric({ length: 32 })}`,
+        user: {
+          id: subscriber.id,
+          name: subscriber.name,
+          email: subscriber.email,
+          phone: subscriber.phone,
+          role: 'SUBSCRIBER' as const,
+        },
+      });
+    }),
+  ),
+  http.post(
+    `${API}/auth/signup`,
+    handle(async ({ request, db }) => {
+      const body = await readBody(request, EmailSignUpSchema);
+      if (db.subscribers.some((s) => s.email === body.email.toLowerCase())) {
+        return apiError(409, 'CONFLICT', 'An account with this email exists.');
+      }
+      return json(
+        {
+          accessToken: `demo.${db.rng.string.alphanumeric({ length: 32 })}`,
+          accessTokenExpiresAt: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
+          refreshToken: `demo-refresh.${db.rng.string.alphanumeric({ length: 32 })}`,
+          user: {
+            id: db.rng.string.uuid(),
+            name: body.name,
+            email: body.email.toLowerCase(),
+            phone: null,
+            role: 'SUBSCRIBER' as const,
+          },
+        },
+        201,
+      );
+    }),
   ),
   http.post(`${API}/auth/password-reset`, () => new Response(null, { status: 202 })),
   http.post(`${API}/auth/password-reset/confirm`, () => noContent()),

@@ -64,14 +64,63 @@ describe('route contracts (BKZ-09)', () => {
     }
   });
 
-  it('makes only sign-in, refresh and password reset public', () => {
+  it('makes only sign-in, sign-up, refresh, password reset and the version check public', () => {
     expect(
       contractOps()
         .filter((op) => op.isPublic)
         .map((op) => op.operationId)
         .sort(),
-    ).toEqual(['confirmPasswordReset', 'login', 'refreshSession', 'requestPasswordReset']);
+    ).toEqual([
+      'confirmPasswordReset',
+      'getAppVersion',
+      'login',
+      'refreshSession',
+      'requestOtp',
+      'requestPasswordReset',
+      'signUpWithEmail',
+      'verifyOtp',
+    ]);
   });
+
+  describe('persona gating (hard rule 8)', () => {
+    it.each([
+      ['/v1/customer', ['SUBSCRIBER']],
+      ['/v1/agent', ['AGENT']],
+      ['/v1/inbox', ['SUBSCRIBER', 'AGENT']],
+    ])('keeps every %s route to %j', (prefix, roles) => {
+      const ops = operations.filter((op) => op.path.startsWith(`${prefix}/`) || op.path === prefix);
+      expect(ops.length).toBeGreaterThan(0);
+      for (const op of ops) {
+        expect({ id: op.operationId, roles: op.roles }).toEqual({ id: op.operationId, roles });
+      }
+    });
+
+    it('never lets a subscriber or an agent near /v1/admin', () => {
+      for (const op of operations.filter((o) => o.path.startsWith('/v1/admin'))) {
+        expect(op.roles).not.toContain('SUBSCRIBER');
+        expect(op.roles).not.toContain('AGENT');
+      }
+    });
+
+    it('takes the subscriber from the token: no customer route names a subscriber or user id', () => {
+      for (const op of operations.filter((o) => o.path.startsWith('/v1/customer'))) {
+        expect(op.path).not.toMatch(/{(subscriberId|userId)}/);
+        for (const p of op.parameters) {
+          expect((p as { name?: string }).name).not.toMatch(/^(subscriberId|userId)$/);
+        }
+      }
+    });
+  });
+
+  it.each(['startCheckout', 'completeMyTask', 'failMyTask', 'createProofUpload'])(
+    'requires an Idempotency-Key header on %s',
+    (operationId) => {
+      const header = byId(operationId).parameters.find(
+        (p) => p.in === 'header' && (p as { name?: string }).name === 'Idempotency-Key',
+      );
+      expect(header?.required).toBe(true);
+    },
+  );
 
   it('only lets admin roles near /v1/admin (hard rule 8)', () => {
     for (const op of operations.filter((o) => o.path.startsWith('/v1/admin'))) {

@@ -11,4 +11,5 @@ export type ConsentKind = (typeof ConsentKind)[keyof typeof ConsentKind];
 export const ConsentKind = {
   TERMS: 'TERMS',
   PRIVACY: 'PRIVACY',
+  DAMAGE_POLICY: 'DAMAGE_POLICY',
 } as const;

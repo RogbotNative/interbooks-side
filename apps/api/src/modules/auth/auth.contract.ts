@@ -1,10 +1,15 @@
 import {
   type AuthSession,
   AuthSessionSchema,
+  EmailSignUpSchema,
   LoginRequestSchema,
   LogoutRequestSchema,
   type Me,
   MeSchema,
+  type OtpChallenge,
+  OtpChallengeSchema,
+  OtpRequestSchema,
+  OtpVerifySchema,
   PasswordResetConfirmSchema,
   PasswordResetRequestSchema,
   RefreshRequestSchema,
@@ -27,8 +32,12 @@ class PasswordResetRequestDto extends createZodDto(PasswordResetRequestSchema) {
 class PasswordResetConfirmDto extends createZodDto(PasswordResetConfirmSchema) {}
 class AuthSessionDto extends createZodDto(AuthSessionSchema, { codec: true }) {}
 class MeDto extends createZodDto(MeSchema, { codec: true }) {}
+class OtpRequestDto extends createZodDto(OtpRequestSchema) {}
+class OtpVerifyDto extends createZodDto(OtpVerifySchema) {}
+class OtpChallengeDto extends createZodDto(OtpChallengeSchema, { codec: true }) {}
+class EmailSignUpDto extends createZodDto(EmailSignUpSchema) {}
 
-/** Contract for BKZ-10. Email + password for admin; mobile OTP arrives with the mobile contracts. */
+/** Contract for BKZ-10: email + password (admin, and subscriber sign-up), mobile OTP, tokens. */
 @ApiTags('auth')
 @Controller('auth')
 export class AuthContract {
@@ -66,6 +75,42 @@ export class AuthContract {
   @ApiOperation({ summary: 'The signed-in account and its role' })
   @ZodResponse({ status: 200, description: 'The signed-in account', type: MeDto })
   getMe(): Me {
+    return notImplemented('BKZ-10');
+  }
+
+  @Post('otp/request')
+  @HttpCode(202)
+  @ApiPublic()
+  @ApiOperation({
+    summary: 'Text a 6-digit sign-in code (rate limited; the code is never in a response or log)',
+  })
+  @ZodResponse({ status: 202, description: 'Code sent', type: OtpChallengeDto })
+  @ApiErrors(400, 429)
+  requestOtp(@Body() _body: OtpRequestDto): OtpChallenge {
+    return notImplemented('BKZ-10');
+  }
+
+  @Post('otp/verify')
+  @HttpCode(200)
+  @ApiPublic()
+  @ApiOperation({
+    summary:
+      'Sign in with the code; a new number becomes a subscriber awaiting approval (OTP_INVALID, OTP_EXPIRED)',
+  })
+  @ZodResponse({ status: 200, description: 'Signed in', type: AuthSessionDto })
+  @ApiErrors(400, 401, 429)
+  verifyOtp(@Body() _body: OtpVerifyDto): AuthSession {
+    return notImplemented('BKZ-10');
+  }
+
+  @Post('signup')
+  @ApiPublic()
+  @ApiOperation({
+    summary: 'Subscriber sign-up with email and password (staff and agents are created by admins)',
+  })
+  @ZodResponse({ status: 201, description: 'Signed up and in', type: AuthSessionDto })
+  @ApiErrors(400, 409, 429)
+  signUpWithEmail(@Body() _body: EmailSignUpDto): AuthSession {
     return notImplemented('BKZ-10');
   }
 

@@ -23,6 +23,10 @@ const patternFields = {
   startTime: () => faker.helpers.arrayElement(['10:00', '14:00']),
   endTime: () => faker.helpers.arrayElement(['13:00', '17:00', '20:00']),
   action: () => faker.helpers.arrayElement(['subscriber.approve', 'copy.retire', 'batch.confirm']),
+  deepLink: () => faker.helpers.arrayElement(['/my-books', '/bucket-list', '/account', null]),
+  // Versions: the minimum is never newer than the latest (AppVersion's rule).
+  latest: () => faker.helpers.arrayElement(['1.2.0', '1.3.0']),
+  minimumSupported: () => faker.helpers.arrayElement(['1.0.0', '1.1.0']),
   // Money: believable rupee amounts, still integer paise.
   '/Paise$/': () => faker.number.int({ min: 0, max: 500_000 }),
 };

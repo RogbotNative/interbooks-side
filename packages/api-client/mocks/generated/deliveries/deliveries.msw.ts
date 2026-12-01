@@ -10,7 +10,7 @@ import { faker } from '@faker-js/faker';
 import { HttpResponse, http } from 'msw';
 import type { HttpResponseResolver, PathParams, RequestHandlerOptions } from 'msw';
 
-import { DeliveryTaskStatus, DeliveryTaskType } from '../../../src/generated/model';
+import { DeliveryTaskStatus, DeliveryTaskType, ProofLeg } from '../../../src/generated/model';
 import type {
   CancelTask,
   DeliveryTask,
@@ -243,7 +243,7 @@ export const getGetDeliveryTaskResponseMock = (
   proofs: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(
     () => ({
       id: faker.string.uuid(),
-      leg: faker.helpers.arrayElement(['DELIVERY', 'PICKUP'] as const),
+      leg: faker.helpers.arrayElement(Object.values(ProofLeg)),
       photoUrl: faker.internet.url(),
       receiverName: faker.string.alpha({ length: { min: 1, max: 20 } }),
       recordedAt: faker.date.past().toISOString().slice(0, 19) + 'Z',

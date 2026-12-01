@@ -13,9 +13,13 @@ import type { HttpResponseResolver, PathParams, RequestHandlerOptions } from 'ms
 import { Role } from '../../../src/generated/model';
 import type {
   AuthSession,
+  EmailSignUp,
   LoginRequest,
   LogoutRequest,
   Me,
+  OtpChallenge,
+  OtpRequest,
+  OtpVerify,
   PasswordResetConfirm,
   PasswordResetRequest,
   RefreshRequest,
@@ -74,6 +78,61 @@ export const getGetMeResponseMock = (overrideResponse: Partial<Extract<Me, objec
     null,
   ]),
   role: faker.helpers.arrayElement(Object.values(Role)),
+  ...overrideResponse,
+});
+
+export const getRequestOtpResponseMock = (
+  overrideResponse: Partial<Extract<OtpChallenge, object>> = {},
+): OtpChallenge => ({
+  challengeId: faker.string.uuid(),
+  expiresAt: faker.date.past().toISOString().slice(0, 19) + 'Z',
+  resendAvailableAt: faker.date.past().toISOString().slice(0, 19) + 'Z',
+  resendsLeft: faker.number.int({ min: 0, max: 9007199254740991 }),
+  codeLength: faker.helpers.arrayElement([6] as const),
+  ...overrideResponse,
+});
+
+export const getVerifyOtpResponseMock = (
+  overrideResponse: Partial<Extract<AuthSession, object>> = {},
+): AuthSession => ({
+  accessToken: faker.string.alpha({ length: { min: 1, max: 20 } }),
+  accessTokenExpiresAt: faker.date.past().toISOString().slice(0, 19) + 'Z',
+  refreshToken: faker.helpers.arrayElement([
+    faker.string.alpha({ length: { min: 1, max: 20 } }),
+    undefined,
+  ]),
+  user: {
+    id: faker.string.uuid(),
+    name: faker.string.alpha({ length: { min: 1, max: 20 } }),
+    email: faker.helpers.arrayElement([faker.internet.email(), null]),
+    phone: faker.helpers.arrayElement([
+      (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+      null,
+    ]),
+    role: faker.helpers.arrayElement(Object.values(Role)),
+  },
+  ...overrideResponse,
+});
+
+export const getSignUpWithEmailResponseMock = (
+  overrideResponse: Partial<Extract<AuthSession, object>> = {},
+): AuthSession => ({
+  accessToken: faker.string.alpha({ length: { min: 1, max: 20 } }),
+  accessTokenExpiresAt: faker.date.past().toISOString().slice(0, 19) + 'Z',
+  refreshToken: faker.helpers.arrayElement([
+    faker.string.alpha({ length: { min: 1, max: 20 } }),
+    undefined,
+  ]),
+  user: {
+    id: faker.string.uuid(),
+    name: faker.string.alpha({ length: { min: 1, max: 20 } }),
+    email: faker.helpers.arrayElement([faker.internet.email(), null]),
+    phone: faker.helpers.arrayElement([
+      (() => `+91${faker.helpers.arrayElement(['6', '7', '8', '9'])}${faker.string.numeric(9)}`)(),
+      null,
+    ]),
+    role: faker.helpers.arrayElement(Object.values(Role)),
+  },
   ...overrideResponse,
 });
 
@@ -166,6 +225,78 @@ export const getGetMeMockHandler = (
   );
 };
 
+export const getRequestOtpMockHandler = (
+  overrideResponse?:
+    | OtpChallenge
+    | ((
+        info: Parameters<HttpResponseResolver<PathParams, OtpRequest>>[0],
+      ) => Promise<OtpChallenge> | OtpChallenge),
+  options?: RequestHandlerOptions,
+) => {
+  return http.post<PathParams, OtpRequest>(
+    '*/v1/auth/otp/request',
+    async (info: Parameters<HttpResponseResolver<PathParams, OtpRequest>>[0]) => {
+      return HttpResponse.json(
+        overrideResponse !== undefined
+          ? typeof overrideResponse === 'function'
+            ? await overrideResponse(info)
+            : overrideResponse
+          : getRequestOtpResponseMock(),
+        { status: 202 },
+      );
+    },
+    options,
+  );
+};
+
+export const getVerifyOtpMockHandler = (
+  overrideResponse?:
+    | AuthSession
+    | ((
+        info: Parameters<HttpResponseResolver<PathParams, OtpVerify>>[0],
+      ) => Promise<AuthSession> | AuthSession),
+  options?: RequestHandlerOptions,
+) => {
+  return http.post<PathParams, OtpVerify>(
+    '*/v1/auth/otp/verify',
+    async (info: Parameters<HttpResponseResolver<PathParams, OtpVerify>>[0]) => {
+      return HttpResponse.json(
+        overrideResponse !== undefined
+          ? typeof overrideResponse === 'function'
+            ? await overrideResponse(info)
+            : overrideResponse
+          : getVerifyOtpResponseMock(),
+        { status: 200 },
+      );
+    },
+    options,
+  );
+};
+
+export const getSignUpWithEmailMockHandler = (
+  overrideResponse?:
+    | AuthSession
+    | ((
+        info: Parameters<HttpResponseResolver<PathParams, EmailSignUp>>[0],
+      ) => Promise<AuthSession> | AuthSession),
+  options?: RequestHandlerOptions,
+) => {
+  return http.post<PathParams, EmailSignUp>(
+    '*/v1/auth/signup',
+    async (info: Parameters<HttpResponseResolver<PathParams, EmailSignUp>>[0]) => {
+      return HttpResponse.json(
+        overrideResponse !== undefined
+          ? typeof overrideResponse === 'function'
+            ? await overrideResponse(info)
+            : overrideResponse
+          : getSignUpWithEmailResponseMock(),
+        { status: 201 },
+      );
+    },
+    options,
+  );
+};
+
 export const getRequestPasswordResetMockHandler = (
   overrideResponse?:
     | void
@@ -212,6 +343,9 @@ export const getAuthMock = () => [
   getRefreshSessionMockHandler(),
   getLogoutMockHandler(),
   getGetMeMockHandler(),
+  getRequestOtpMockHandler(),
+  getVerifyOtpMockHandler(),
+  getSignUpWithEmailMockHandler(),
   getRequestPasswordResetMockHandler(),
   getConfirmPasswordResetMockHandler(),
 ];

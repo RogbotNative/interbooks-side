@@ -24,9 +24,13 @@ import type {
 import type {
   ApiErrorBody,
   AuthSession,
+  EmailSignUp,
   LoginRequest,
   LogoutRequest,
   Me,
+  OtpChallenge,
+  OtpRequest,
+  OtpVerify,
   PasswordResetConfirm,
   PasswordResetRequest,
   RefreshRequest,
@@ -437,6 +441,254 @@ export function useGetMe<
   return withQueryKey(query, queryOptions.queryKey);
 }
 
+export const getRequestOtpUrl = () => {
+  return `/v1/auth/otp/request`;
+};
+
+/**
+ * @summary Text a 6-digit sign-in code (rate limited; the code is never in a response or log)
+ */
+export const requestOtp = async (
+  otpRequest: OtpRequest,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<OtpChallenge> => {
+  return apiFetch<OtpChallenge>(getRequestOtpUrl(), {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(otpRequest),
+  });
+};
+
+export const getRequestOtpMutationKey = () => ['requestOtp'] as const;
+
+export const getRequestOtpMutationOptions = <
+  TError = ErrorType<ApiErrorBody>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof requestOtp>>,
+    TError,
+    RequestOtpMutationVariables,
+    TContext
+  >;
+  request?: SecondParameter<typeof apiFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof requestOtp>>,
+  TError,
+  RequestOtpMutationVariables,
+  TContext
+> => {
+  const mutationKey = getRequestOtpMutationKey();
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof requestOtp>>,
+    RequestOtpMutationVariables
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return requestOtp(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type RequestOtpMutationResult = NonNullable<Awaited<ReturnType<typeof requestOtp>>>;
+export type RequestOtpMutationBody = OtpRequest;
+export type RequestOtpMutationError = ErrorType<ApiErrorBody>;
+export type RequestOtpMutationVariables = { data: OtpRequest };
+
+/** @summary Text a 6-digit sign-in code (rate limited; the code is never in a response or log) */
+export const useRequestOtp = <TError = ErrorType<ApiErrorBody>, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof requestOtp>>,
+      TError,
+      RequestOtpMutationVariables,
+      TContext
+    >;
+    request?: SecondParameter<typeof apiFetch>;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof requestOtp>>,
+  TError,
+  RequestOtpMutationVariables,
+  TContext
+> => {
+  return useMutation(getRequestOtpMutationOptions(options), queryClient);
+};
+export const getVerifyOtpUrl = () => {
+  return `/v1/auth/otp/verify`;
+};
+
+/**
+ * @summary Sign in with the code; a new number becomes a subscriber awaiting approval (OTP_INVALID, OTP_EXPIRED)
+ */
+export const verifyOtp = async (
+  otpVerify: OtpVerify,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<AuthSession> => {
+  return apiFetch<AuthSession>(getVerifyOtpUrl(), {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(otpVerify),
+  });
+};
+
+export const getVerifyOtpMutationKey = () => ['verifyOtp'] as const;
+
+export const getVerifyOtpMutationOptions = <
+  TError = ErrorType<ApiErrorBody>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof verifyOtp>>,
+    TError,
+    VerifyOtpMutationVariables,
+    TContext
+  >;
+  request?: SecondParameter<typeof apiFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof verifyOtp>>,
+  TError,
+  VerifyOtpMutationVariables,
+  TContext
+> => {
+  const mutationKey = getVerifyOtpMutationKey();
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof verifyOtp>>,
+    VerifyOtpMutationVariables
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return verifyOtp(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type VerifyOtpMutationResult = NonNullable<Awaited<ReturnType<typeof verifyOtp>>>;
+export type VerifyOtpMutationBody = OtpVerify;
+export type VerifyOtpMutationError = ErrorType<ApiErrorBody>;
+export type VerifyOtpMutationVariables = { data: OtpVerify };
+
+/** @summary Sign in with the code; a new number becomes a subscriber awaiting approval (OTP_INVALID, OTP_EXPIRED) */
+export const useVerifyOtp = <TError = ErrorType<ApiErrorBody>, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof verifyOtp>>,
+      TError,
+      VerifyOtpMutationVariables,
+      TContext
+    >;
+    request?: SecondParameter<typeof apiFetch>;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof verifyOtp>>,
+  TError,
+  VerifyOtpMutationVariables,
+  TContext
+> => {
+  return useMutation(getVerifyOtpMutationOptions(options), queryClient);
+};
+export const getSignUpWithEmailUrl = () => {
+  return `/v1/auth/signup`;
+};
+
+/**
+ * @summary Subscriber sign-up with email and password (staff and agents are created by admins)
+ */
+export const signUpWithEmail = async (
+  emailSignUp: EmailSignUp,
+  options?: Parameters<typeof apiFetch>[1],
+): Promise<AuthSession> => {
+  return apiFetch<AuthSession>(getSignUpWithEmailUrl(), {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(emailSignUp),
+  });
+};
+
+export const getSignUpWithEmailMutationKey = () => ['signUpWithEmail'] as const;
+
+export const getSignUpWithEmailMutationOptions = <
+  TError = ErrorType<ApiErrorBody>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof signUpWithEmail>>,
+    TError,
+    SignUpWithEmailMutationVariables,
+    TContext
+  >;
+  request?: SecondParameter<typeof apiFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof signUpWithEmail>>,
+  TError,
+  SignUpWithEmailMutationVariables,
+  TContext
+> => {
+  const mutationKey = getSignUpWithEmailMutationKey();
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof signUpWithEmail>>,
+    SignUpWithEmailMutationVariables
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return signUpWithEmail(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type SignUpWithEmailMutationResult = NonNullable<
+  Awaited<ReturnType<typeof signUpWithEmail>>
+>;
+export type SignUpWithEmailMutationBody = EmailSignUp;
+export type SignUpWithEmailMutationError = ErrorType<ApiErrorBody>;
+export type SignUpWithEmailMutationVariables = { data: EmailSignUp };
+
+/** @summary Subscriber sign-up with email and password (staff and agents are created by admins) */
+export const useSignUpWithEmail = <TError = ErrorType<ApiErrorBody>, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof signUpWithEmail>>,
+      TError,
+      SignUpWithEmailMutationVariables,
+      TContext
+    >;
+    request?: SecondParameter<typeof apiFetch>;
+  },
+  queryClient?: QueryClient,
+): UseMutationResult<
+  Awaited<ReturnType<typeof signUpWithEmail>>,
+  TError,
+  SignUpWithEmailMutationVariables,
+  TContext
+> => {
+  return useMutation(getSignUpWithEmailMutationOptions(options), queryClient);
+};
 export const getRequestPasswordResetUrl = () => {
   return `/v1/auth/password-reset`;
 };

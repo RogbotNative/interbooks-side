@@ -21,3 +21,7 @@ export * from './endpoints/settings/settings';
 export * from './endpoints/staff/staff';
 export * from './endpoints/subscribers/subscribers';
 export * from './endpoints/uploads/uploads';
+export * from './endpoints/agent/agent';
+export * from './endpoints/app/app';
+export * from './endpoints/customer/customer';
+export * from './endpoints/inbox/inbox';
