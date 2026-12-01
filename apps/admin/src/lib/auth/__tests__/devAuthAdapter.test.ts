@@ -21,9 +21,9 @@ describe('dev auth adapter (demo accounts)', () => {
   it('refuses an unknown email', async () => {
     const adapter = createDevAuthAdapter(sessionStorage);
 
-    await expect(adapter.signIn({ email: 'someone@interbooks.test', password: 'x' })).rejects.toEqual(
-      new AuthError('INVALID_CREDENTIALS', 'Wrong email or password.'),
-    );
+    await expect(
+      adapter.signIn({ email: 'someone@interbooks.test', password: 'x' }),
+    ).rejects.toEqual(new AuthError('INVALID_CREDENTIALS', 'Wrong email or password.'));
     expect(sessionStorage.getItem(DEV_SESSION_KEY)).toBeNull();
   });
 
@@ -36,7 +36,10 @@ describe('dev auth adapter (demo accounts)', () => {
   });
 
   it('restores the demo account after a reload', async () => {
-    await createDevAuthAdapter(sessionStorage).signIn({ email: 'staff@interbooks.test', password: 'x' });
+    await createDevAuthAdapter(sessionStorage).signIn({
+      email: 'staff@interbooks.test',
+      password: 'x',
+    });
 
     await expect(createDevAuthAdapter(sessionStorage).restore()).resolves.toMatchObject({
       email: 'staff@interbooks.test',

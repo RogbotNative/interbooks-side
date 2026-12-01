@@ -11,7 +11,11 @@ export const staff: SignedInAccount = {
   email: 'ravi@interbooks.test',
   role: 'STAFF',
 };
-export const agent: SignedInAccount = { name: 'Arun Das', email: 'arun@interbooks.test', role: 'AGENT' };
+export const agent: SignedInAccount = {
+  name: 'Arun Das',
+  email: 'arun@interbooks.test',
+  role: 'AGENT',
+};
 export const subscriber: SignedInAccount = {
   name: 'Meera Iyer',
   email: 'meera@interbooks.test',

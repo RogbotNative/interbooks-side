@@ -239,7 +239,9 @@ describe('announcements, banner, settings, staff', () => {
   it.each(['SUBSCRIBER', 'AGENT', 'OWNER'])(
     'refuses to create a staff account with role %s',
     (role) =>
-      expect(ok(StaffCreateSchema, { name: 'Asha', email: 'asha@interbooks.test', role })).toBe(false),
+      expect(ok(StaffCreateSchema, { name: 'Asha', email: 'asha@interbooks.test', role })).toBe(
+        false,
+      ),
   );
 
   it.each([

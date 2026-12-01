@@ -367,7 +367,12 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
   const staff: StaffRec[] = [
     { name: 'Demo Super Admin', email: DEMO_SUPER_ADMIN_EMAIL, role: 'SUPER_ADMIN', active: true },
     { name: 'Demo Staff', email: DEMO_STAFF_EMAIL, role: 'STAFF', active: true },
-    { name: 'Ananya Iyer', email: 'ananya.iyer@interbooks.test', role: 'SUPER_ADMIN', active: true },
+    {
+      name: 'Ananya Iyer',
+      email: 'ananya.iyer@interbooks.test',
+      role: 'SUPER_ADMIN',
+      active: true,
+    },
     { name: 'Rahul Verma', email: 'rahul.verma@interbooks.test', role: 'STAFF', active: true },
     { name: 'Sneha Patil', email: 'sneha.patil@interbooks.test', role: 'STAFF', active: true },
     { name: 'Manoj Kumar', email: 'manoj.kumar@interbooks.test', role: 'STAFF', active: false },
