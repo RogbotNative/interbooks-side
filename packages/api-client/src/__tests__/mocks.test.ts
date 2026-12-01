@@ -10,7 +10,7 @@ const server = setupServer(...generatedHandlers);
 
 beforeAll(() => {
   server.listen({ onUnhandledRequest: 'error' });
-  configureApiClient({ baseUrl: 'http://mock.bookz.test' });
+  configureApiClient({ baseUrl: 'http://mock.interbooks.test' });
 });
 afterAll(() => server.close());
 
@@ -45,7 +45,7 @@ describe('generated MSW mocks', () => {
   )('GET $path returns bodies that match $responseSchemaId', async (op) => {
     const schema = schemaFor(op.responseSchemaId!);
     for (let i = 0; i < 5; i += 1) {
-      const res = await fetch(`http://mock.bookz.test${op.samplePath}`);
+      const res = await fetch(`http://mock.interbooks.test${op.samplePath}`);
       expect(res.status).toBe(200);
       const result = schema.safeParse(await res.json());
       expect(result.error?.issues ?? []).toEqual([]);

@@ -8,9 +8,9 @@ import { cleanupOpenApiDoc } from 'nestjs-zod';
  */
 export function buildOpenApiDocument(app: INestApplication): OpenAPIObject {
   const config = new DocumentBuilder()
-    .setTitle('Bookz API')
+    .setTitle('InterBooks Café API')
     .setDescription(
-      'Contract for the Bookz admin web and mobile apps. Generated from the NestJS routes; do not edit by hand.',
+      'Contract for the InterBooks Café admin web and mobile apps. Generated from the NestJS routes; do not edit by hand.',
     )
     .setVersion('1')
     .addBearerAuth()

@@ -184,14 +184,14 @@ describe('announcements, banner, settings, staff', () => {
   const banner = {
     imageKey: 'media/banners/a.jpg',
     altText: 'New arrivals',
-    linkUrl: 'https://bookz.test/new',
+    linkUrl: 'https://interbooks.test/new',
     startsAt: '2026-12-01T00:00:00.000Z',
     endsAt: '2026-12-15T00:00:00.000Z',
   };
   it('accepts a banner with a window', () => expect(ok(AdBannerInputSchema, banner)).toBe(true));
   it.each([
     ['ends before it starts', { endsAt: '2026-11-30T00:00:00.000Z' }],
-    ['links over plain http', { linkUrl: 'http://bookz.test/new' }],
+    ['links over plain http', { linkUrl: 'http://interbooks.test/new' }],
     ['links to javascript:', { linkUrl: 'javascript:alert(1)' }],
   ])('rejects a banner that %s', (_label, change) =>
     expect(ok(AdBannerInputSchema, { ...banner, ...change })).toBe(false),
@@ -200,7 +200,7 @@ describe('announcements, banner, settings, staff', () => {
   const settings = {
     support: {
       phone: '+918045671234',
-      email: 'support@bookz.test',
+      email: 'support@interbooks.test',
       whatsapp: null,
       hours: 'Mon–Sat',
     },
@@ -239,7 +239,7 @@ describe('announcements, banner, settings, staff', () => {
   it.each(['SUBSCRIBER', 'AGENT', 'OWNER'])(
     'refuses to create a staff account with role %s',
     (role) =>
-      expect(ok(StaffCreateSchema, { name: 'Asha', email: 'asha@bookz.test', role })).toBe(false),
+      expect(ok(StaffCreateSchema, { name: 'Asha', email: 'asha@interbooks.test', role })).toBe(false),
   );
 
   it.each([
@@ -253,8 +253,8 @@ describe('announcements, banner, settings, staff', () => {
 describe('auth', () => {
   it.each([
     ['a bad email', { email: 'not-an-email', password: 'x' }],
-    ['an empty password', { email: 'a@bookz.test', password: '' }],
-    ['an extra field', { email: 'a@bookz.test', password: 'x', role: 'SUPER_ADMIN' }],
+    ['an empty password', { email: 'a@interbooks.test', password: '' }],
+    ['an extra field', { email: 'a@interbooks.test', password: 'x', role: 'SUPER_ADMIN' }],
   ])('rejects a login with %s', (_label, body) => expect(ok(LoginRequestSchema, body)).toBe(false));
 
   it('refuses a new password shorter than 12 characters', () => {

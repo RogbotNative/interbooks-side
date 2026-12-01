@@ -38,7 +38,7 @@ import {
 } from '../index';
 import { contractOperations, schemaFor } from './contract';
 
-const BASE = 'http://demo.bookz.test';
+const BASE = 'http://demo.interbooks.test';
 const server = setupServer(...demoHandlers);
 const asStaff = { headers: { [DEMO_ROLE_HEADER]: 'STAFF' } };
 let db: DemoStore;

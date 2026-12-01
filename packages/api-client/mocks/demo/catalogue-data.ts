@@ -1,6 +1,6 @@
 /**
  * Hand-picked demo catalogue: invented coffee-table titles, authors and publishers (none of them
- * real books), so a demo looks like Bookz's shelves without borrowing anyone's work.
+ * real books), so a demo looks like InterBooks Café's shelves without borrowing anyone's work.
  */
 
 export const DEMO_CATEGORIES = [

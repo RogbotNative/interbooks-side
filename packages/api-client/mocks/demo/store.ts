@@ -350,8 +350,8 @@ function address(rng: Faker): Address {
 export const DEMO_SEED = 20261130;
 
 /** The demo accounts the admin's dev sign-in uses (apps/admin devAuthAdapter). */
-export const DEMO_SUPER_ADMIN_EMAIL = 'admin@bookz.test';
-export const DEMO_STAFF_EMAIL = 'staff@bookz.test';
+export const DEMO_SUPER_ADMIN_EMAIL = 'admin@interbooks.test';
+export const DEMO_STAFF_EMAIL = 'staff@interbooks.test';
 
 const CONDITION_RANK: Record<CopyCondition, number> = { LIKE_NEW: 0, GOOD: 1, FAIR: 2 };
 
@@ -367,10 +367,10 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
   const staff: StaffRec[] = [
     { name: 'Demo Super Admin', email: DEMO_SUPER_ADMIN_EMAIL, role: 'SUPER_ADMIN', active: true },
     { name: 'Demo Staff', email: DEMO_STAFF_EMAIL, role: 'STAFF', active: true },
-    { name: 'Ananya Iyer', email: 'ananya.iyer@bookz.test', role: 'SUPER_ADMIN', active: true },
-    { name: 'Rahul Verma', email: 'rahul.verma@bookz.test', role: 'STAFF', active: true },
-    { name: 'Sneha Patil', email: 'sneha.patil@bookz.test', role: 'STAFF', active: true },
-    { name: 'Manoj Kumar', email: 'manoj.kumar@bookz.test', role: 'STAFF', active: false },
+    { name: 'Ananya Iyer', email: 'ananya.iyer@interbooks.test', role: 'SUPER_ADMIN', active: true },
+    { name: 'Rahul Verma', email: 'rahul.verma@interbooks.test', role: 'STAFF', active: true },
+    { name: 'Sneha Patil', email: 'sneha.patil@interbooks.test', role: 'STAFF', active: true },
+    { name: 'Manoj Kumar', email: 'manoj.kumar@interbooks.test', role: 'STAFF', active: false },
   ].map((s, i) => ({
     ...s,
     role: s.role as StaffRec['role'],
@@ -391,7 +391,7 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
     id: id(),
     name,
     phone: indianMobile(rng),
-    email: i === 0 ? 'ravi.shankar@bookz.test' : null,
+    email: i === 0 ? 'ravi.shankar@interbooks.test' : null,
     active: i !== 4,
     createdAt: at(100 - i * 4),
   }));
@@ -411,7 +411,7 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
   const settings: Settings = {
     support: {
       phone: '+918045671234',
-      email: 'support@bookz.test',
+      email: 'support@interbooks.test',
       whatsapp: '+919845012345',
       hours: 'Mon–Sat, 10 am – 7 pm',
     },
@@ -1227,7 +1227,7 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
     },
     {
       title: 'Carry the new tote bags',
-      body: 'Please use the green Bookz totes for every pickup from Monday.',
+      body: 'Please use the green InterBooks Café totes for every pickup from Monday.',
       audience: 'ALL_AGENTS',
       days: 9,
     },
@@ -1271,7 +1271,7 @@ export function buildDemoStore(now: Date = new Date()): DemoStore {
     imageKey: 'media/banners/winter-reading.svg',
     imageUrl: photoUrl('Winter reading: 3 new art titles', '#1f3d33'),
     altText: 'Winter reading: three new art titles this week',
-    linkUrl: 'https://bookz.test/new-arrivals',
+    linkUrl: 'https://interbooks.test/new-arrivals',
     startsAt: at(3, '00:00'),
     endsAt: istInstant(addDays(today, 11), '23:59'),
     live: true,

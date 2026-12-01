@@ -11,7 +11,7 @@ describe('createAuthAdapter', () => {
     vi.stubEnv('DEV', true);
 
     await expect(
-      createAuthAdapter().signIn({ email: 'admin@bookz.test', password: 'x' }),
+      createAuthAdapter().signIn({ email: 'admin@interbooks.test', password: 'x' }),
     ).resolves.toMatchObject({ role: 'SUPER_ADMIN' });
   });
 
@@ -21,7 +21,7 @@ describe('createAuthAdapter', () => {
     const adapter = createAuthAdapter();
 
     expect(adapter).toBe(unavailableAuthAdapter);
-    await expect(adapter.signIn({ email: 'admin@bookz.test', password: 'x' })).rejects.toEqual(
+    await expect(adapter.signIn({ email: 'admin@interbooks.test', password: 'x' })).rejects.toEqual(
       new AuthError('UNAVAILABLE', "Sign-in isn't available yet."),
     );
     await expect(adapter.restore()).resolves.toBeNull();

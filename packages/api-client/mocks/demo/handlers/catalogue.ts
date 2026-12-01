@@ -571,7 +571,7 @@ export const catalogueHandlers = [
         {
           fileKey: key,
           // Mock mode: the PUT goes to a demo URL that the demo answers with 200.
-          uploadUrl: `https://uploads.bookz.test/${key}`,
+          uploadUrl: `https://uploads.interbooks.test/${key}`,
           method: 'PUT' as const,
           headers: { 'content-type': body.contentType },
           expiresAt: new Date(Date.now() + 10 * 60 * 1000).toISOString(),
@@ -580,5 +580,5 @@ export const catalogueHandlers = [
       );
     }),
   ),
-  http.put('https://uploads.bookz.test/*', () => new Response(null, { status: 200 })),
+  http.put('https://uploads.interbooks.test/*', () => new Response(null, { status: 200 })),
 ];

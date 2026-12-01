@@ -15,7 +15,7 @@ import type { Prisma } from './generated/client/client.ts';
 /** What GET /v1/app-version answers until the first release (BKZ-40). */
 export const SEED_APP_VERSION = '1.0.0';
 // TODO(BKZ-41): the real download page once the website exists.
-export const SEED_DOWNLOAD_URL = 'https://bookz.test/download';
+export const SEED_DOWNLOAD_URL = 'https://interbooks.test/download';
 
 export interface SeedRows {
   users: Prisma.UserCreateManyInput[];

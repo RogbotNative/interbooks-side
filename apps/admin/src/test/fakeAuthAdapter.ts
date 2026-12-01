@@ -3,18 +3,18 @@ import { AuthError, type AuthAdapter, type SignedInAccount } from '../lib/auth/a
 
 export const superAdmin: SignedInAccount = {
   name: 'Asha Rao',
-  email: 'asha@bookz.test',
+  email: 'asha@interbooks.test',
   role: 'SUPER_ADMIN',
 };
 export const staff: SignedInAccount = {
   name: 'Ravi Kumar',
-  email: 'ravi@bookz.test',
+  email: 'ravi@interbooks.test',
   role: 'STAFF',
 };
-export const agent: SignedInAccount = { name: 'Arun Das', email: 'arun@bookz.test', role: 'AGENT' };
+export const agent: SignedInAccount = { name: 'Arun Das', email: 'arun@interbooks.test', role: 'AGENT' };
 export const subscriber: SignedInAccount = {
   name: 'Meera Iyer',
-  email: 'meera@bookz.test',
+  email: 'meera@interbooks.test',
   role: 'SUBSCRIBER',
 };
 

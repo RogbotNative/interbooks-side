@@ -176,7 +176,7 @@ describe('inbox and app version', () => {
     platform: 'ANDROID',
     latest: '1.10.0',
     minimumSupported: '1.9.0',
-    downloadUrl: 'https://bookz.test/download',
+    downloadUrl: 'https://interbooks.test/download',
   };
   it('compares versions numerically, not as text', () => {
     expect(compareVersions('1.10.0', '1.9.0')).toBe(1);
@@ -186,7 +186,7 @@ describe('inbox and app version', () => {
   it.each([
     ['a minimum newer than the latest', { minimumSupported: '1.11.0' }],
     ['a version that is not major.minor.patch', { latest: 'v1.10' }],
-    ['a plain http download link', { downloadUrl: 'http://bookz.test/download' }],
+    ['a plain http download link', { downloadUrl: 'http://interbooks.test/download' }],
     ['an unknown platform', { platform: 'WINDOWS' }],
   ])('refuses %s', (_label, change) =>
     expect(ok(AppVersionSchema, { ...version, ...change })).toBe(false),

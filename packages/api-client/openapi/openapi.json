@@ -10959,8 +10959,8 @@
     }
   },
   "info": {
-    "title": "Bookz API",
-    "description": "Contract for the Bookz admin web and mobile apps. Generated from the NestJS routes; do not edit by hand.",
+    "title": "InterBooks Café API",
+    "description": "Contract for the InterBooks Café admin web and mobile apps. Generated from the NestJS routes; do not edit by hand.",
     "version": "1",
     "contact": {}
   },
