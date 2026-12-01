@@ -6,7 +6,7 @@ export function AdBannerPreview() {
   const query = useGetAdBanner();
 
   return (
-    <QueryPreview query={query} label="the ad banner" isEmpty={(state) => state.banner === null}>
+    <QueryPreview query={query} label="ad banner" isEmpty={(state) => state.banner === null}>
       {({ banner }) =>
         banner ? (
           <div className="flex max-w-2xl flex-col gap-4 rounded-lg border border-sand bg-surface p-4">

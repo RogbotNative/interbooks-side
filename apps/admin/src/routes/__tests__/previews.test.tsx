@@ -54,6 +54,11 @@ describe('section previews (BKZ-56)', () => {
     });
     const [, body] = within(table).getAllByRole('rowgroup');
     expect(within(body!).getAllByRole('row').length).toBeGreaterThan(0);
+    // Read-only: no buttons, links or inputs; those belong to the section's own card.
+    const region = screen.getByRole('region', { name: 'Preview' });
+    for (const role of ['button', 'link', 'textbox', 'combobox', 'checkbox']) {
+      expect(within(region).queryByRole(role)).toBeNull();
+    }
     // The placeholder stays above it: the preview never replaces the card's page.
     expect(screen.getByRole('heading', { name: 'This page is being built' })).toBeInTheDocument();
   });
@@ -69,6 +74,14 @@ describe('section previews (BKZ-56)', () => {
     renderAdmin({ sections: adminRoutes, restored: superAdmin, path: '/ads' });
 
     expect(await (await previewSection()).findByRole('img')).toBeInTheDocument();
+  });
+
+  it('says when no ad banner is set', async () => {
+    server.use(http.get('*/v1/admin/ad-banner', () => HttpResponse.json({ banner: null })));
+    renderAdmin({ sections: adminRoutes, restored: superAdmin, path: '/ads' });
+
+    expect(await screen.findByText('No ad banner yet.')).toBeInTheDocument();
+    expect(screen.queryByRole('img')).toBeNull();
   });
 
   it('leaves Exports as a plain placeholder: there is nothing to list', async () => {
