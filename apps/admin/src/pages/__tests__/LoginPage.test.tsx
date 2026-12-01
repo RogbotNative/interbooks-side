@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { agent, subscriber, superAdmin } from '../../test/fakeAuthAdapter';
 import { renderAdmin, signInWith } from '../../test/renderAdmin';
@@ -13,7 +13,8 @@ describe('LoginPage', () => {
 
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
     expect(screen.getByText('InterBooks Café')).toBeInTheDocument();
-    expect(document.title).toBe('Sign in · InterBooks Café Admin');
+    // useDocumentTitle sets the title in an effect, which can run after the heading appears.
+    await waitFor(() => expect(document.title).toBe('Sign in · InterBooks Café Admin'));
   });
 
   it('asks for both fields and sends nothing when they are empty', async () => {
