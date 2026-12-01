@@ -22,4 +22,8 @@ export * from './exports.js';
 export * from './staff.js';
 export * from './settings.js';
 export * from './audit.js';
+export * from './inbox.js';
+export * from './app-version.js';
+export * from './customer.js';
+export * from './agent.js';
 export * from './health.js';

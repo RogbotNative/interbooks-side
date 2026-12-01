@@ -124,11 +124,14 @@ export const DeliveryTaskSchema = z
   .meta({ id: 'DeliveryTask' });
 export type DeliveryTask = z.infer<typeof DeliveryTaskSchema>;
 
+/** A SWAP records its pickup and its delivery separately. */
+export const ProofLegSchema = z.enum(['DELIVERY', 'PICKUP']).meta({ id: 'ProofLeg' });
+export type ProofLeg = z.infer<typeof ProofLegSchema>;
+
 export const ProofSchema = z
   .strictObject({
     id: UuidSchema,
-    /** A SWAP records its pickup and its delivery separately. */
-    leg: z.enum(['DELIVERY', 'PICKUP']),
+    leg: ProofLegSchema,
     /** Signed URL to the private bucket (valid 10 minutes). */
     photoUrl: z.url(),
     receiverName: z.string().min(1),

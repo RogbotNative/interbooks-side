@@ -32,9 +32,15 @@ export const AddressSchema = z
   .meta({ id: 'Address' });
 export type Address = z.infer<typeof AddressSchema>;
 
+/** What a subscriber accepts during onboarding (BKZ-18): terms, privacy and the damage policy. */
+export const ConsentKindSchema = z
+  .enum(['TERMS', 'PRIVACY', 'DAMAGE_POLICY'])
+  .meta({ id: 'ConsentKind' });
+export type ConsentKind = z.infer<typeof ConsentKindSchema>;
+
 export const ConsentSchema = z
   .strictObject({
-    kind: z.enum(['TERMS', 'PRIVACY']),
+    kind: ConsentKindSchema,
     version: z.string().min(1),
     acceptedAt: IsoDateTimeSchema,
   })

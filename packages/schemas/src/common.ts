@@ -141,6 +141,15 @@ export const ErrorCodeSchema = z
     'TASK_ALREADY_STARTED',
     // Staff (BKZ-11)
     'LAST_SUPER_ADMIN',
+    // Customer and Delivery personas (BKZ-10/20/22/24/26/29)
+    'OTP_INVALID',
+    'OTP_EXPIRED',
+    'NOT_APPROVED',
+    'SUBSCRIPTION_NOT_ACTIVE',
+    'ALREADY_SUBSCRIBED',
+    'VISIT_SCHEDULED',
+    'REPLENISHMENT_LIMIT',
+    'IDEMPOTENCY_KEY_REUSED',
   ])
   .meta({ id: 'ErrorCode', description: 'Stable machine-readable error code' });
 export type ErrorCode = z.infer<typeof ErrorCodeSchema>;
