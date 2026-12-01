@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "display": "Bookz NestJS API (CommonJS, decorators)",
+  "display": "InterBooks Café NestJS API (CommonJS, decorators)",
   "extends": "./base.json",
   "compilerOptions": {
     "module": "nodenext",

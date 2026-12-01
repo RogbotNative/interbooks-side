@@ -4,12 +4,12 @@ Open the repo folder in VS Code, start Claude Code in the integrated terminal (`
 
 ---
 
-I am Mohith, project lead on Bookz. Before doing anything:
+I am Mohith, project lead on InterBooks Café. Before doing anything:
 
 1. Read `AGENTS.md`, `CLAUDE.md`, `docs/roles/MOHITH.md`, `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`, `docs/ROADMAP.md` and `docs/WORKFLOW.md`.
 2. Confirm `CLAUDE.local.md` exists and says I am Mohith. If it doesn't, copy `docs/setup/CLAUDE.local.mohith.md` to `CLAUDE.local.md`.
 3. Summarise back to me, in at most 15 lines:
-   - what Bookz is and the three apps
+   - what InterBooks Café is and the three apps
    - the 70/30 split, and which tasks are mine vs Jaishree's
    - the hard rules you will never break
    - what you will and won't edit for me

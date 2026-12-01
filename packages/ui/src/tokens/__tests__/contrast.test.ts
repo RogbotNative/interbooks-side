@@ -19,7 +19,7 @@ describe('contrastRatio', () => {
   });
 });
 
-describe('Bookz text colours (AGENTS.md §5.14: at least 4.5:1)', () => {
+describe('InterBooks Café text colours (AGENTS.md §5.14: at least 4.5:1)', () => {
   it.each(textPairs.map((pair) => [`${pair.fg} on ${pair.bg} (${pair.use})`, pair] as const))(
     '%s is readable',
     (_name, { fg, bg }) => {

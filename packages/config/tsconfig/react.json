@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "display": "Bookz React web app (Vite)",
+  "display": "InterBooks Café React web app (Vite)",
   "extends": "./base.json",
   "compilerOptions": {
     "lib": ["es2023", "dom", "dom.iterable"],

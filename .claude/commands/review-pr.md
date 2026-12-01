@@ -1,5 +1,5 @@
 ---
-description: Review a Bookz pull request against its task card and the hard rules
+description: Review an InterBooks Café pull request against its task card and the hard rules
 argument-hint: <PR number>
 ---
 

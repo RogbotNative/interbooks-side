@@ -1,6 +1,8 @@
-# Bookz
+# InterBooks Café
 
 Rental platform for premium coffee table books: an admin web app, plus one Expo mobile app with Customer and Delivery personas, served by one NestJS API. Built in 6 weeks by Mohith (lead, 70%) and Jaishree (intern, 30%), both working with Claude Code.
+
+The product is **InterBooks Café** (DECISION-17). `bookz` is the code name you'll see in package names (`@bookz/*`), task numbers (`BKZ-xx`) and the repo name.
 
 ## Start here
 

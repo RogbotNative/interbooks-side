@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "display": "Bookz shared library (ESM, consumed by Node, Vite and Metro)",
+  "display": "InterBooks Café shared library (ESM, consumed by Node, Vite and Metro)",
   "extends": "./base.json",
   "compilerOptions": {
     "module": "nodenext",

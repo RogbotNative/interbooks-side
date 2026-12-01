@@ -1,5 +1,5 @@
 ---
-name: Bookz task
+name: InterBooks Café task
 about: One roadmap task (BKZ-xx). The full card lives in docs/tasks/.
 title: "BKZ-xx — <task name>"
 labels: ""

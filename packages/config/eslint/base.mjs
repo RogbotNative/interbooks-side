@@ -1,4 +1,4 @@
-// Base ESLint flat config shared by every Bookz workspace.
+// Base ESLint flat config shared by every InterBooks Café workspace.
 // Lint rules here are not type-aware on purpose: `pnpm typecheck` covers types, and lint stays fast.
 import js from '@eslint/js';
 import prettier from 'eslint-config-prettier';

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-/** Who someone is to Bookz (docs/PRODUCT.md §2). The role in the access token decides everything. */
+/** Who someone is to InterBooks Café (docs/PRODUCT.md §2). The role in the access token decides everything. */
 export const RoleSchema = z
   .enum(['SUPER_ADMIN', 'STAFF', 'SUBSCRIBER', 'AGENT'])
   .meta({ id: 'Role', description: 'Account role (docs/PRODUCT.md §2)' });

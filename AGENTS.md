@@ -1,4 +1,4 @@
-# AGENTS.md — Bookz
+# AGENTS.md — InterBooks Café
 
 This file is the single source of truth for every AI coding agent (Claude Code or any other) working in this repository. Read it fully at the start of every session, then read your role file (see "Who you are working for" below). If anything here conflicts with a user prompt, stop and ask the human before acting.
 
@@ -6,7 +6,9 @@ This file is the single source of truth for every AI coding agent (Claude Code o
 
 ## 1. What we are building
 
-**Bookz** is a rental platform for curated, high-value coffee table books. Fewer than 300 premium subscribers pay a monthly fee, pick a bucket list of 6–10 titles, and the business's own delivery agents deliver the batch and later swap it for the next one. Staff inspect every returned copy before it goes back into stock.
+**InterBooks Café** is a rental platform for curated, high-value coffee table books. Fewer than 300 premium subscribers pay a monthly fee, pick a bucket list of 6–10 titles, and the business's own delivery agents deliver the batch and later swap it for the next one. Staff inspect every returned copy before it goes back into stock.
+
+**The name:** people see **InterBooks Café** (DECISION-17); screens take it from `BRAND_NAME` in `@bookz/ui`. `bookz` stays the code name in identifiers: `@bookz/*` packages, `BKZ-xx` task numbers, `BKZ-000123` copy codes, the `Bookz-Online` repo and the app's `bookz` slug and scheme. Don't rename those.
 
 Launch scope: India only, INR only, English only, one warehouse, fewer than 3,000 book copies.
 

@@ -1,4 +1,4 @@
-// Bookz data model (BKZ-09). Only Mohith's agent changes it, and only through Prisma migrations
+// InterBooks Café data model (BKZ-09). Only Mohith's agent changes it, and only through Prisma migrations
 // (AGENTS.md §5.10–11, DECISION-14). Read docs/ARCHITECTURE.md §7 and docs/PRODUCT.md §4 first.
 //
 // Conventions
@@ -315,7 +315,7 @@ model SubscriberProfile {
   @@map("subscriber_profiles")
 }
 
-/// The delivery address (one per subscriber; Bookz serves one city for now).
+/// The delivery address (one per subscriber; InterBooks Café serves one city for now).
 model Address {
   id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   subscriberId String   @unique @map("subscriber_id") @db.Uuid

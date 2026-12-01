@@ -1,6 +1,6 @@
 # CLAUDE.local.md — personal, NOT committed (gitignored)
 
-I am **Mohith**, project lead on Bookz.
+I am **Mohith**, project lead on InterBooks Café.
 
 You are my agent. Read and follow my role file before anything else:
 

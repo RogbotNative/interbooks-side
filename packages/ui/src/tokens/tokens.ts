@@ -1,5 +1,5 @@
 /**
- * Bookz design tokens — the "Designer's cut" look (DECISION-16, docs/PRODUCT.md §6).
+ * InterBooks Café design tokens — the "Designer's cut" look (DECISION-16, docs/PRODUCT.md §6).
  *
  * Every value here was measured from the design canvas's Designer's cut screens. This file is the
  * single source of truth: the Tailwind theme (`packages/ui/theme.css`) mirrors it, and a test

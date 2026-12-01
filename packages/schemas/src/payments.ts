@@ -15,7 +15,7 @@ import { SubscriptionSummarySchema } from './subscribers.js';
 /**
  * The payments view (BKZ-22). Super Admin only; read-only. Every row comes from the gateway's
  * webhooks (hard rule 4). Refunds happen in the gateway dashboard and arrive here by webhook.
- * No card data ever reaches Bookz (BR-09): only the gateway's ids and the method family.
+ * No card data ever reaches InterBooks Café (BR-09): only the gateway's ids and the method family.
  */
 
 export const PaymentKindSchema = z

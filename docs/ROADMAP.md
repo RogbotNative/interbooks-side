@@ -1,6 +1,6 @@
-# Bookz — 6-Week Roadmap (agent summary)
+# InterBooks Café — 6-Week Roadmap (agent summary)
 
-The full plan is the "Bookz — Action Plan & Implementation Roadmap" doc. This is the version agents need.
+The full plan is the "Bookz — Action Plan & Implementation Roadmap" doc (written under the old name). This is the version agents need.
 
 ## 1. Weeks and gates
 

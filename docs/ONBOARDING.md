@@ -1,6 +1,6 @@
 # Start here — onboarding for Jaishree
 
-This page is your map of Bookz. It explains **what to read, where things live, how the pieces connect, and what to do when you're stuck**.
+This page is your map of InterBooks Café. It explains **what to read, where things live, how the pieces connect, and what to do when you're stuck**.
 
 **How you'll work:**
 - **Set up first** with **`docs/JAISHREE-GUIDE.md`**: tools, accounts, running the project, and switching on Claude Code. Once Claude Code is on, it reads these documents for you; this page stays your map.
@@ -31,9 +31,9 @@ Read when needed:
 
 ---
 
-## 2. Bookz in one minute
+## 2. InterBooks Café in one minute
 
-Bookz rents expensive coffee-table books to fewer than 300 subscribers in India.
+InterBooks Café rents expensive coffee-table books to fewer than 300 subscribers in India.
 
 1. A subscriber pays monthly and builds a **bucket list** of 6–10 titles.
 2. Staff pick physical **copies** and pack them into a **batch**.

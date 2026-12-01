@@ -19,7 +19,7 @@
 - `apps/api/src/modules/payments/**`
 
 ## Scope
-- Gateway plan per Bookz plan; create subscription with deposit add-on; signed webhook endpoint with event-ID dedupe; state machine updates in one transaction; cancel at cycle end; nightly reconciliation job; refund recording.
+- Gateway plan per InterBooks Café plan; create subscription with deposit add-on; signed webhook endpoint with event-ID dedupe; state machine updates in one transaction; cancel at cycle end; nightly reconciliation job; refund recording.
 
 ## Acceptance criteria
 - [ ] Duplicate and out-of-order webhooks change state exactly once (tests).

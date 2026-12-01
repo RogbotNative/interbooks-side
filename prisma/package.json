@@ -2,7 +2,7 @@
   "name": "@bookz/db",
   "version": "0.0.0",
   "private": true,
-  "description": "Bookz database: Prisma schema, migrations and seed. Only Mohith's agent changes the schema (AGENTS.md §5.10-11); the API is the only runtime user.",
+  "description": "InterBooks Café database: Prisma schema, migrations and seed. Only Mohith's agent changes the schema (AGENTS.md §5.10-11); the API is the only runtime user.",
   "type": "module",
   "scripts": {
     "generate": "prisma generate",
