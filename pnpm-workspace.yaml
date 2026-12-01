@@ -1,6 +1,8 @@
 packages:
   - apps/*
   - packages/*
+  # The database package: Prisma schema, migrations and seed (BKZ-09).
+  - prisma
 
 # Supply-chain buffer: only install versions that have been public for at least 24 hours (minutes).
 minimumReleaseAge: 1440
@@ -13,3 +15,5 @@ allowBuilds:
   '@parcel/watcher': false # only builds from source when no prebuilt binary exists
   '@scarf/scarf': false # install telemetry (pulled in by swagger-ui-dist)
   msw: false # copies the browser worker only when msw.workerDirectory is configured
+  '@prisma/engines': true # downloads Prisma's schema engine, which prisma migrate needs (BKZ-09)
+  prisma: false # preinstall only checks the Node version

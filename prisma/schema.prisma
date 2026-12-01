@@ -1,0 +1,974 @@
+// Bookz data model (BKZ-09). Only Mohith's agent changes it, and only through Prisma migrations
+// (AGENTS.md §5.10–11, DECISION-14). Read docs/ARCHITECTURE.md §7 and docs/PRODUCT.md §4 first.
+//
+// Conventions
+// - Tables and columns are snake_case (@@map / @map); ids are UUID v4 made by Postgres.
+// - Money is an integer number of paise in *_paise columns (hard rule 3). Never a float.
+// - Every status enum mirrors its Zod enum in @bookz/schemas value for value (a test checks it).
+// - Instants are timestamptz; calendar days (slots, billing periods) are date.
+// - *_by_id columns record who did something. They are plain ids, like the audit log, so a
+//   user's anonymisation never touches history.
+// - Rules Prisma can't express live in the init migration's hand-written block: CHECK
+//   constraints (BR-01, BR-10) and Row Level Security on every table (ARCHITECTURE.md §10).
+
+generator client {
+  provider        = "prisma-client"
+  output          = "generated/client"
+  previewFeatures = ["partialIndexes"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------------------------------------
+// Enums (PRODUCT.md §4)
+// ---------------------------------------------------------------------------------------------
+
+enum Role {
+  SUPER_ADMIN
+  STAFF
+  SUBSCRIBER
+  AGENT
+}
+
+enum SubscriberStatus {
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  SUSPENDED
+  DELETION_REQUESTED
+  DELETED
+}
+
+enum SubscriptionStatus {
+  CREATED
+  ACTIVE
+  PAST_DUE
+  HALTED
+  CANCEL_SCHEDULED
+  CANCELLED
+  EXPIRED
+}
+
+enum ConsentKind {
+  TERMS
+  PRIVACY
+  DAMAGE_POLICY
+}
+
+enum TitleStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+enum CopyStatus {
+  AVAILABLE
+  RESERVED
+  OUT_WITH_SUBSCRIBER
+  IN_INSPECTION
+  DAMAGED
+  RETIRED
+}
+
+enum CopyCondition {
+  LIKE_NEW
+  GOOD
+  FAIR
+}
+
+enum CatalogueImportStatus {
+  VALIDATING
+  READY
+  HAS_ERRORS
+  COMMITTING
+  COMMITTED
+  FAILED
+}
+
+enum BucketListStatus {
+  EDITABLE
+  SUBMITTED
+  RETURNED_TO_SUBSCRIBER
+}
+
+enum BatchStatus {
+  CONFIRMED
+  DISPATCHED
+  DELIVERED
+  PICKUP_SCHEDULED
+  RETURNED
+  CLOSED
+  CANCELLED
+}
+
+enum InspectionOutcome {
+  GOOD
+  DAMAGED
+  MISSING
+}
+
+enum ReplenishmentStatus {
+  REQUESTED
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+}
+
+enum DeliveryTaskType {
+  DELIVERY
+  PICKUP
+  SWAP
+}
+
+enum DeliveryTaskStatus {
+  ASSIGNED
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum ProofLeg {
+  DELIVERY
+  PICKUP
+}
+
+enum PaymentKind {
+  SUBSCRIPTION_CHARGE
+  DEPOSIT
+}
+
+enum PaymentStatus {
+  PENDING
+  CAPTURED
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum PaymentMethod {
+  UPI
+  CARD
+  NETBANKING
+  WALLET
+  OTHER
+}
+
+enum AnnouncementAudience {
+  ALL_SUBSCRIBERS
+  ALL_AGENTS
+  EVERYONE
+  ONE_USER
+}
+
+enum NotificationKind {
+  ANNOUNCEMENT
+  ACCOUNT
+  SUBSCRIPTION
+  BATCH
+  DELIVERY
+  TASK
+}
+
+enum AuditEntityType {
+  TITLE
+  COPY
+  CATEGORY
+  TAG
+  CATALOGUE_IMPORT
+  SUBSCRIBER
+  PLAN
+  SUBSCRIPTION
+  PAYMENT
+  BUCKET_LIST
+  BATCH
+  DELIVERY_TASK
+  AGENT
+  STAFF
+  ANNOUNCEMENT
+  AD_BANNER
+  SETTINGS
+}
+
+enum AppPlatform {
+  ANDROID
+  IOS
+}
+
+// ---------------------------------------------------------------------------------------------
+// Accounts and sign-in (BKZ-10, BKZ-11)
+// ---------------------------------------------------------------------------------------------
+
+/// Everyone who signs in: Super Admins, Staff, delivery agents and subscribers.
+model User {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  role              Role
+  name              String
+  /// Lower-cased by the API. Subscribers who signed up with mobile OTP may have none.
+  email             String?   @unique
+  /// E.164, e.g. +919876543210. Agents and OTP subscribers sign in with it.
+  phone             String?   @unique
+  /// argon2id (BKZ-10). Null until a password is set.
+  passwordHash      String?   @map("password_hash")
+  /// Inactive accounts can't sign in (deactivated staff and agents).
+  active            Boolean   @default(true)
+  failedSignInCount Int       @default(0) @map("failed_sign_in_count")
+  lockedUntil       DateTime? @map("locked_until") @db.Timestamptz(3)
+  lastSignInAt      DateTime? @map("last_sign_in_at") @db.Timestamptz(3)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  subscriberProfile   SubscriberProfile?
+  refreshTokens       RefreshToken[]
+  passwordResetTokens PasswordResetToken[]
+  agentTasks          DeliveryTask[]
+  notifications       Notification[]
+  announcementsTo     Announcement[]
+
+  @@index([role])
+  @@map("users")
+}
+
+/// Rotating refresh tokens. Only a hash is stored; reuse of a rotated token revokes the family.
+model RefreshToken {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  tokenHash  String    @unique @map("token_hash")
+  familyId   String    @map("family_id") @db.Uuid
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz(3)
+  replacedAt DateTime? @map("replaced_at") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+  @@map("refresh_tokens")
+}
+
+/// A mobile OTP challenge (BKZ-10). Only a hash of the code is stored; never log the code.
+model OtpChallenge {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  phone       String
+  codeHash    String    @map("code_hash")
+  attempts    Int       @default(0)
+  resendCount Int       @default(0) @map("resend_count")
+  lastSentAt  DateTime  @map("last_sent_at") @db.Timestamptz(3)
+  expiresAt   DateTime  @map("expires_at") @db.Timestamptz(3)
+  consumedAt  DateTime? @map("consumed_at") @db.Timestamptz(3)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([phone, createdAt])
+  @@map("otp_challenges")
+}
+
+/// Single-use admin password-reset links (BKZ-10). Only a hash of the token is stored.
+model PasswordResetToken {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
+  usedAt    DateTime? @map("used_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+// ---------------------------------------------------------------------------------------------
+// Subscribers (BKZ-20)
+// ---------------------------------------------------------------------------------------------
+
+/// A subscriber's account state. One per SUBSCRIBER user.
+model SubscriberProfile {
+  userId              String           @id @map("user_id") @db.Uuid
+  status              SubscriberStatus @default(PENDING_APPROVAL)
+  /// The reason given for the last rejection or suspension.
+  statusReason        String?          @map("status_reason")
+  approvedAt          DateTime?        @map("approved_at") @db.Timestamptz(3)
+  approvedById        String?          @map("approved_by_id") @db.Uuid
+  /// The plan Super Admin assigned for the next checkout (never changes subscription state).
+  assignedPlanId      String?          @map("assigned_plan_id") @db.Uuid
+  deletionRequestedAt DateTime?        @map("deletion_requested_at") @db.Timestamptz(3)
+  /// Personal data anonymised; payment records kept (PRODUCT.md §4.4).
+  deletedAt           DateTime?        @map("deleted_at") @db.Timestamptz(3)
+  createdAt           DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt           DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user                  User                   @relation(fields: [userId], references: [id])
+  assignedPlan          Plan?                  @relation(fields: [assignedPlanId], references: [id])
+  address               Address?
+  consents              Consent[]
+  deletionRequests      DeletionRequest[]
+  subscriptions         Subscription[]
+  payments              Payment[]
+  bucketList            BucketList?
+  batches               Batch[]
+  replenishmentRequests ReplenishmentRequest[]
+  deliveryTasks         DeliveryTask[]
+
+  @@index([status])
+  @@map("subscriber_profiles")
+}
+
+/// The delivery address (one per subscriber; Bookz serves one city for now).
+model Address {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  subscriberId String   @unique @map("subscriber_id") @db.Uuid
+  line1        String
+  line2        String?
+  landmark     String?
+  city         String
+  state        String
+  pincode      String
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  subscriber SubscriberProfile @relation(fields: [subscriberId], references: [userId])
+
+  @@map("addresses")
+}
+
+/// Accepted terms, privacy policy and damage policy, by version.
+model Consent {
+  id           String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  subscriberId String      @map("subscriber_id") @db.Uuid
+  kind         ConsentKind
+  version      String
+  acceptedAt   DateTime    @default(now()) @map("accepted_at") @db.Timestamptz(3)
+
+  subscriber SubscriberProfile @relation(fields: [subscriberId], references: [userId])
+
+  @@unique([subscriberId, kind, version])
+  @@map("consents")
+}
+
+model DeletionRequest {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  subscriberId  String    @map("subscriber_id") @db.Uuid
+  reason        String?
+  requestedAt   DateTime  @default(now()) @map("requested_at") @db.Timestamptz(3)
+  completedAt   DateTime? @map("completed_at") @db.Timestamptz(3)
+  completedById String?   @map("completed_by_id") @db.Uuid
+
+  subscriber SubscriberProfile @relation(fields: [subscriberId], references: [userId])
+
+  @@index([subscriberId])
+  @@map("deletion_requests")
+}
+
+// ---------------------------------------------------------------------------------------------
+// Plans, subscriptions and payments (BKZ-20, BKZ-22). State changes only in the webhook handler.
+// ---------------------------------------------------------------------------------------------
+
+/// BR-01: books per batch 6–10 (CHECK in the init migration). Fees are placeholders (DECISION-10).
+model Plan {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name            String
+  description     String?
+  booksPerBatch   Int      @map("books_per_batch")
+  monthlyFeePaise Int      @map("monthly_fee_paise")
+  /// 0 = no deposit (DECISION-07).
+  depositPaise    Int      @default(0) @map("deposit_paise")
+  /// Inactive plans can't be chosen by new subscribers; existing subscriptions continue.
+  active          Boolean  @default(true)
+  /// The plan in the payment gateway (BKZ-22).
+  gatewayPlanId   String?  @unique @map("gateway_plan_id")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  subscriptions      Subscription[]
+  assignedToProfiles SubscriberProfile[]
+
+  @@map("plans")
+}
+
+model Subscription {
+  id                    String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  subscriberId          String             @map("subscriber_id") @db.Uuid
+  planId                String             @map("plan_id") @db.Uuid
+  status                SubscriptionStatus @default(CREATED)
+  gatewaySubscriptionId String?            @unique @map("gateway_subscription_id")
+  currentPeriodStart    DateTime?          @map("current_period_start") @db.Date
+  currentPeriodEnd      DateTime?          @map("current_period_end") @db.Date
+  /// Set while CANCEL_SCHEDULED: the day the cancellation takes effect (BR-07).
+  cancelAt              DateTime?          @map("cancel_at") @db.Date
+  createdAt             DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt             DateTime           @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  subscriber SubscriberProfile @relation(fields: [subscriberId], references: [userId])
+  plan       Plan              @relation(fields: [planId], references: [id])
+  payments   Payment[]
+
+  /// At most one subscription that is not over (CANCELLED or EXPIRED) per subscriber.
+  @@unique([subscriberId], map: "subscriptions_one_live_per_subscriber", where: raw("status NOT IN ('CANCELLED', 'EXPIRED')"))
+  @@index([subscriberId])
+  @@map("subscriptions")
+}
+
+/// Written only by the webhook handler (hard rule 4). No card data, ever (BR-09).
+model Payment {
+  id                 String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  subscriberId       String         @map("subscriber_id") @db.Uuid
+  subscriptionId     String?        @map("subscription_id") @db.Uuid
+  kind               PaymentKind
+  status             PaymentStatus
+  amountPaise        Int            @map("amount_paise")
+  refundedPaise      Int            @default(0) @map("refunded_paise")
+  method             PaymentMethod?
+  gatewayPaymentId   String         @unique @map("gateway_payment_id")
+  /// The billing period a subscription charge pays for.
+  billingPeriodStart DateTime?      @map("billing_period_start") @db.Date
+  failureReason      String?        @map("failure_reason")
+  paidAt             DateTime?      @map("paid_at") @db.Timestamptz(3)
+  createdAt          DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime       @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  subscriber   SubscriberProfile @relation(fields: [subscriberId], references: [userId])
+  subscription Subscription?     @relation(fields: [subscriptionId], references: [id])
+  refunds      Refund[]
+
+  @@index([subscriberId, createdAt])
+  @@map("payments")
+}
+
+/// Refunds happen in the gateway dashboard and arrive here by webhook.
+model Refund {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  paymentId       String   @map("payment_id") @db.Uuid
+  amountPaise     Int      @map("amount_paise")
+  gatewayRefundId String   @unique @map("gateway_refund_id")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  payment Payment @relation(fields: [paymentId], references: [id])
+
+  @@index([paymentId])
+  @@map("refunds")
+}
+
+/// Every verified gateway webhook, deduplicated by the gateway's event id (hard rule 4).
+model WebhookEvent {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gateway         String    @default("RAZORPAY")
+  gatewayEventId  String    @unique @map("gateway_event_id")
+  eventType       String    @map("event_type")
+  payload         Json
+  receivedAt      DateTime  @default(now()) @map("received_at") @db.Timestamptz(3)
+  processedAt     DateTime? @map("processed_at") @db.Timestamptz(3)
+  processingError String?   @map("processing_error")
+
+  @@map("webhook_events")
+}
+
+// ---------------------------------------------------------------------------------------------
+// Catalogue and inventory (BKZ-12, BKZ-13)
+// ---------------------------------------------------------------------------------------------
+
+model Category {
+  id   String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name String @unique
+  slug String @unique
+
+  titles TitleCategory[]
+
+  @@map("categories")
+}
+
+model Tag {
+  id   String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name String @unique
+
+  titles TitleTag[]
+
+  @@map("tags")
+}
+
+model Title {
+  id            String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name          String
+  subtitle      String?
+  authors       String[]
+  publisher     String
+  /// Upserts from CSV import match on ISBN + edition (BKZ-13).
+  isbn13        String?
+  edition       String?
+  publishedYear Int?        @map("published_year")
+  pageCount     Int?        @map("page_count")
+  description   String?
+  /// Archived titles are hidden from subscribers; refused while copies are out.
+  status        TitleStatus @default(ACTIVE)
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  images          TitleImage[]
+  categories      TitleCategory[]
+  tags            TitleTag[]
+  copies          Copy[]
+  bucketListItems BucketListItem[]
+
+  @@unique([isbn13, edition])
+  @@index([name])
+  @@map("titles")
+}
+
+model TitleCategory {
+  titleId    String @map("title_id") @db.Uuid
+  categoryId String @map("category_id") @db.Uuid
+
+  title    Title    @relation(fields: [titleId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([titleId, categoryId])
+  @@map("title_categories")
+}
+
+model TitleTag {
+  titleId String @map("title_id") @db.Uuid
+  tagId   String @map("tag_id") @db.Uuid
+
+  title Title @relation(fields: [titleId], references: [id], onDelete: Cascade)
+  tag   Tag   @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([titleId, tagId])
+  @@map("title_tags")
+}
+
+/// Title images in display order; position 0 is the cover. fileKey points at the public bucket.
+model TitleImage {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  titleId  String @map("title_id") @db.Uuid
+  fileKey  String @map("file_key")
+  alt      String @default("")
+  position Int
+
+  title Title @relation(fields: [titleId], references: [id], onDelete: Cascade)
+
+  @@unique([titleId, position])
+  @@map("title_images")
+}
+
+/// A physical copy. Its status is the source of truth for availability (BR-08) and changes only
+/// along COPY_TRANSITIONS (PRODUCT.md §4.1, hard rule 6).
+model Copy {
+  id         String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  /// BKZ-000123, printed on the label.
+  code       String        @unique
+  titleId    String        @map("title_id") @db.Uuid
+  status     CopyStatus    @default(AVAILABLE)
+  condition  CopyCondition
+  acquiredOn DateTime      @map("acquired_on") @db.Date
+  notes      String?
+  createdAt  DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  title         Title                 @relation(fields: [titleId], references: [id])
+  events        CopyEvent[]
+  batchItems    BatchItem[]
+  checklistRows PickupChecklistItem[]
+
+  @@index([titleId, status])
+  @@index([status])
+  @@map("copies")
+}
+
+/// Every copy status change, for the copy's history.
+model CopyEvent {
+  id         String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  copyId     String      @map("copy_id") @db.Uuid
+  fromStatus CopyStatus? @map("from_status")
+  toStatus   CopyStatus  @map("to_status")
+  note       String?
+  actorId    String?     @map("actor_id") @db.Uuid
+  at         DateTime    @default(now()) @db.Timestamptz(3)
+
+  copy Copy @relation(fields: [copyId], references: [id])
+
+  @@index([copyId, at])
+  @@map("copy_events")
+}
+
+model CatalogueImport {
+  id            String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  fileKey       String                @map("file_key")
+  fileName      String                @map("file_name")
+  status        CatalogueImportStatus @default(VALIDATING)
+  totalRows     Int                   @default(0) @map("total_rows")
+  validRows     Int                   @default(0) @map("valid_rows")
+  errorRows     Int                   @default(0) @map("error_rows")
+  newTitles     Int                   @default(0) @map("new_titles")
+  updatedTitles Int                   @default(0) @map("updated_titles")
+  /// [{ row, column, message }]
+  errors        Json                  @default("[]")
+  createdById   String                @map("created_by_id") @db.Uuid
+  createdAt     DateTime              @default(now()) @map("created_at") @db.Timestamptz(3)
+  committedAt   DateTime?             @map("committed_at") @db.Timestamptz(3)
+
+  @@index([createdAt])
+  @@map("catalogue_imports")
+}
+
+// ---------------------------------------------------------------------------------------------
+// Bucket lists, batches, replenishment and inspection (BKZ-24, BKZ-26)
+// ---------------------------------------------------------------------------------------------
+
+/// One per subscriber: 6–10 titles in priority order, locked while SUBMITTED (BR-02, BR-04).
+model BucketList {
+  id           String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  subscriberId String           @unique @map("subscriber_id") @db.Uuid
+  status       BucketListStatus @default(EDITABLE)
+  submittedAt  DateTime?        @map("submitted_at") @db.Timestamptz(3)
+  /// Staff's note when the list was returned to the subscriber.
+  returnNote   String?          @map("return_note")
+  createdAt    DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  subscriber SubscriberProfile @relation(fields: [subscriberId], references: [userId])
+  items      BucketListItem[]
+  batches    Batch[]
+
+  @@index([status, submittedAt])
+  @@map("bucket_lists")
+}
+
+model BucketListItem {
+  bucketListId String @map("bucket_list_id") @db.Uuid
+  titleId      String @map("title_id") @db.Uuid
+  /// 1 is the first choice (CHECK 1–10 in the init migration).
+  priority     Int
+
+  bucketList BucketList @relation(fields: [bucketListId], references: [id], onDelete: Cascade)
+  title      Title      @relation(fields: [titleId], references: [id])
+
+  @@id([bucketListId, titleId])
+  @@unique([bucketListId, priority])
+  @@map("bucket_list_items")
+}
+
+/// Created only by the batch service, in one transaction with row locks (hard rule 5).
+/// BR-03 (swap rule, decided 2026-11-30): at most one batch going out or at home, and at most one
+/// coming back, per subscriber. Two partial unique indexes enforce it.
+model Batch {
+  id           String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  /// Human-friendly, e.g. B-00042.
+  reference    String      @unique
+  subscriberId String      @map("subscriber_id") @db.Uuid
+  bucketListId String?     @map("bucket_list_id") @db.Uuid
+  status       BatchStatus @default(CONFIRMED)
+  deliveredAt  DateTime?   @map("delivered_at") @db.Timestamptz(3)
+  returnedAt   DateTime?   @map("returned_at") @db.Timestamptz(3)
+  closedAt     DateTime?   @map("closed_at") @db.Timestamptz(3)
+  cancelledAt  DateTime?   @map("cancelled_at") @db.Timestamptz(3)
+  cancelReason String?     @map("cancel_reason")
+  createdById  String?     @map("created_by_id") @db.Uuid
+  createdAt    DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  subscriber     SubscriberProfile      @relation(fields: [subscriberId], references: [userId])
+  bucketList     BucketList?            @relation(fields: [bucketListId], references: [id])
+  items          BatchItem[]
+  events         BatchEvent[]
+  deliveryTasks  DeliveryTask[]         @relation("TaskDeliveryBatch")
+  pickupTasks    DeliveryTask[]         @relation("TaskPickupBatch")
+  replenishments ReplenishmentRequest[]
+
+  @@unique([subscriberId], map: "batches_one_outgoing_per_subscriber", where: raw("status IN ('CONFIRMED', 'DISPATCHED', 'DELIVERED')"))
+  @@unique([subscriberId], map: "batches_one_returning_per_subscriber", where: raw("status IN ('PICKUP_SCHEDULED', 'RETURNED')"))
+  @@index([subscriberId, createdAt])
+  @@index([status, updatedAt])
+  @@map("batches")
+}
+
+/// The batch's timeline (customer tracking, admin history).
+model BatchEvent {
+  id      String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  batchId String      @map("batch_id") @db.Uuid
+  status  BatchStatus
+  note    String?
+  actorId String?     @map("actor_id") @db.Uuid
+  at      DateTime    @default(now()) @db.Timestamptz(3)
+
+  batch Batch @relation(fields: [batchId], references: [id])
+
+  @@index([batchId, at])
+  @@map("batch_events")
+}
+
+/// A copy in a batch, with its inspection result once it comes back. releasedAt is set when the
+/// copy leaves the batch (inspected, or the batch was cancelled). A copy can sit in only one
+/// unreleased item: one open batch per copy (hard rule 5, BR-08).
+model BatchItem {
+  id                 String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  batchId            String             @map("batch_id") @db.Uuid
+  copyId             String             @map("copy_id") @db.Uuid
+  releasedAt         DateTime?          @map("released_at") @db.Timestamptz(3)
+  inspectionOutcome  InspectionOutcome? @map("inspection_outcome")
+  inspectionNote     String?            @map("inspection_note")
+  /// Private bucket key (signed URLs only).
+  inspectionPhotoKey String?            @map("inspection_photo_key")
+  conditionAtReturn  CopyCondition?     @map("condition_at_return")
+  inspectedAt        DateTime?          @map("inspected_at") @db.Timestamptz(3)
+  inspectedById      String?            @map("inspected_by_id") @db.Uuid
+
+  batch Batch @relation(fields: [batchId], references: [id])
+  copy  Copy  @relation(fields: [copyId], references: [id])
+
+  @@unique([batchId, copyId])
+  @@unique([copyId], map: "batch_items_one_open_batch_per_copy", where: raw("released_at IS NULL"))
+  @@map("batch_items")
+}
+
+/// BR-05: at most one replenishment per billing period, full-batch swap (DECISION-06).
+model ReplenishmentRequest {
+  id                 String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  subscriberId       String              @map("subscriber_id") @db.Uuid
+  /// The batch going back.
+  batchId            String              @map("batch_id") @db.Uuid
+  billingPeriodStart DateTime            @map("billing_period_start") @db.Date
+  slotId             String              @map("slot_id") @db.Uuid
+  status             ReplenishmentStatus @default(REQUESTED)
+  taskId             String?             @unique @map("task_id") @db.Uuid
+  requestedAt        DateTime            @default(now()) @map("requested_at") @db.Timestamptz(3)
+  updatedAt          DateTime            @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  subscriber SubscriberProfile @relation(fields: [subscriberId], references: [userId])
+  batch      Batch             @relation(fields: [batchId], references: [id])
+  slot       Slot              @relation(fields: [slotId], references: [id])
+  task       DeliveryTask?     @relation(fields: [taskId], references: [id])
+
+  // TODO(DECISION-06): does a cancelled request free the month? This index assumes it does.
+  @@unique([subscriberId, billingPeriodStart], map: "replenishment_requests_one_per_period", where: raw("status <> 'CANCELLED'"))
+  @@index([status])
+  @@map("replenishment_requests")
+}
+
+// ---------------------------------------------------------------------------------------------
+// Deliveries (BKZ-29)
+// ---------------------------------------------------------------------------------------------
+
+/// The weekly slot pattern from settings. Times are HH:mm in IST.
+model SlotTemplate {
+  id        String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  /// 1 = Monday … 7 = Sunday (ISO).
+  weekday   Int
+  startTime String @map("start_time")
+  endTime   String @map("end_time")
+  capacity  Int
+
+  @@unique([weekday, startTime])
+  @@map("slot_templates")
+}
+
+/// A delivery or pickup window on one day, made from the templates.
+model Slot {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  date      DateTime @db.Date
+  startTime String   @map("start_time")
+  endTime   String   @map("end_time")
+  capacity  Int
+
+  tasks          DeliveryTask[]
+  replenishments ReplenishmentRequest[]
+
+  @@unique([date, startTime])
+  @@map("slots")
+}
+
+/// Reasons an agent can pick when a task fails (settings).
+model FailureReason {
+  code     String  @id
+  label    String
+  active   Boolean @default(true)
+  position Int     @default(0)
+
+  tasks DeliveryTask[]
+
+  @@map("failure_reasons")
+}
+
+/// DELIVERY, PICKUP or SWAP (pickup then delivery; the two legs are recorded separately).
+model DeliveryTask {
+  id                String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  type              DeliveryTaskType
+  status            DeliveryTaskStatus @default(ASSIGNED)
+  subscriberId      String             @map("subscriber_id") @db.Uuid
+  slotId            String             @map("slot_id") @db.Uuid
+  agentId           String             @map("agent_id") @db.Uuid
+  deliveryBatchId   String?            @map("delivery_batch_id") @db.Uuid
+  pickupBatchId     String?            @map("pickup_batch_id") @db.Uuid
+  /// Staff can cancel only while this is null.
+  startedAt         DateTime?          @map("started_at") @db.Timestamptz(3)
+  completedAt       DateTime?          @map("completed_at") @db.Timestamptz(3)
+  failedAt          DateTime?          @map("failed_at") @db.Timestamptz(3)
+  failureReasonCode String?            @map("failure_reason_code")
+  failureNote       String?            @map("failure_note")
+  cancelledAt       DateTime?          @map("cancelled_at") @db.Timestamptz(3)
+  cancelReason      String?            @map("cancel_reason")
+  createdById       String?            @map("created_by_id") @db.Uuid
+  createdAt         DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime           @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  subscriber    SubscriberProfile     @relation(fields: [subscriberId], references: [userId])
+  slot          Slot                  @relation(fields: [slotId], references: [id])
+  agent         User                  @relation(fields: [agentId], references: [id])
+  deliveryBatch Batch?                @relation("TaskDeliveryBatch", fields: [deliveryBatchId], references: [id])
+  pickupBatch   Batch?                @relation("TaskPickupBatch", fields: [pickupBatchId], references: [id])
+  failureReason FailureReason?        @relation(fields: [failureReasonCode], references: [code])
+  proofs        Proof[]
+  checklist     PickupChecklistItem[]
+  replenishment ReplenishmentRequest?
+
+  @@index([agentId, updatedAt])
+  @@index([slotId])
+  @@index([status])
+  @@map("delivery_tasks")
+}
+
+/// Proof of delivery or pickup: a photo (private bucket) and the receiver's name.
+model Proof {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  taskId       String   @map("task_id") @db.Uuid
+  leg          ProofLeg
+  photoKey     String   @map("photo_key")
+  receiverName String   @map("receiver_name")
+  recordedAt   DateTime @default(now()) @map("recorded_at") @db.Timestamptz(3)
+
+  task DeliveryTask @relation(fields: [taskId], references: [id])
+
+  @@unique([taskId, leg])
+  @@map("proofs")
+}
+
+model PickupChecklistItem {
+  taskId    String  @map("task_id") @db.Uuid
+  copyId    String  @map("copy_id") @db.Uuid
+  collected Boolean
+
+  task DeliveryTask @relation(fields: [taskId], references: [id])
+  copy Copy         @relation(fields: [copyId], references: [id])
+
+  @@id([taskId, copyId])
+  @@map("pickup_checklist_items")
+}
+
+/// Replays for Idempotency-Key requests: payment start, task completion, proof upload.
+model IdempotencyKey {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  key            String
+  /// The operation and caller, e.g. "completeMyTask:<userId>".
+  scope          String
+  requestHash    String   @map("request_hash")
+  responseStatus Int      @map("response_status")
+  responseBody   Json     @map("response_body")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  expiresAt      DateTime @map("expires_at") @db.Timestamptz(3)
+
+  @@unique([key, scope])
+  @@map("idempotency_keys")
+}
+
+// ---------------------------------------------------------------------------------------------
+// In-app messages (BKZ-34). In-app only: no push, SMS or email (hard rule 7).
+// ---------------------------------------------------------------------------------------------
+
+model Announcement {
+  id             String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  title          String
+  body           String
+  audience       AnnouncementAudience
+  /// Set only for ONE_USER.
+  recipientId    String?              @map("recipient_id") @db.Uuid
+  recipientCount Int                  @default(0) @map("recipient_count")
+  createdById    String               @map("created_by_id") @db.Uuid
+  createdAt      DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  recipient     User?          @relation(fields: [recipientId], references: [id])
+  notifications Notification[]
+
+  @@index([createdAt])
+  @@map("announcements")
+}
+
+/// One inbox row per recipient, written in the same transaction as its domain event.
+model Notification {
+  id             String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId         String           @map("user_id") @db.Uuid
+  kind           NotificationKind
+  title          String
+  body           String
+  /// An app route, e.g. "/my-books"; never an external URL.
+  deepLink       String?          @map("deep_link")
+  announcementId String?          @map("announcement_id") @db.Uuid
+  readAt         DateTime?        @map("read_at") @db.Timestamptz(3)
+  createdAt      DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user         User          @relation(fields: [userId], references: [id])
+  announcement Announcement? @relation(fields: [announcementId], references: [id])
+
+  @@index([userId, updatedAt])
+  @@index([userId, readAt])
+  @@map("notifications")
+}
+
+// ---------------------------------------------------------------------------------------------
+// Admin: banner, settings, audit log, app versions
+// ---------------------------------------------------------------------------------------------
+
+/// The client's own promotion in the Customer home slot (DECISION-09). Shown only in its window.
+model AdBanner {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  imageKey    String   @map("image_key")
+  altText     String   @map("alt_text")
+  linkUrl     String?  @map("link_url")
+  startsAt    DateTime @map("starts_at") @db.Timestamptz(3)
+  endsAt      DateTime @map("ends_at") @db.Timestamptz(3)
+  updatedById String   @map("updated_by_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("ad_banners")
+}
+
+/// Small settings documents by key, e.g. "support" (support contacts).
+model Setting {
+  key         String   @id
+  value       Json
+  updatedById String?  @map("updated_by_id") @db.Uuid
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("settings")
+}
+
+/// Append-only (BKZ-11): written in the same transaction as the change it records.
+model AuditLog {
+  id         String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  at         DateTime        @default(now()) @db.Timestamptz(3)
+  /// null for system actions (webhooks, jobs).
+  actorId    String?         @map("actor_id") @db.Uuid
+  actorRole  Role?           @map("actor_role")
+  action     String
+  entityType AuditEntityType @map("entity_type")
+  entityId   String          @map("entity_id") @db.Uuid
+  summary    String
+  before     Json?
+  after      Json?
+  ip         String?
+
+  @@index([entityType, entityId])
+  @@index([actorId, at])
+  @@index([at])
+  @@map("audit_log")
+}
+
+/// What GET /v1/app-version answers, per platform (BKZ-40, DECISION-12).
+model AppVersion {
+  platform         AppPlatform @id
+  latest           String
+  minimumSupported String      @map("minimum_supported")
+  downloadUrl      String      @map("download_url")
+  updatedAt        DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("app_versions")
+}

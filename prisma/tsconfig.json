@@ -1,0 +1,14 @@
+{
+  "extends": "@bookz/config/tsconfig/base.json",
+  "compilerOptions": {
+    // Resolve like the tools that run this package (tsx, Vitest), which also lets the types of
+    // @bookz/api-client (extensionless imports, bundler style) come through.
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    // The generated Prisma client imports its own files with .ts extensions; nothing here is emitted.
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  },
+  "include": ["*.ts", "__tests__/**/*.ts"]
+}

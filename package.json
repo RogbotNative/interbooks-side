@@ -20,7 +20,8 @@
     "gen:client": "pnpm --filter api openapi:emit && pnpm --filter @bookz/api-client generate",
     "db:up": "supabase start",
     "db:down": "supabase stop",
-    "db:seed": "node -e \"console.log('No seed yet: prisma/seed.ts arrives with BKZ-09')\""
+    "db:seed": "pnpm --filter @bookz/db seed",
+    "db:generate": "pnpm --filter @bookz/db generate"
   },
   "devDependencies": {
     "prettier": "^3.10.1",
