@@ -9,7 +9,7 @@ import { catalogueHandlers } from './handlers/catalogue';
 import { deliveryHandlers } from './handlers/deliveries';
 import { peopleHandlers } from './handlers/people';
 
-export { DEMO_ROLE_HEADER } from './respond';
+export { DEMO_ROLE_HEADER, setDemoRole } from './respond';
 export { buildDemoStore, demoStore, resetDemoStore } from './store';
 
 export const demoHandlers = [

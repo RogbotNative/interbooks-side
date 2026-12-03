@@ -8,13 +8,25 @@ import type { z } from 'zod';
 import { demoStore, type DemoStore } from './store';
 
 /**
- * Which admin role the demo answers as. Mock mode has no real sign-in yet (BKZ-10), so it answers
- * as Super Admin unless the request says otherwise with this header (tests use it for Staff).
+ * Which admin role the demo answers as, so Staff never gets Super Admin data (PRODUCT.md §2).
+ * Mock mode has no real tokens yet (BKZ-10), so the role comes from, in order:
+ *   1. this request header (tests, and any caller that wants to force a role),
+ *   2. the role of whoever signed in, which the admin's mock mode passes to setDemoRole(),
+ *   3. Super Admin.
  */
 export const DEMO_ROLE_HEADER = 'x-bookz-demo-role';
 
+let signedInRole: AdminRole | null = null;
+
+/** Tell the demo who is signed in; null when nobody is. */
+export function setDemoRole(role: AdminRole | null): void {
+  signedInRole = role;
+}
+
 export function roleOf(request: Request): AdminRole {
-  return request.headers.get(DEMO_ROLE_HEADER) === 'STAFF' ? 'STAFF' : 'SUPER_ADMIN';
+  const header = request.headers.get(DEMO_ROLE_HEADER);
+  if (header === 'STAFF' || header === 'SUPER_ADMIN') return header;
+  return signedInRole ?? 'SUPER_ADMIN';
 }
 
 export function apiError(
