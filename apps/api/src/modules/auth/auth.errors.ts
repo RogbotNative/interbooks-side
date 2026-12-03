@@ -1,4 +1,4 @@
-import type { ApiErrorBody, ErrorCode } from '@bookz/schemas';
+import type { ApiErrorBody, ErrorCode, RateLimitReason } from '@bookz/schemas';
 import { HttpException, HttpStatus } from '@nestjs/common';
 
 /**
@@ -15,10 +15,6 @@ export function authError(
   const body: ApiErrorBody = details ? { code, message, details } : { code, message };
   return new HttpException(body, status);
 }
-
-/** Why a 429 RATE_LIMITED happened, in `details.reason`, so the app can say what to do. */
-export type RateLimitReason =
-  'COOLDOWN' | 'RESEND_LIMIT' | 'TOO_MANY_ATTEMPTS' | 'PHONE_LIMIT' | 'TOO_MANY_REQUESTS';
 
 export const AuthErrors = {
   invalidCredentials: () =>

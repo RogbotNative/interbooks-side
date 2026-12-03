@@ -14,6 +14,7 @@ import {
   OtpRequestSchema,
   OtpVerifySchema,
   ProofUploadRequestSchema,
+  RateLimitReasonSchema,
   ReplenishmentCreateSchema,
 } from '../index.js';
 
@@ -31,6 +32,16 @@ describe('mobile sign-in', () => {
   });
   it.each(['9876543210', '+15551234567', '+910000000000'])('rejects the phone %j', (phone) => {
     expect(ok(OtpRequestSchema, { phone })).toBe(false);
+  });
+  it('names each reason a sign-in can be rate limited', () => {
+    expect(RateLimitReasonSchema.options).toEqual([
+      'COOLDOWN',
+      'RESEND_LIMIT',
+      'TOO_MANY_ATTEMPTS',
+      'PHONE_LIMIT',
+      'TOO_MANY_REQUESTS',
+    ]);
+    expect(ok(RateLimitReasonSchema, 'SLOW_DOWN')).toBe(false);
   });
   it('refuses a short password at sign-up', () => {
     expect(
