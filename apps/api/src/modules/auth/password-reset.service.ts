@@ -1,5 +1,5 @@
 import { isAdminRole, type PasswordResetConfirm } from '@bookz/schemas';
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 import { ENV } from '../../config/config.module';
 import type { Env } from '../../config/env';
 import { EmailSender } from './adapters/email-sender';
@@ -21,6 +21,8 @@ export const RESET_PASSWORD_PATH = '/reset-password';
  */
 @Injectable()
 export class PasswordResetService {
+  private readonly logger = new Logger(PasswordResetService.name);
+
   constructor(
     private readonly repo: AuthRepository,
     private readonly hasher: PasswordHasher,
@@ -45,21 +47,29 @@ export class PasswordResetService {
 
     const token = newOpaqueToken();
     const expiresAt = addSeconds(now, PASSWORD_RESET_TTL_SECONDS);
-    await this.repo.replaceResetToken({
-      userId: user.id,
-      tokenHash: sha256Hex(token),
-      now,
-      expiresAt,
-    });
+    await this.repo.transaction((tx) =>
+      this.repo.replaceResetToken(
+        { userId: user.id, tokenHash: sha256Hex(token), now, expiresAt },
+        tx,
+      ),
+    );
 
     const link = new URL(RESET_PASSWORD_PATH, this.env.ADMIN_WEB_URL);
     link.hash = new URLSearchParams({ token }).toString();
-    await this.email.sendPasswordReset({
-      to: user.email,
-      name: user.name,
-      link: link.toString(),
-      expiresAt,
-    });
+    try {
+      await this.email.sendPasswordReset({
+        to: user.email,
+        name: user.name,
+        link: link.toString(),
+        expiresAt,
+      });
+    } catch (error) {
+      // Still 202: an error here would tell the caller that this email has an admin account. Only
+      // the error's class is logged; its message could hold the address or the link.
+      this.logger.error(
+        `Password-reset email failed (${error instanceof Error ? error.name : 'unknown'})`,
+      );
+    }
   }
 
   /**

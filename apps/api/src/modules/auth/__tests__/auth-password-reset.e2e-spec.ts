@@ -104,6 +104,22 @@ describe('POST /v1/auth/password-reset', () => {
     expect(rows[0]!.token_hash).toMatch(/^[0-9a-f]{64}$/);
     expect(rows[0]!.token_hash).not.toContain(token);
   });
+
+  it('still answers 202 when the email can’t be sent, logging only the error’s class', async () => {
+    const staff = await account('STAFF');
+    const send = jest
+      .spyOn(h.email, 'sendPasswordReset')
+      .mockRejectedValueOnce(new Error(`Provider refused ${staff.email}`));
+    try {
+      await requestReset(staff.email);
+    } finally {
+      send.mockRestore();
+    }
+    const logs = h.logs.join('\n');
+    expect(logs).toContain('Password-reset email failed (Error)');
+    expect(logs).not.toContain(staff.email);
+    expect(logs).not.toContain('Provider refused');
+  });
 });
 
 describe('POST /v1/auth/password-reset/confirm', () => {
