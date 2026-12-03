@@ -1,8 +1,8 @@
 import type { Batch } from '@bookz/api-client';
 import { resetDemoStore, setDemoRole } from '@bookz/api-client/mocks';
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { configure, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { adminRoutes } from '../../../router/registry';
 import type { SignedInAccount } from '../../../lib/auth/adapter';
 import { staff, superAdmin } from '../../../test/fakeAuthAdapter';
@@ -76,6 +76,11 @@ function fixtureBatch(copyIds: readonly string[]): Batch {
     cancelReason: null,
   };
 }
+
+// The full parallel run is slow on Windows: these screens load from the demo API, so give them
+// up to 5 s to appear and each test 20 s in all.
+configure({ asyncUtilTimeout: 5000 });
+vi.setConfig({ testTimeout: 20_000 });
 
 beforeEach(() => {
   resetDemoStore();

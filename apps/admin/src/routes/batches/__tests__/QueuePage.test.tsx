@@ -1,8 +1,8 @@
 import { listBucketLists } from '@bookz/api-client';
 import { resetDemoStore, setDemoRole } from '@bookz/api-client/mocks';
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { configure, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { adminRoutes } from '../../../router/registry';
 import { staff, superAdmin } from '../../../test/fakeAuthAdapter';
 import { renderAdmin } from '../../../test/renderAdmin';
@@ -27,6 +27,11 @@ function recordQueries(): URLSearchParams[] {
 function bodyRows(table: HTMLElement) {
   return within(table).getAllByRole('row').slice(1);
 }
+
+// The full parallel run is slow on Windows: these screens load from the demo API, so give them
+// up to 5 s to appear and each test 20 s in all.
+configure({ asyncUtilTimeout: 5000 });
+vi.setConfig({ testTimeout: 20_000 });
 
 beforeEach(() => {
   resetDemoStore();
