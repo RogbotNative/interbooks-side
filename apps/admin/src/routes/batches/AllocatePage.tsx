@@ -141,6 +141,8 @@ function AllocationEditor({
   const full = isFull(draft);
   const submitting = confirm.isPending;
   const name = proposal.subscriber.name;
+  // TODO(CONTRACT): AllocationProposal has hasOutgoingBatch but not the batch's id, so the link
+  // to it comes from getBucketList. Adding `outgoingBatch` to the proposal would need one call.
   const outgoing = list?.outgoingBatch ?? null;
   // Either source saying so is enough to hold confirm (BR-03, swap rule); the API refuses anyway.
   const hasOutgoing = proposal.hasOutgoingBatch || outgoing !== null;
@@ -183,6 +185,8 @@ function AllocationEditor({
 
   function onConfirm() {
     // Two quick clicks arrive before React re-renders the busy button: the ref stops the second.
+    // TODO(CONTRACT): confirmAllocation takes no Idempotency-Key. A retried POST is caught today only
+    // by the API's OPEN_BATCH_EXISTS check (one outgoing batch per subscriber, BR-03 swap rule).
     if (inFlight.current) return;
     const body = toConfirmBody(draft, shortAccepted);
     if (!body.ok) {
@@ -221,22 +225,20 @@ function AllocationEditor({
     }
     switch (apiError?.code) {
       case 'COPY_NOT_AVAILABLE': {
-        const ids = takenCopyIds(apiError);
+        const ids = takenCopyIds(apiError) ?? [];
         void queryClient.invalidateQueries({ queryKey: getListCopiesQueryKey() });
-        if (ids === null) {
+        const takenRows = sent.rows.filter((row) => row.pick && ids.includes(row.pick.id));
+        if (takenRows.length === 0) {
+          // The answer names no copy we sent: start again from a fresh proposal.
           setFailure({ kind: 'taken-unknown' });
           const fresh = await refresh();
-          if (fresh) setDraft(markTaken(draftFromProposal(fresh), sent.takenCopyIds));
+          if (fresh) setDraft(markTaken(draftFromProposal(fresh), [...sent.takenCopyIds, ...ids]));
           return;
         }
         setDraft((current) => markTaken(current, ids));
         setFailure({
           kind: 'taken',
-          copies: sent.rows.flatMap((row) =>
-            row.pick && ids.includes(row.pick.id)
-              ? [{ code: row.pick.code, titleName: row.titleName }]
-              : [],
-          ),
+          copies: takenRows.map((row) => ({ code: row.pick!.code, titleName: row.titleName })),
         });
         await refresh();
         return;

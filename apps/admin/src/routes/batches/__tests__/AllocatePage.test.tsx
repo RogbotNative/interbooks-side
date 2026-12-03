@@ -421,6 +421,21 @@ describe('allocation page: refusals', () => {
     await waitFor(() => expect(screen.getByText('6 of 6 books in this batch')).toBeInTheDocument());
   });
 
+  it('resets too when a conflict names only copies that weren’t sent', async () => {
+    serveFixture(fixtureProposal(FULL_SIX));
+    server.use(
+      http.post('*/v1/admin/batches', () =>
+        apiErrorResponse(409, 'COPY_NOT_AVAILABLE', 'Some copies were taken meanwhile.', {
+          copyIds: [uuid(7777)],
+        }),
+      ),
+    );
+
+    const alert = await confirmAndGetAlert();
+    expect(alert).toHaveTextContent('The batch has been reset to a fresh proposal');
+    expect(alert).not.toHaveTextContent('Another allocation took');
+  });
+
   it('links to the open batch on OPEN_BATCH_EXISTS', async () => {
     serveFixture(fixtureProposal(FULL_SIX));
     server.use(
