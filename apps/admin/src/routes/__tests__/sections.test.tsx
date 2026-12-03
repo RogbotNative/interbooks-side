@@ -110,9 +110,9 @@ describe('admin sections', () => {
   );
 
   it('names the task card on a placeholder', async () => {
-    renderAdmin({ sections: adminRoutes, restored: staff, path: '/exports' });
+    renderAdmin({ sections: adminRoutes, restored: staff, path: '/deliveries' });
 
-    expect(await screen.findByText('Coming in BKZ-38')).toBeInTheDocument();
+    expect(await screen.findByText('Coming in BKZ-30')).toBeInTheDocument();
   });
 
   it('says when no card builds a section yet', async () => {
