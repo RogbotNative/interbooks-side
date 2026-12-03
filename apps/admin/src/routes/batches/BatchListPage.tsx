@@ -92,7 +92,7 @@ export function BatchListPage() {
       <QueryState
         query={batches}
         label="batches"
-        isEmpty={(page) => page.items.length === 0}
+        isEmpty={(page) => page.items.length === 0 && pages.page === 1}
         empty={
           status || q
             ? 'No batches match these filters.'

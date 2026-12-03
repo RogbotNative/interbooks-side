@@ -136,7 +136,7 @@ export function QueuePage() {
       <QueryState
         query={lists}
         label="bucket lists"
-        isEmpty={(page) => page.items.length === 0}
+        isEmpty={(page) => page.items.length === 0 && pages.page === 1}
         empty={q ? `No bucket lists match “${q}”.` : current.empty}
       >
         {(page) => (
