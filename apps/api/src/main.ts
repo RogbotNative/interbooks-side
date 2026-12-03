@@ -2,17 +2,9 @@ import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { configureApp } from './app.setup';
+import { loadDotEnv } from './config/dotenv';
 import { loadEnv } from './config/env';
 import { setupSwaggerUi } from './openapi/document';
-
-/** Loads apps/api/.env when it exists. Real environments set variables directly. */
-function loadDotEnv(): void {
-  try {
-    process.loadEnvFile();
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
-  }
-}
 
 async function bootstrap(): Promise<void> {
   loadDotEnv();

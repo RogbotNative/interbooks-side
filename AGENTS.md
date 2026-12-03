@@ -81,7 +81,7 @@ Your role file defines what you may edit, what you must never touch, and how you
 9. **Never read, print or commit secrets.** No `.env` contents in code, logs, tests, commits or chat. Use `.env.example` for variable names only. Real values live only in `.env` or `.env.local`; never invent other `.env.*` file names.
 10. **Never connect to staging or production databases.** Agents may use only two databases (DECISION-15):
     - the local Supabase stack (`pnpm db:up`) with seed data, and
-    - the shared cloud **dev** project, ref `lboydcdifwywyhuntoqp` (Mumbai), through `apps/api/.env`, which agents never read.
+    - the shared cloud **dev** project, ref `lboydcdifwywyhuntoqp` (Mumbai), through the `.env` file in the project root, which agents never read.
 
     On the dev project:
     - Schema changes go only through Prisma migrations from Mohith's agent, never the Supabase dashboard (DECISION-14).

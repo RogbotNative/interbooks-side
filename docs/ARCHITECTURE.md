@@ -100,7 +100,7 @@ users · refresh_tokens · subscriber_profiles · addresses · consents · plans
 | staging | Supabase project `bookz-staging` (Mumbai) | Razorpay test mode | CI on merge to `main` |
 | production | Supabase project `bookz-prod` (Mumbai, paid plan) | Razorpay live mode | Mohith, manual approval |
 
-Agents use **local and dev only**, never staging or production (AGENTS.md §5 rule 10, DECISION-15). Connection lines for dev live only in `apps/api/.env`.
+Agents use **local and dev only**, never staging or production (AGENTS.md §5 rule 10, DECISION-15). Connection lines for dev live only in the `.env` file in the project root; the API finds it from any checkout, git worktrees included.
 
 ## 10. Supabase rules (DECISION-14)
 

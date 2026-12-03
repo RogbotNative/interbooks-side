@@ -168,7 +168,7 @@ The first time, it opens your browser to log in. Use the Claude account Mohith s
 
 Claude Code follows the project rules, but these are **yours** too:
 
-- **Never paste or share secrets** (passwords, `.env` files, anything starting with `postgresql://`, keys) in Claude Code, any chat, a commit or a screenshot. If Mohith sends you database connection lines, paste them only into `apps/api/.env` yourself.
+- **Never paste or share secrets** (passwords, `.env` files, anything starting with `postgresql://`, keys) in Claude Code, any chat, a commit or a screenshot. If Mohith sends you database connection lines, paste them only into the `.env` file in the project root yourself.
 - **Stay inside your task card.** Each card lists "Paths you may change". If Claude Code says permission was **denied**, that's the project's safety lock working. Don't look for a way around it; tell Mohith.
 - **Understand every line** before your PR goes for review. Ask Claude Code to explain anything you can't explain yourself.
 - **Wait when the card says ⏸ Wait for Mohith.** Never build on guesses about something Mohith hasn't merged yet.

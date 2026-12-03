@@ -143,7 +143,7 @@ You won't need `pnpm db:up`, `pnpm gen:client` or `pnpm db:seed`. They're Mohith
 
 **Running the real API against the shared dev database** (from BKZ-09 on, when the API starts using it):
 1. Ask Mohith for the two connection lines (`DATABASE_URL`, `DIRECT_URL`). He'll send them privately.
-2. Copy `apps/api/.env.example` to `apps/api/.env` and paste them in yourself.
+2. Copy `apps/api/.env.example` to a file named `.env` in the project root (next to `package.json`) and paste them in yourself.
 3. Never put them in chat (including any AI chat), a commit, an issue or a screenshot.
 
 Claude Code is blocked from reading or writing that file, and a chat AI only sees what you paste, so never paste it (AGENTS.md rules 9 and 10). If you use an AI inside VS Code (such as Copilot), keep `.env` files closed while it's on. The dev database is shared, so never change its data or schema by hand.
