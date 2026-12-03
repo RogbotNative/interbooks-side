@@ -92,6 +92,14 @@ export class SessionService {
    * Sign-out: ends the session the refresh token belongs to, if it is the caller's own. Unknown or
    * someone else's tokens are ignored, so sign-out always succeeds and reveals nothing.
    */
+  /** The signed-in account, read fresh: a deleted or switched-off account is refused. */
+  async me(userId: string): Promise<Me> {
+    const user = await this.repo.findUserById(userId);
+    if (!user) throw AuthErrors.tokenInvalid();
+    if (!user.active) throw AuthErrors.accountInactive();
+    return toMe(user);
+  }
+
   async end(presented: string | undefined, userId: string): Promise<void> {
     if (!presented) return;
     const stored = await this.repo.findRefreshToken(sha256Hex(presented));

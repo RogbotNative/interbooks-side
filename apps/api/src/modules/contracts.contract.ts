@@ -10,7 +10,6 @@ import {
   StaffContract,
 } from './admin/admin.contract';
 import { AgentContract } from './agent/agent.contract';
-import { AuthContract } from './auth/auth.contract';
 import {
   BatchesContract,
   BucketListsContract,
@@ -33,7 +32,6 @@ import { PlansContract, SubscribersContract } from './subscribers/subscribers.co
  * of this list and into its own *.module.ts, keeping the route decorators unchanged.
  */
 export const CONTRACT_CONTROLLERS = [
-  AuthContract,
   DashboardContract,
   CatalogueContract,
   CatalogueImportsContract,
