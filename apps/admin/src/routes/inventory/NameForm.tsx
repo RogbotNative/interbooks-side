@@ -81,7 +81,7 @@ export function NameForm<T extends { name: string }>({
       noValidate
       aria-label={formLabel}
       onSubmit={(event) => void submit(event)}
-      className="flex flex-col gap-3"
+      className="flex max-w-xl flex-col gap-3"
     >
       {formError ? <Notice tone="error">{formError}</Notice> : null}
       <TextField
