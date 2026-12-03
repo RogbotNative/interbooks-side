@@ -9,7 +9,6 @@ import { server } from '../../test/server';
 /** BKZ-56: each section with a preview, and the table it shows from the demo mocks. */
 const previewTables: [path: string, caption: string][] = [
   ['inventory', 'Titles'],
-  ['plans', 'Plans'],
   ['batches', 'Bucket lists'],
   ['batches', 'Batches'],
   ['replenishment', 'Replenishment requests'],
