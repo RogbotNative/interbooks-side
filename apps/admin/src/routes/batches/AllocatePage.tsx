@@ -212,6 +212,8 @@ function AllocationEditor({
   /** Shows what went wrong, then refreshes, so staff always continue from the API's view. */
   async function recover(error: unknown, sent: AllocationDraft) {
     const apiError = apiErrorOf(error);
+    // Whatever happened, staff agree to a short batch again for what they send next.
+    setShortAccepted(null);
     if (isOutcomeUnknown(error)) {
       setFailure({ kind: 'unknown' });
       await refresh();
