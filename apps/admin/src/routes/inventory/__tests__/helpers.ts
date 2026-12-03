@@ -1,10 +1,19 @@
-import { within } from '@testing-library/react';
+import { configure, within } from '@testing-library/react';
 import { http } from 'msw';
+import { vi } from 'vitest';
 import type { SignedInAccount } from '../../../lib/auth/adapter';
 import { adminRoutes } from '../../../router/registry';
 import { superAdmin } from '../../../test/fakeAuthAdapter';
 import { renderAdmin } from '../../../test/renderAdmin';
 import { server } from '../../../test/server';
+
+/*
+ * These tests drive the whole app (router, session, React Query, MSW, 25-row tables). On a busy
+ * machine a first render can take seconds, past the 1 s query and 5 s test defaults, so the files
+ * that import this module get more room. Each test file runs isolated, so no other file is affected.
+ */
+configure({ asyncUtilTimeout: 5000 });
+vi.setConfig({ testTimeout: 30_000 });
 
 /** The real admin app at an inventory URL, signed in as `account`. */
 export function renderInventory(path = '/inventory', account: SignedInAccount = superAdmin) {

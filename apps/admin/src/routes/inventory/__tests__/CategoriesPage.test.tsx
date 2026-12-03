@@ -46,8 +46,7 @@ describe('categories', () => {
   it('lists every category with its slug and how many titles use it', async () => {
     renderInventory(PATH);
 
-    // The file's first render also loads the page's modules, so give it longer.
-    const table = await screen.findByRole('table', { name: 'All categories' }, { timeout: 5000 });
+    const table = await screen.findByRole('table', { name: 'All categories' });
     const expected = byName(demoStore().categories);
     expect(bodyRows(table)).toHaveLength(expected.length);
     const first = expected[0]!;

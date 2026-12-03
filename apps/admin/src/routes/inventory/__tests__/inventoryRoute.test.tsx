@@ -91,10 +91,7 @@ describe.each<[string, SignedInAccount]>([
   it.each(pages)('opens %s with every action', async (_page, path, expectActions) => {
     renderInventory(path(), account);
 
-    // A slow first render also loads the page's modules.
-    expect(
-      await screen.findByRole('navigation', { name: 'Inventory' }, { timeout: 5000 }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('navigation', { name: 'Inventory' })).toBeInTheDocument();
     await expectActions();
     expect(screen.queryByRole('region', { name: 'Preview' })).toBeNull();
     expect(screen.queryByText(/permission/i)).toBeNull();
