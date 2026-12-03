@@ -16,30 +16,30 @@
 | [BKZ-12](BKZ-12.md) | Catalogue and inventory API | 2 | Mohith | 2–3 | 09, 11 |
 | [BKZ-13](BKZ-13.md) | CSV catalogue import API | 2 | Mohith | 1.5–2.5 | 12 |
 | [BKZ-14](BKZ-14.md) | Admin shell: login, navigation, role-aware layout | 2 | Mohith | 1–2 | 06, 10 |
-| [BKZ-15](BKZ-15.md) | Admin inventory screens | 2 | Jaishree | 3–5 | 09 contract, 14 (50 for images) |
-| [BKZ-16](BKZ-16.md) | Admin CSV import screen | 3 | Jaishree | 1.5–2 | 13, 15 |
+| [BKZ-15](BKZ-15.md) | Admin inventory screens | 2 | Mohith | 3–5 | 09 contract, 14 (50 for images) |
+| [BKZ-16](BKZ-16.md) | Admin CSV import screen | 3 | Mohith | 1.5–2 | 13, 15 |
 | [BKZ-17](BKZ-17.md) | Mobile shell: Expo Router, role routing, login and OTP screens | 2 | Mohith | 2–3 | 06, 10 |
 | [BKZ-18](BKZ-18.md) | Customer onboarding screens | 2 | Jaishree | 2–3 | 09 contract, 17 |
 | [BKZ-19](BKZ-19.md) | Customer catalogue: home, categories, search, detail | 2 | Mohith | 2–3 | 12, 17 |
 | [BKZ-20](BKZ-20.md) | Subscribers, plans and account-deletion APIs | 3 | Mohith | 1.5–2.5 | 11 |
-| [BKZ-21](BKZ-21.md) | Admin subscribers and plans screens | 3 | Jaishree | 2–3 | 14, 20 contract |
+| [BKZ-21](BKZ-21.md) | Admin subscribers and plans screens | 3 | Mohith | 2–3 | 14, 20 contract |
 | [BKZ-22](BKZ-22.md) | Payments: Razorpay subscriptions, checkout, webhooks, reconciliation (sandbox) | 3 | Mohith | 4–6 | 20, client KYC |
 | [BKZ-23](BKZ-23.md) | Customer subscription screens | 4 | Mohith | 1.5–2.5 | 17, 22 |
 | [BKZ-24](BKZ-24.md) | Bucket list API | 3 | Mohith | 1–1.5 | 12, 20 |
 | [BKZ-25](BKZ-25.md) | Customer bucket list screen | 4 | Mohith | 1.5–2.5 | 19, 24 |
 | [BKZ-26](BKZ-26.md) | Batches API: allocation, replenishment, inspection | 3 | Mohith | 3–4.5 | 24 |
 | [BKZ-27](BKZ-27.md) | Admin allocation and batch screens | 4 | Mohith | 2–3 | 14, 26 |
-| [BKZ-28](BKZ-28.md) | Admin replenishment queue and return inspection screens | 3 | Jaishree | 2–3 | 14, 26 contract (50 for the photo) |
+| [BKZ-28](BKZ-28.md) | Admin replenishment queue and return inspection screens | 3 | Mohith | 2–3 | 14, 26 contract (50 for the photo) |
 | [BKZ-29](BKZ-29.md) | Delivery API: tasks, slots, proofs, pickup checklist | 3 | Mohith | 2.5–3.5 | 26 |
 | [BKZ-30](BKZ-30.md) | Admin delivery management | 4 | Mohith | 1.5–2.5 | 14, 29 |
 | [BKZ-31](BKZ-31.md) | Delivery persona: task list and detail | 4 | Mohith | 1.5–2.5 | 17, 29 |
 | [BKZ-32](BKZ-32.md) | Delivery persona: proof, failure, pickup checklist, offline queue | 4 | Mohith | 2.5–4 | 31 |
 | [BKZ-33](BKZ-33.md) | Customer My books: batch, replenishment, pickup slot, tracking | 5 | Mohith | 2–3 | 25, 26, 29 |
 | [BKZ-34](BKZ-34.md) | Notifications service | 5 | Mohith | 1–2 | 11 |
-| [BKZ-35](BKZ-35.md) | Inbox UI and admin announcements | 5 | Jaishree | 2–3 | 14, 17, 34 contract, 51 |
+| [BKZ-35](BKZ-35.md) | Inbox UI and admin announcements | 5 | Mohith | 2–3 | 14, 17, 34 contract, 51 |
 | [BKZ-36](BKZ-36.md) | Ad banner: API, admin screen, home slot | 5 | Mohith | 1.5–2 | 12, 14, 19 |
 | [BKZ-37](BKZ-37.md) | Dashboard counts and CSV export APIs | 5 | Mohith | 1–1.5 | 22, 26 |
-| [BKZ-38](BKZ-38.md) | Admin dashboard and export screens | 5 | Jaishree | 1.5–2 | 14, 37 contract |
+| [BKZ-38](BKZ-38.md) | Admin dashboard and export screens | 5 | Mohith | 1.5–2 | 14, 37 contract |
 | [BKZ-39](BKZ-39.md) | Customer account screens | 4 | Jaishree | 1.5–2 | 17, 20 |
 | [BKZ-40](BKZ-40.md) | App-version endpoint, update prompt, minimum-version block | 4 | Mohith | 1–1.5 | 04 |
 | [BKZ-41](BKZ-41.md) | Release pipelines: signed APK + checksum to CDN; TestFlight; iOS unlisted | 5 | Mohith | 2–3 | 05, 40, client accounts |

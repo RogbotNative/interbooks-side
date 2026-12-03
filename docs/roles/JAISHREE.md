@@ -23,20 +23,16 @@ She may use a general AI chat assistant. It doesn't see this repo or these rules
 
 If she starts using Claude Code later, the rest of this file is also written for her agent.
 
-## What Jaishree owns (14 tasks), and what she waits for from Mohith
+## What Jaishree owns (8 tasks), and what she waits for from Mohith
+
+On 2026-12-03 Mohith took over BKZ-15, 16, 21, 28, 35 and 38 (the admin and inbox screens), so they're no longer in this table.
 
 | Task | What | Week | ⏸ Waits for Mohith |
 |---|---|---|---|
 | BKZ-03 | Issue and PR templates, labels, board views, all 53 issues | 1 | Write access on GitHub; he may need to create the project board |
 | BKZ-06 | UI kit components, built on Mohith's foundation | 1 | **BKZ-49** (tokens, Button example, galleries) |
-| BKZ-15 | Admin inventory screens | 2 | **BKZ-09** contract, **BKZ-14** admin shell, the written steps; **BKZ-50** for the images part |
 | BKZ-18 | Customer onboarding screens | 2 | **BKZ-09** contract, **BKZ-17** mobile shell, the written steps; policy texts for the consent part |
-| BKZ-16 | Admin CSV import screen | 3 | **BKZ-13** contract (and her own BKZ-15), the written steps |
-| BKZ-21 | Admin subscribers and plans screens | 3 | **BKZ-14**, **BKZ-20** contract, the written steps |
-| BKZ-28 | Admin replenishment queue and return inspection screens | 3 | **BKZ-14**, **BKZ-26** contract, the written steps; **BKZ-50** for the photo part |
 | BKZ-39 | Customer account screens | 4 | **BKZ-17**, **BKZ-20**, the written steps; support contacts and policy links |
-| BKZ-35 | Inbox UI (Customer + Delivery) and admin announcements | 5 | **BKZ-14**, **BKZ-17**, **BKZ-34** contract, the written steps; **BKZ-51** for the inbox and badge parts |
-| BKZ-38 | Admin dashboard and export screens | 5 | **BKZ-14**, **BKZ-37** contract, the written steps |
 | BKZ-42 | Website download page | 5 | Part 1: nothing. Part 2: **BKZ-41** (APK link, checksum, iOS link) |
 | BKZ-43 | E2E tests (Playwright + Maestro) | 4–6 | **BKZ-27, 32, 33**, Mohith's example tests and payment fixtures; Mohith adds the CI job |
 | BKZ-46 | Device testing and defect fixes | 6 | **BKZ-41** preview builds (APK + TestFlight) and test logins |

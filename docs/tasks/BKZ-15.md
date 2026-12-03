@@ -2,13 +2,15 @@
 
 | Field | Value |
 |---|---|
-| Owner | **Jaishree** |
-| Reviewer | Mohith |
+| Owner | **Mohith** |
+| Reviewer | Agent review (/review-pr) + Mohith next-day re-read where noted |
 | Week | 2 |
 | Estimate | 3–5 days (pre-agent sizing) |
 | Waits for | 09 contract, 14 (and 50 for the images part) |
 | Branch | `feat/bkz-15-admin-inventory` |
-| Labels | `owner:jaishree`, `area:admin` |
+| Labels | `owner:mohith`, `area:admin` |
+
+> **Reassigned to Mohith on 2026-12-03.** Jaishree isn't starting screens for now, and payment milestone M2 needs the admin on staging. The "For Jaishree: parts and steps" section below is kept for reference.
 
 ## Read first
 - docs/PRODUCT.md §5

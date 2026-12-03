@@ -29,8 +29,8 @@ Full product rules: `docs/PRODUCT.md`. Architecture and conventions: `docs/ARCHI
 
 | Person | Role | Share | GitHub |
 |---|---|---|---|
-| **Mohith** | Project lead, architect, owner of the repo and of every hard-to-undo area | about 70% (39 tasks) | Admin, the only ruleset bypass actor |
-| **Jaishree** | Developer intern; builds bounded screens, UI components, tests and docs on top of contracts and ready-made pieces Mohith has merged. Sets up from `docs/JAISHREE-GUIDE.md`; works from the step-by-step parts in her cards (with Claude Code once her access is ready) | about 30% (14 tasks) | Write access; every PR needs Mohith's approval |
+| **Mohith** | Project lead, architect, owner of the repo and of every hard-to-undo area | about 80% (45 tasks; BKZ-15, 16, 21, 28, 35 and 38 reassigned from Jaishree on 2026-12-03) | Admin, the only ruleset bypass actor |
+| **Jaishree** | Developer intern; builds bounded screens, UI components, tests and docs on top of contracts and ready-made pieces Mohith has merged. Sets up from `docs/JAISHREE-GUIDE.md`; works from the step-by-step parts in her cards (with Claude Code once her access is ready) | about 20% (8 tasks) | Write access; every PR needs Mohith's approval |
 
 Each task in `docs/tasks/` has exactly one **Owner**. An agent only implements tasks owned by the person it is working for.
 

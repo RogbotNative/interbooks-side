@@ -2,13 +2,15 @@
 
 | Field | Value |
 |---|---|
-| Owner | **Jaishree** |
-| Reviewer | Mohith |
+| Owner | **Mohith** |
+| Reviewer | Agent review (/review-pr) + Mohith next-day re-read where noted |
 | Week | 3 |
 | Estimate | 2–3 days (pre-agent sizing) |
 | Waits for | 14, 20 contract |
 | Branch | `feat/bkz-21-subscribers-ui` |
-| Labels | `owner:jaishree`, `area:admin` |
+| Labels | `owner:mohith`, `area:admin` |
+
+> **Reassigned to Mohith on 2026-12-03.** Jaishree isn't starting screens for now, and payment milestone M2 needs the admin on staging. The "For Jaishree: parts and steps" section below is kept for reference.
 
 ## Read first
 - BKZ-20 card
