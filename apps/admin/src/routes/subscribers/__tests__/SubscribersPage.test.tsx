@@ -1,11 +1,16 @@
-import { act, fireEvent, screen, within } from '@testing-library/react';
+import { act, configure, fireEvent, screen, within } from '@testing-library/react';
 import { HttpResponse } from 'msw';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { adminRoutes } from '../../../router/registry';
 import { staff, superAdmin } from '../../../test/fakeAuthAdapter';
 import { renderAdmin } from '../../../test/renderAdmin';
 import { server } from '../../../test/server';
-import { apiError, FIRST_LOAD, FIRST_TEST_TIMEOUT, id, recordCalls, summary } from './fixtures';
+import { apiError, id, recordCalls, summary } from './fixtures';
+
+// The full parallel run is slow on Windows: these screens load from the mock API, so give them
+// up to 5 s to appear and each test 20 s in all (as the batches tests do).
+configure({ asyncUtilTimeout: 5000 });
+vi.setConfig({ testTimeout: 20_000 });
 
 const LIST = '/v1/admin/subscribers';
 
@@ -24,21 +29,17 @@ async function table() {
 }
 
 describe('pending approvals queue (BKZ-21)', () => {
-  it(
-    'opens on the approvals queue: pending subscribers only',
-    async () => {
-      const calls = listReturning([summary()]);
-      open();
+  it('opens on the approvals queue: pending subscribers only', async () => {
+    const calls = listReturning([summary()]);
+    open();
 
-      expect(await screen.findByRole('table', {}, FIRST_LOAD)).toBeInTheDocument();
-      expect(screen.getByRole('heading', { name: 'Pending approvals' })).toBeInTheDocument();
-      const link = within(await table()).getByRole('link', { name: 'Meera Iyer' });
-      expect(link).toHaveAttribute('href', `/subscribers/${id(1)}`);
-      expect(calls[0]!.url.searchParams.get('status')).toBe('PENDING_APPROVAL');
-      expect(within(await table()).getByText('Pending approval')).toBeInTheDocument();
-    },
-    FIRST_TEST_TIMEOUT,
-  );
+    expect(await screen.findByRole('table')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Pending approvals' })).toBeInTheDocument();
+    const link = within(await table()).getByRole('link', { name: 'Meera Iyer' });
+    expect(link).toHaveAttribute('href', `/subscribers/${id(1)}`);
+    expect(calls[0]!.url.searchParams.get('status')).toBe('PENDING_APPROVAL');
+    expect(within(await table()).getByText('Pending approval')).toBeInTheDocument();
+  });
 
   it('names a subscriber without a name by their phone number', async () => {
     listReturning([summary({ name: null })]);

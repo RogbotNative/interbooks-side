@@ -1,21 +1,17 @@
 import type { Subscriber, SubscriberStatus } from '@bookz/api-client';
-import { fireEvent, screen, within } from '@testing-library/react';
+import { configure, fireEvent, screen, within } from '@testing-library/react';
 import { HttpResponse } from 'msw';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { adminRoutes } from '../../../router/registry';
 import { staff, superAdmin } from '../../../test/fakeAuthAdapter';
 import { renderAdmin } from '../../../test/renderAdmin';
 import { server } from '../../../test/server';
-import {
-  apiError,
-  FIRST_LOAD,
-  FIRST_TEST_TIMEOUT,
-  id,
-  plan,
-  recordCalls,
-  serveSubscriber,
-  subscriber,
-} from './fixtures';
+import { apiError, id, plan, recordCalls, serveSubscriber, subscriber } from './fixtures';
+
+// The full parallel run is slow on Windows: these screens load from the mock API, so give them
+// up to 5 s to appear and each test 20 s in all (as the batches tests do).
+configure({ asyncUtilTimeout: 5000 });
+vi.setConfig({ testTimeout: 20_000 });
 
 const BASE = `/v1/admin/subscribers/${id(1)}`;
 
@@ -54,30 +50,25 @@ function headerStatus(name: string) {
 }
 
 describe('approve, reject, suspend and reinstate (BKZ-21)', () => {
-  it(
-    'approves a pending subscriber without a note',
-    async () => {
-      serveSubscriber(subscriber());
-      const calls = onAction('approve', answerWith(subscriber({ status: 'APPROVED' })));
-      open();
-      await screen.findByRole('region', { name: 'Account actions' }, FIRST_LOAD);
+  it('approves a pending subscriber without a note', async () => {
+    serveSubscriber(subscriber());
+    const calls = onAction('approve', answerWith(subscriber({ status: 'APPROVED' })));
+    open();
 
-      await startAction('Approve');
-      fireEvent.click(screen.getByRole('button', { name: 'Approve subscriber' }));
+    await startAction('Approve');
+    fireEvent.click(screen.getByRole('button', { name: 'Approve subscriber' }));
 
-      expect(await (await actionsPanel()).findByRole('status')).toHaveTextContent(
-        'Subscriber approved.',
-      );
-      expect(calls).toHaveLength(1);
-      expect(calls[0]!.body).toEqual({});
-      expect(headerStatus('Approved')).toBeInTheDocument();
-      // An approved subscriber can be suspended, not approved again.
-      const panel = await actionsPanel();
-      expect(panel.getByRole('button', { name: 'Suspend' })).toBeInTheDocument();
-      expect(panel.queryByRole('button', { name: 'Approve' })).toBeNull();
-    },
-    FIRST_TEST_TIMEOUT,
-  );
+    expect(await (await actionsPanel()).findByRole('status')).toHaveTextContent(
+      'Subscriber approved.',
+    );
+    expect(calls).toHaveLength(1);
+    expect(calls[0]!.body).toEqual({});
+    expect(headerStatus('Approved')).toBeInTheDocument();
+    // An approved subscriber can be suspended, not approved again.
+    const panel = await actionsPanel();
+    expect(panel.getByRole('button', { name: 'Suspend' })).toBeInTheDocument();
+    expect(panel.queryByRole('button', { name: 'Approve' })).toBeNull();
+  });
 
   it('approves with a trimmed note', async () => {
     serveSubscriber(subscriber());

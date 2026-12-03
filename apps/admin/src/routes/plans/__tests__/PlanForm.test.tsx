@@ -1,19 +1,17 @@
 import type { Plan } from '@bookz/api-client';
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { configure, fireEvent, screen, waitFor } from '@testing-library/react';
 import { HttpResponse } from 'msw';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { adminRoutes } from '../../../router/registry';
 import { superAdmin } from '../../../test/fakeAuthAdapter';
 import { renderAdmin } from '../../../test/renderAdmin';
 import { server } from '../../../test/server';
-import {
-  apiError,
-  FIRST_LOAD,
-  FIRST_TEST_TIMEOUT,
-  id,
-  plan,
-  recordCalls,
-} from '../../subscribers/__tests__/fixtures';
+import { apiError, id, plan, recordCalls } from '../../subscribers/__tests__/fixtures';
+
+// The full parallel run is slow on Windows: these screens load from the mock API, so give them
+// up to 5 s to appear and each test 20 s in all (as the batches tests do).
+configure({ asyncUtilTimeout: 5000 });
+vi.setConfig({ testTimeout: 20_000 });
 
 const PLANS = '/v1/admin/plans';
 const ONE = `${PLANS}/${id(101)}`;
@@ -48,31 +46,27 @@ const valid = {
 };
 
 describe('new plan: rupees typed in, integer paise saved (BKZ-21)', () => {
-  it(
-    'creates a plan with every amount in whole paise',
-    async () => {
-      const calls = onCreate();
-      const { pathname } = open('/plans/new');
-      await screen.findByLabelText('Plan name', {}, FIRST_LOAD);
+  it('creates a plan with every amount in whole paise', async () => {
+    const calls = onCreate();
+    const { pathname } = open('/plans/new');
+    await screen.findByLabelText('Plan name');
 
-      fill({ ...valid, 'Description (optional)': '  Six books a month  ' });
-      fireEvent.click(screen.getByRole('button', { name: 'Create plan' }));
+    fill({ ...valid, 'Description (optional)': '  Six books a month  ' });
+    fireEvent.click(screen.getByRole('button', { name: 'Create plan' }));
 
-      expect(await screen.findByText('Plan created: Reader.')).toHaveAttribute('role', 'status');
-      expect(pathname()).toBe('/plans');
-      expect(calls[0]!.body).toEqual({
-        name: 'Reader',
-        description: 'Six books a month',
-        booksPerBatch: 6,
-        monthlyFeePaise: 149950,
-        depositPaise: 0,
-      });
-      const body = calls[0]!.body as Record<string, number>;
-      expect(Number.isInteger(body['monthlyFeePaise'])).toBe(true);
-      expect(Number.isInteger(body['depositPaise'])).toBe(true);
-    },
-    FIRST_TEST_TIMEOUT,
-  );
+    expect(await screen.findByText('Plan created: Reader.')).toHaveAttribute('role', 'status');
+    expect(pathname()).toBe('/plans');
+    expect(calls[0]!.body).toEqual({
+      name: 'Reader',
+      description: 'Six books a month',
+      booksPerBatch: 6,
+      monthlyFeePaise: 149950,
+      depositPaise: 0,
+    });
+    const body = calls[0]!.body as Record<string, number>;
+    expect(Number.isInteger(body['monthlyFeePaise'])).toBe(true);
+    expect(Number.isInteger(body['depositPaise'])).toBe(true);
+  });
 
   it('leaves out an empty description', async () => {
     const calls = onCreate();

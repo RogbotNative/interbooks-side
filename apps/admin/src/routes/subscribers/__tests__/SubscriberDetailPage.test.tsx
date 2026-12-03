@@ -1,6 +1,6 @@
-import { fireEvent, screen, within } from '@testing-library/react';
+import { configure, fireEvent, screen, within } from '@testing-library/react';
 import { HttpResponse } from 'msw';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { adminRoutes } from '../../../router/registry';
 import { staff, superAdmin } from '../../../test/fakeAuthAdapter';
 import { renderAdmin } from '../../../test/renderAdmin';
@@ -8,14 +8,17 @@ import { server } from '../../../test/server';
 import {
   apiError,
   bucketList,
-  FIRST_LOAD,
-  FIRST_TEST_TIMEOUT,
   id,
   recordCalls,
   serveSubscriber,
   subscriber,
   summary,
 } from './fixtures';
+
+// The full parallel run is slow on Windows: these screens load from the mock API, so give them
+// up to 5 s to appear and each test 20 s in all (as the batches tests do).
+configure({ asyncUtilTimeout: 5000 });
+vi.setConfig({ testTimeout: 20_000 });
 
 const DETAIL = `/v1/admin/subscribers/${id(1)}`;
 
@@ -28,63 +31,59 @@ async function panel(name: string) {
 }
 
 describe('subscriber detail (BKZ-21)', () => {
-  it(
-    'shows the profile, address, plan, subscription, bucket list and batches',
-    async () => {
-      const { batchCalls } = serveSubscriber(
-        subscriber({
-          status: 'APPROVED',
-          approvedAt: '2026-12-02T05:30:00.000Z',
-          assignedPlan: { id: id(101), name: 'Reader' },
-          subscription: {
-            id: id(501),
-            plan: { id: id(101), name: 'Reader' },
-            status: 'ACTIVE',
-            currentPeriodStart: '2026-12-01',
-            currentPeriodEnd: '2026-12-31',
-            cancelAt: null,
-          },
-          bucketList: { id: id(201), status: 'SUBMITTED', itemCount: 2 },
-          openBatch: { id: id(401), reference: 'B-00042', status: 'DELIVERED' },
-          booksOut: 6,
-        }),
-      );
-      open(staff);
+  it('shows the profile, address, plan, subscription, bucket list and batches', async () => {
+    const { batchCalls } = serveSubscriber(
+      subscriber({
+        status: 'APPROVED',
+        approvedAt: '2026-12-02T05:30:00.000Z',
+        assignedPlan: { id: id(101), name: 'Reader' },
+        subscription: {
+          id: id(501),
+          plan: { id: id(101), name: 'Reader' },
+          status: 'ACTIVE',
+          currentPeriodStart: '2026-12-01',
+          currentPeriodEnd: '2026-12-31',
+          cancelAt: null,
+        },
+        bucketList: { id: id(201), status: 'SUBMITTED', itemCount: 2 },
+        openBatch: { id: id(401), reference: 'B-00042', status: 'DELIVERED' },
+        booksOut: 6,
+      }),
+    );
+    open(staff);
 
-      expect(
-        await screen.findByRole('heading', { level: 2, name: 'Meera Iyer' }, FIRST_LOAD),
-      ).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'Meera Iyer' }),
+    ).toBeInTheDocument();
 
-      const profile = await panel('Profile');
-      expect(profile.getByText('+919876543210')).toBeInTheDocument();
-      expect(profile.getByText('meera@example.test')).toBeInTheDocument();
-      expect(profile.getByText('2 Dec 2026')).toBeInTheDocument();
-      expect(profile.getByText('Terms (version 2026-11), 1 Dec 2026')).toBeInTheDocument();
+    const profile = await panel('Profile');
+    expect(profile.getByText('+919876543210')).toBeInTheDocument();
+    expect(profile.getByText('meera@example.test')).toBeInTheDocument();
+    expect(profile.getByText('2 Dec 2026')).toBeInTheDocument();
+    expect(profile.getByText('Terms (version 2026-11), 1 Dec 2026')).toBeInTheDocument();
 
-      const address = await panel('Address');
-      expect(address.getByText('12, 4th Cross, Indiranagar')).toBeInTheDocument();
-      expect(address.getByText('Bengaluru, Karnataka 560038')).toBeInTheDocument();
+    const address = await panel('Address');
+    expect(address.getByText('12, 4th Cross, Indiranagar')).toBeInTheDocument();
+    expect(address.getByText('Bengaluru, Karnataka 560038')).toBeInTheDocument();
 
-      const plan = await panel('Plan and subscription');
-      expect(plan.getByText('Active')).toBeInTheDocument();
-      expect(plan.getByText('1 Dec 2026 to 31 Dec 2026')).toBeInTheDocument();
+    const plan = await panel('Plan and subscription');
+    expect(plan.getByText('Active')).toBeInTheDocument();
+    expect(plan.getByText('1 Dec 2026 to 31 Dec 2026')).toBeInTheDocument();
 
-      const bucket = await panel('Bucket list');
-      const titles = await bucket.findByRole('list', { name: 'Titles in priority order' });
-      const items = within(titles).getAllByRole('listitem');
-      expect(items[0]).toHaveTextContent('The Art of the Atlas');
-      expect(items[0]).toHaveTextContent('2 available');
-      expect(items[1]).toHaveTextContent('Gardens of the Deccan');
-      expect(items[1]).toHaveTextContent('No copy available');
+    const bucket = await panel('Bucket list');
+    const titles = await bucket.findByRole('list', { name: 'Titles in priority order' });
+    const items = within(titles).getAllByRole('listitem');
+    expect(items[0]).toHaveTextContent('The Art of the Atlas');
+    expect(items[0]).toHaveTextContent('2 available');
+    expect(items[1]).toHaveTextContent('Gardens of the Deccan');
+    expect(items[1]).toHaveTextContent('No copy available');
 
-      const batches = await panel('Batches');
-      expect(batches.getByText('Books with the subscriber').nextSibling).toHaveTextContent('6');
-      const history = await batches.findByRole('table', { name: 'Batch history' });
-      expect(within(history).getByText('B-00042')).toBeInTheDocument();
-      expect(batchCalls[0]!.url.searchParams.get('subscriberId')).toBe(id(1));
-    },
-    FIRST_TEST_TIMEOUT,
-  );
+    const batches = await panel('Batches');
+    expect(batches.getByText('Books with the subscriber').nextSibling).toHaveTextContent('6');
+    const history = await batches.findByRole('table', { name: 'Batch history' });
+    expect(within(history).getByText('B-00042')).toBeInTheDocument();
+    expect(batchCalls[0]!.url.searchParams.get('subscriberId')).toBe(id(1));
+  });
 
   it('shows titles in priority order even when the API sends them out of order', async () => {
     const list = bucketList();
