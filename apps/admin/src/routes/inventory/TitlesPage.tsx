@@ -131,6 +131,7 @@ export function TitlesPage() {
                 hasNext={page.nextCursor !== null}
                 onPrevious={pages.previous}
                 onNext={() => page.nextCursor && pages.next(page.nextCursor)}
+                busy={titles.isPlaceholderData}
               />
             </>
           )}

@@ -230,11 +230,17 @@ describe('editing a title', () => {
     expect(
       await screen.findByText('Title archived. Subscribers no longer see it.'),
     ).toBeInTheDocument();
-    fireEvent.click(await screen.findByRole('button', { name: 'Restore title' }));
+    // The pressed button is gone, so focus lands on the one that replaced it.
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Restore title' })).toHaveFocus(),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Restore title' }));
     expect(
       await screen.findByText('Title restored. Subscribers can see it again.'),
     ).toBeInTheDocument();
-    expect(await screen.findByRole('button', { name: 'Archive title' })).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Archive title' })).toHaveFocus(),
+    );
   });
 
   it('keeps the title when the archive is cancelled', async () => {

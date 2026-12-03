@@ -12,9 +12,22 @@ export interface PagerProps {
   hasNext: boolean;
   onPrevious: () => void;
   onNext: () => void;
+  /**
+   * A page is still loading: presses are ignored so a second Next can't skip ahead. The buttons
+   * stay enabled, so keyboard focus stays on them.
+   */
+  busy?: boolean;
 }
 
-export function Pager({ label, page, hasPrevious, hasNext, onPrevious, onNext }: PagerProps) {
+export function Pager({
+  label,
+  page,
+  hasPrevious,
+  hasNext,
+  onPrevious,
+  onNext,
+  busy = false,
+}: PagerProps) {
   if (!hasPrevious && !hasNext) return null;
   return (
     <nav aria-label={`${label} pages`} className="mt-4 flex items-center justify-between gap-4">
@@ -22,12 +35,17 @@ export function Pager({ label, page, hasPrevious, hasNext, onPrevious, onNext }:
         label="Previous page"
         variant="secondary"
         disabled={!hasPrevious}
-        onPress={onPrevious}
+        onPress={() => !busy && onPrevious()}
       />
       <p className="text-body-small text-muted" aria-live="polite">
         Page {page}
       </p>
-      <Button label="Next page" variant="secondary" disabled={!hasNext} onPress={onNext} />
+      <Button
+        label="Next page"
+        variant="secondary"
+        disabled={!hasNext}
+        onPress={() => !busy && onNext()}
+      />
     </nav>
   );
 }

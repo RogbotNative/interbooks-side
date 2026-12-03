@@ -119,6 +119,21 @@ describe('titles list', () => {
     }
   });
 
+  it('turns one page per press while the next page loads', async () => {
+    const seen = watchRequests('get', '/v1/admin/titles');
+    renderInventory();
+    await titlesTable();
+    const next = screen.getByRole('button', { name: 'Next page' });
+
+    fireEvent.click(next);
+    fireEvent.click(next);
+
+    expect(await screen.findByText('Page 2')).toBeInTheDocument();
+    await waitFor(() => expect(lastQuery(seen)?.get('cursor')).toBe('25'));
+    expect(seen.filter((request) => request.url.searchParams.has('cursor'))).toHaveLength(1);
+    expect(screen.queryByText('Page 3')).toBeNull();
+  });
+
   it('starts again at page 1 when a filter changes', async () => {
     renderInventory();
     await titlesTable();

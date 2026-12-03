@@ -1,7 +1,7 @@
 import { useArchiveTitle, useRestoreTitle } from '@bookz/api-client';
 import type { Title } from '@bookz/schemas';
 import { Button } from '@bookz/ui';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { apiErrorMessage } from './apiErrors';
 import { useRefreshCatalogue } from './invalidate';
 import { ConfirmInline } from './ui/ConfirmInline';
@@ -16,11 +16,21 @@ export function TitleArchiveControl({ title }: { title: Title }) {
   const restore = useRestoreTitle();
   const refresh = useRefreshCatalogue();
   const [outcome, setOutcome] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  // The button pressed goes away when the status flips, so focus moves to the one that replaces it.
+  const focusNewControl = useRef(false);
+
+  useEffect(() => {
+    if (!focusNewControl.current) return;
+    focusNewControl.current = false;
+    wrapperRef.current?.querySelector('button')?.focus();
+  }, [title.status]);
 
   async function run(action: () => Promise<unknown>, done: string) {
     setOutcome(null);
     try {
       await action();
+      focusNewControl.current = true;
       await refresh();
       setOutcome({ tone: 'success', text: done });
     } catch (error) {
@@ -29,7 +39,7 @@ export function TitleArchiveControl({ title }: { title: Title }) {
   }
 
   return (
-    <div className="flex max-w-md flex-col items-end gap-3">
+    <div ref={wrapperRef} className="flex max-w-md flex-col items-end gap-3">
       {title.status === 'ACTIVE' ? (
         <ConfirmInline
           triggerLabel="Archive title"

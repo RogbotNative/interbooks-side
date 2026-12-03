@@ -95,6 +95,7 @@ export function CopiesTable({
             hasNext={page.nextCursor !== null}
             onPrevious={pages.previous}
             onNext={() => page.nextCursor && pages.next(page.nextCursor)}
+            busy={copies.isPlaceholderData}
           />
         </>
       )}
