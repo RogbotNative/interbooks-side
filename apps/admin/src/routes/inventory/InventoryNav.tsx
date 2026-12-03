@@ -18,6 +18,11 @@ const links: InventoryLink[] = [
     label: 'Copies',
     isCurrent: (pathname) => pathname === '/inventory/copies',
   },
+  {
+    to: '/inventory/categories',
+    label: 'Categories and tags',
+    isCurrent: (pathname) => pathname === '/inventory/categories',
+  },
 ];
 
 /** Tabs across the top of every inventory page; the current one is marked for screen readers. */

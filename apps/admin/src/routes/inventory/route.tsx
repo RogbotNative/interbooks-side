@@ -1,4 +1,5 @@
 import { defineRoute } from '../../router/defineRoute';
+import { CategoriesPage } from './CategoriesPage';
 import { CopiesPage } from './CopiesPage';
 import { NewTitlePage } from './NewTitlePage';
 import { TitlePage } from './TitlePage';
@@ -19,5 +20,6 @@ export default defineRoute({
     { path: 'titles/new', title: 'Add a title', Component: NewTitlePage },
     { path: 'titles/:titleId', title: 'Title details', Component: TitlePage },
     { path: 'copies', title: 'Copies', Component: CopiesPage },
+    { path: 'categories', title: 'Categories and tags', Component: CategoriesPage },
   ],
 });

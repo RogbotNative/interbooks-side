@@ -17,6 +17,11 @@ export function isNotFound(error: unknown): boolean {
   );
 }
 
+/** True when the API refuses because of the data as it stands: a name in use, a category in use. */
+export function isConflict(error: unknown): boolean {
+  return error instanceof ApiError && error.status === 409 && error.code === 'CONFLICT';
+}
+
 /** One sentence for the person at the screen. */
 export function apiErrorMessage(error: unknown): string {
   if (!(error instanceof ApiError)) return 'Something went wrong. Try again.';
