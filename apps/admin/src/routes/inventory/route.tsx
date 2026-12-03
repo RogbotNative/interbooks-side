@@ -1,16 +1,15 @@
-import { placeholder } from '../../components/shell/placeholder';
 import { defineRoute } from '../../router/defineRoute';
-import { InventoryPreview } from './Preview';
+import { TitlesPage } from './TitlesPage';
 
+/**
+ * Inventory (BKZ-15): titles, copies, categories and tags. Every catalogue endpoint is open to
+ * Super Admin and Staff alike (PRODUCT.md §2), so the pages inherit both roles. CSV import is
+ * BKZ-16's `import` child.
+ */
 export default defineRoute({
   path: 'inventory',
   title: 'Inventory',
   roles: ['SUPER_ADMIN', 'STAFF'],
   nav: { group: 'catalogue', order: 10 },
-  Component: placeholder({
-    preview: InventoryPreview,
-    card: 'BKZ-15',
-    summary:
-      'Titles, copies, categories and tags, with search and filters. CSV import follows in BKZ-16.',
-  }),
+  Component: TitlesPage,
 });

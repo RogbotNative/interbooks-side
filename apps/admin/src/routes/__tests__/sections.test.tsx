@@ -106,14 +106,13 @@ describe('admin sections', () => {
       renderAdmin({ sections: adminRoutes, restored: superAdmin, path: `/${path}` });
 
       expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument();
-      expect(screen.getByRole('heading', { name: 'This page is being built' })).toBeInTheDocument();
     },
   );
 
   it('names the task card on a placeholder', async () => {
-    renderAdmin({ sections: adminRoutes, restored: staff, path: '/inventory' });
+    renderAdmin({ sections: adminRoutes, restored: staff, path: '/exports' });
 
-    expect(await screen.findByText('Coming in BKZ-15')).toBeInTheDocument();
+    expect(await screen.findByText('Coming in BKZ-38')).toBeInTheDocument();
   });
 
   it('says when no card builds a section yet', async () => {
