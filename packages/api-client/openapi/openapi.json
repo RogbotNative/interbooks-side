@@ -67,6 +67,16 @@
               }
             }
           },
+          "403": {
+            "description": "Signed in, but this role may not do this",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
           "429": {
             "description": "Too many attempts",
             "content": {
@@ -132,6 +142,16 @@
           },
           "401": {
             "description": "Not signed in, or the access token expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Signed in, but this role may not do this",
             "content": {
               "application/json": {
                 "schema": {
@@ -387,6 +407,16 @@
           },
           "401": {
             "description": "Not signed in, or the access token expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Signed in, but this role may not do this",
             "content": {
               "application/json": {
                 "schema": {
