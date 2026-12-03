@@ -17,3 +17,7 @@ allowBuilds:
   msw: false # copies the browser worker only when msw.workerDirectory is configured
   '@prisma/engines': true # downloads Prisma's schema engine, which prisma migrate needs (BKZ-09)
   prisma: false # preinstall only checks the Node version
+  # Pulled in by @testcontainers/postgresql (API integration tests, BKZ-10). None is needed:
+  ssh2: false # optional native crypto binding; falls back to pure JS
+  cpu-features: false # optional native helper for ssh2
+  protobufjs: false # postinstall only prints a version notice
