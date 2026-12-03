@@ -142,7 +142,7 @@ function ActionForm({
         label={copy.label}
         hint={
           copy.field === 'reason'
-            ? `Between ${REASON_MIN} and ${REASON_MAX} characters. It’s kept in the audit log and may be shown to the subscriber.`
+            ? `Between ${REASON_MIN} and ${REASON_MAX} characters. It’s kept in the audit log and shown to the subscriber.`
             : `Up to ${NOTE_MAX} characters, kept in the audit log.`
         }
         value={text}
