@@ -10,7 +10,12 @@ import { keepPreviousData } from '@tanstack/react-query';
 import { Link, useLocation } from 'react-router';
 import { formatDate, PreviewTable } from '../../components/preview';
 import { InventoryNav } from './InventoryNav';
-import { titleStatuses, titleStatusLabels } from './labels';
+import {
+  availabilityLabels,
+  titleAvailabilities,
+  titleStatuses,
+  titleStatusLabels,
+} from './labels';
 import type { InventoryNavState } from './navState';
 import { primaryLinkClass, textLinkClass } from './ui/classes';
 import { Pager } from './ui/Pager';
@@ -101,8 +106,7 @@ export function TitlesPage() {
           onChange={(availability) => filters.set({ availability })}
           options={[
             { value: '', label: 'Any availability' },
-            { value: 'IN_STOCK', label: 'In stock' },
-            { value: 'OUT_OF_STOCK', label: 'Out of stock' },
+            ...titleAvailabilities.map((a) => ({ value: a, label: availabilityLabels[a] })),
           ]}
         />
       </div>

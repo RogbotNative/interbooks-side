@@ -5,6 +5,7 @@
 import {
   CopyConditionSchema,
   CopyStatusSchema,
+  TitleAvailabilitySchema,
   TitleStatusSchema,
   type CopyCondition,
   type CopyStatus,
@@ -49,3 +50,12 @@ export const titleStatusTones: Record<TitleStatus, StatusTone> = {
 export const copyStatuses = CopyStatusSchema.options;
 export const copyConditions = CopyConditionSchema.options;
 export const titleStatuses = TitleStatusSchema.options;
+export const titleAvailabilities = TitleAvailabilitySchema.options;
+
+/** The schema exports no type for it, so it comes from the enum itself. */
+type TitleAvailability = (typeof titleAvailabilities)[number];
+
+export const availabilityLabels: Record<TitleAvailability, string> = {
+  IN_STOCK: 'In stock',
+  OUT_OF_STOCK: 'Out of stock',
+};
