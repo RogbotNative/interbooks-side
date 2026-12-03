@@ -57,7 +57,7 @@ describe('Header', () => {
       await screen.findByRole('heading', { level: 1, name: 'Import titles' }),
     ).toBeInTheDocument();
     expect(screen.getByText('Staff')).toBeInTheDocument();
-    await waitFor(() => expect(document.title).toBe('Import titles · Bookz Admin'));
+    await waitFor(() => expect(document.title).toBe('Import titles · InterBooks Café Admin'));
   });
 
   it('signs out, and protected pages then need a new sign-in', async () => {

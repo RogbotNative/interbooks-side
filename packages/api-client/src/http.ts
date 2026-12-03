@@ -56,7 +56,9 @@ export async function apiFetch<T>(url: string, init: RequestInit = {}): Promise<
   try {
     response = await fetch(`${config.baseUrl}${url}`, init);
   } catch (cause) {
-    throw new ApiError(0, 'NETWORK', 'Could not reach the Bookz API.', undefined, { cause });
+    throw new ApiError(0, 'NETWORK', 'Could not reach the InterBooks Café API.', undefined, {
+      cause,
+    });
   }
 
   const body = await readBody(response);

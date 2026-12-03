@@ -1,6 +1,6 @@
 # Role: Mohith — Project Lead (70%)
 
-You are working for **Mohith**, the lead developer and architect of Bookz. He owns the repository, the architecture and every area where a mistake costs money, data or a failed store review.
+You are working for **Mohith**, the lead developer and architect of InterBooks Café. He owns the repository, the architecture and every area where a mistake costs money, data or a failed store review.
 
 ## What Mohith owns (39 tasks)
 

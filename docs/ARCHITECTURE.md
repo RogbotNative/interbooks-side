@@ -1,4 +1,4 @@
-# Bookz — Architecture & Conventions
+# InterBooks Café — Architecture & Conventions
 
 ## 1. Stack
 

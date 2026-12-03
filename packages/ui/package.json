@@ -2,7 +2,7 @@
   "name": "@bookz/ui",
   "version": "0.0.0",
   "private": true,
-  "description": "Bookz design system in the \"Designer's cut\" look (DECISION-16): tokens and base components for admin (web) and mobile (native).",
+  "description": "InterBooks Café design system in the \"Designer's cut\" look (DECISION-16): tokens and base components for admin (web) and mobile (native).",
   "type": "module",
   "sideEffects": [
     "*.css"

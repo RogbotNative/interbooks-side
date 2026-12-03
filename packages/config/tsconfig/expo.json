@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "display": "Bookz Expo app: strictness flags layered on top of expo/tsconfig.base",
+  "display": "InterBooks Café Expo app: strictness flags layered on top of expo/tsconfig.base",
   "compilerOptions": {
     "strict": true,
     "noUncheckedIndexedAccess": true,

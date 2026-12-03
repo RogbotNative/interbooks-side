@@ -1,0 +1,33 @@
+{
+  "name": "@bookz/db",
+  "version": "0.0.0",
+  "private": true,
+  "description": "InterBooks Café database: Prisma schema, migrations and seed. Only Mohith's agent changes the schema (AGENTS.md §5.10-11); the API is the only runtime user.",
+  "type": "module",
+  "scripts": {
+    "generate": "prisma generate",
+    "migrate:diff": "prisma migrate diff --from-empty --to-schema schema.prisma --script",
+    "migrate": "prisma migrate dev",
+    "seed": "turbo run build --filter=@bookz/db^... --output-logs=errors-only && prisma db seed",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@bookz/api-client": "workspace:*",
+    "@bookz/config": "workspace:*",
+    "@bookz/schemas": "workspace:*",
+    "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
+    "eslint": "^10.15.0",
+    "prisma": "7.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.0"
+  }
+}

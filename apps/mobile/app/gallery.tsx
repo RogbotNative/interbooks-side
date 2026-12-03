@@ -1,11 +1,12 @@
 /**
- * Bookz UI gallery (mobile, development builds only): tokens and components in the
+ * InterBooks Café UI gallery (mobile, development builds only): tokens and components in the
  * Designer's cut look. Open the /gallery route in Expo Go while `pnpm dev` runs.
  * Production builds redirect to the home screen.
  *
  * To add a component: import it from '@bookz/ui' and add one <GallerySection> block below.
  */
 import {
+  BRAND_NAME,
   Button,
   colors,
   contrastRatio,
@@ -47,7 +48,7 @@ function Gallery() {
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <Text style={styles.eyebrow}>Dev only · BKZ-49</Text>
       <Text accessibilityRole="header" style={styles.title}>
-        Bookz UI gallery
+        {BRAND_NAME} UI gallery
       </Text>
 
       <GallerySection title="Colours">

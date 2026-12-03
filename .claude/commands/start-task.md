@@ -1,5 +1,5 @@
 ---
-description: Start a Bookz task from its card (branch, read, plan)
+description: Start an InterBooks Café task from its card (branch, read, plan)
 argument-hint: BKZ-xx
 ---
 

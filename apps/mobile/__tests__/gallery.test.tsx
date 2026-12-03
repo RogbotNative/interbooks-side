@@ -14,7 +14,7 @@ describe('UI gallery route (mobile)', () => {
     await renderRouter(routes, { initialUrl: '/gallery' });
 
     expect(screen).toHavePathname('/gallery');
-    expect(screen.getByRole('header', { name: 'Bookz UI gallery' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'InterBooks Café UI gallery' })).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Get started' })).toBeOnTheScreen();
   });
 
@@ -24,7 +24,7 @@ describe('UI gallery route (mobile)', () => {
     await renderRouter(routes, { initialUrl: '/gallery' });
 
     expect(screen).toHavePathname('/');
-    expect(screen.queryByText('Bookz UI gallery')).toBeNull();
-    expect(screen.getByRole('header', { name: 'Bookz' })).toBeOnTheScreen();
+    expect(screen.queryByText('InterBooks Café UI gallery')).toBeNull();
+    expect(screen.getByRole('header', { name: 'InterBooks Café' })).toBeOnTheScreen();
   });
 });

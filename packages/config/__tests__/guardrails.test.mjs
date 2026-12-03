@@ -1,4 +1,4 @@
-// Proves that the shared lint presets turn Bookz hard rules into errors.
+// Proves that the shared lint presets turn InterBooks Café hard rules into errors.
 import { ESLint } from 'eslint';
 import { beforeAll, describe, expect, it } from 'vitest';
 import expoConfig from '../eslint/expo.mjs';

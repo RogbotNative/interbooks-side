@@ -1,3 +1,4 @@
+import { BRAND_NAME } from '@bookz/ui';
 import { StyleSheet, Text, View } from 'react-native';
 
 // Placeholder start screen until the mobile shell (BKZ-17) routes users by role.
@@ -5,7 +6,7 @@ export default function Home() {
   return (
     <View style={styles.container}>
       <Text accessibilityRole="header" style={styles.title}>
-        Bookz
+        {BRAND_NAME}
       </Text>
       <Text style={styles.body}>Customer and Delivery screens arrive with BKZ-17.</Text>
     </View>

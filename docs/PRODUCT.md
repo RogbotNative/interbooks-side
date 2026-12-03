@@ -1,4 +1,4 @@
-# Bookz — Product Rules
+# InterBooks Café — Product Rules
 
 Source documents: *Book Subscription System Architecture*, *Book Subscription Technical Requirements and Stack*, *Bookz Website-Based App Distribution*. This file is the agent-readable summary. Where a rule here is marked **DECISION-xx**, check `docs/DECISIONS.md` for its current status.
 
@@ -35,7 +35,7 @@ Agents can't sign up; admins create them. Staff can't see revenue or payments.
 | BR-06 | Only an approved subscriber with an **Active** subscription can submit a bucket list or request a replenishment. |
 | BR-07 | Cancellation takes effect at the end of the current cycle. Books out must come back on a final pickup (DECISION-05). |
 | BR-08 | A copy belongs to at most one open batch. Copy status is the source of truth for availability. |
-| BR-09 | Card data never touches Bookz systems. |
+| BR-09 | Card data never touches InterBooks Café systems. |
 | BR-10 | Money is stored and moved as integer **paise**. |
 | BR-11 | Notifications are in-app only; the inbox refreshes on app open, on returning to the foreground, and every 60 s while open. |
 | BR-12 | An app below the minimum supported version shows only the update screen (website distribution). |

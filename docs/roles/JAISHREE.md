@@ -1,6 +1,6 @@
 # Role: Jaishree — Developer Intern (30%)
 
-Jaishree is a developer intern on Bookz. She builds well-bounded **screens, UI components, tests and documentation**. She builds on:
+Jaishree is a developer intern on InterBooks Café. She builds well-bounded **screens, UI components, tests and documentation**. She builds on:
 - API contracts that **Mohith has already merged**
 - ready-made pieces Mohith provides: the UI kit foundation (BKZ-49), the image upload widget (BKZ-50) and the inbox polling hooks (BKZ-51)
 

@@ -1,4 +1,4 @@
-# Beginner handbook: how to do your Bookz tasks
+# Beginner handbook: how to do your InterBooks Café tasks
 
 This handbook is for **Jaishree**, and for anyone new to the project. It walks you through every step: setting up, running the apps, building one small part, testing it, and getting it merged.
 
@@ -418,7 +418,7 @@ Paste only these files, not the whole repo.
 ### Starter prompt (copy, fill in the blanks, and paste before the context pack)
 
 ```text
-You are helping me, a beginner developer, with ONE part of a task in the Bookz project.
+You are helping me, a beginner developer, with ONE part of a task in the InterBooks Café project.
 After this message I will paste: the project's hard rules, my role file, my task card,
 product notes, the API contract files, and example files to copy.
 

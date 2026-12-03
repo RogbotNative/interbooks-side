@@ -87,7 +87,7 @@ describe('SessionProvider', () => {
     await waitFor(() => expect(result.current.status).toBe('signedOut'));
 
     await expect(
-      act(() => result.current.signIn({ email: 'nobody@bookz.test', password: 'x' })),
+      act(() => result.current.signIn({ email: 'nobody@interbooks.test', password: 'x' })),
     ).rejects.toMatchObject({ code: 'INVALID_CREDENTIALS' });
     expect(result.current.user).toBeNull();
   });

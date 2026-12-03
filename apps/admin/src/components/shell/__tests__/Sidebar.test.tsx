@@ -11,6 +11,14 @@ async function sidebarLinks() {
 }
 
 describe('Sidebar', () => {
+  it('shows the app name above the sections (DECISION-17)', async () => {
+    renderAdmin({ path: '/dashboard', restored: staff });
+
+    await sidebarLinks();
+    expect(screen.getByText('InterBooks Café')).toBeInTheDocument();
+    expect(screen.queryByText(/Bookz/)).not.toBeInTheDocument();
+  });
+
   it('shows a Super Admin every section, in groups', async () => {
     renderAdmin({ path: '/dashboard', restored: superAdmin });
 

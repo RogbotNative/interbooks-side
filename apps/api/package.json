@@ -2,7 +2,7 @@
   "name": "api",
   "version": "0.0.0",
   "private": true,
-  "description": "Bookz NestJS API (modular monolith). The only process that talks to Supabase.",
+  "description": "InterBooks Café NestJS API (modular monolith). The only process that talks to Supabase.",
   "scripts": {
     "dev": "nest start --watch",
     "build": "nest build",

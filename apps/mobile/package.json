@@ -2,7 +2,7 @@
   "name": "mobile",
   "version": "0.0.0",
   "private": true,
-  "description": "Bookz mobile app: one binary, Customer and Delivery personas chosen by token role (DECISION-01).",
+  "description": "InterBooks Café mobile app: one binary, Customer and Delivery personas chosen by token role (DECISION-01).",
   "main": "expo-router/entry",
   "scripts": {
     "dev": "expo start",

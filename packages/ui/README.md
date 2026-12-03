@@ -1,4 +1,4 @@
-# @bookz/ui — the Bookz design system
+# @bookz/ui — the InterBooks Café design system
 
 Tokens and base components in the **"Designer's cut"** look (DECISION-16, `docs/PRODUCT.md` §6). The same components work in the admin web app (React + Tailwind) and the mobile app (React Native).
 

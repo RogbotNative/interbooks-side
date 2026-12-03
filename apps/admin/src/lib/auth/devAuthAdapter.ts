@@ -10,8 +10,8 @@ import { AuthError, type AuthAdapter, type SignedInAccount } from './adapter';
 
 /** The two demo accounts. Any non-empty password signs in. */
 export const DEMO_ACCOUNTS: readonly SignedInAccount[] = [
-  { email: 'admin@bookz.test', name: 'Demo Super Admin', role: 'SUPER_ADMIN' },
-  { email: 'staff@bookz.test', name: 'Demo Staff', role: 'STAFF' },
+  { email: 'admin@interbooks.test', name: 'Demo Super Admin', role: 'SUPER_ADMIN' },
+  { email: 'staff@interbooks.test', name: 'Demo Staff', role: 'STAFF' },
 ];
 
 export const DEV_SESSION_KEY = 'bookz.admin.devSession';

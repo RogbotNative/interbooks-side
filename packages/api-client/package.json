@@ -27,7 +27,9 @@
     "generate": "orval --config orval.config.ts"
   },
   "dependencies": {
-    "@faker-js/faker": "^10.6.0"
+    "@bookz/schemas": "workspace:*",
+    "@faker-js/faker": "^10.6.0",
+    "zod": "^4.6.7"
   },
   "peerDependencies": {
     "@tanstack/react-query": "^5.107.0",
@@ -40,7 +42,6 @@
   },
   "devDependencies": {
     "@bookz/config": "workspace:*",
-    "@bookz/schemas": "workspace:*",
     "@tanstack/react-query": "^5.107.0",
     "eslint": "^10.15.0",
     "msw": "^2.15.0",

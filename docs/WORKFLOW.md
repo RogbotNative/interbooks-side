@@ -1,4 +1,4 @@
-# Bookz — Git, PR and Review Workflow
+# InterBooks Café — Git, PR and Review Workflow
 
 ## Start a task
 

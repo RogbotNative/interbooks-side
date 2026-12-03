@@ -2,7 +2,7 @@
 # For detailed configuration reference documentation, visit:
 # https://supabase.com/docs/guides/local-development/cli/config
 #
-# Bookz local stack (`pnpm db:up` / `pnpm db:down`). LOCAL ONLY: agents never touch the cloud
+# InterBooks Café local stack (`pnpm db:up` / `pnpm db:down`). LOCAL ONLY: agents never touch the cloud
 # projects (AGENTS.md §5.10). DECISION-14: only our NestJS API talks to Postgres and Storage,
 # Prisma owns migrations and seed, and Supabase Auth / Data API / Realtime are not used.
 project_id = "bookz"

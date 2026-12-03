@@ -1,6 +1,7 @@
 import { Button } from '@bookz/ui';
 import { roleLabels, type AdminRole } from '../../lib/auth/roles';
 import { useSession } from '../../lib/auth/session';
+import { ADMIN_TITLE } from '../../lib/useDocumentTitle';
 import { isMockMode } from '../../mocks/mockMode';
 import { MockDataBadge } from './MockDataBadge';
 
@@ -20,7 +21,7 @@ export function Header({ title }: { title: string | null }) {
   return (
     <header className="flex min-h-18 items-center justify-between gap-6 border-b border-sand bg-surface px-8 py-3">
       <div className="flex items-center gap-3">
-        <h1 className="font-serif text-heading text-ink">{title ?? 'Bookz Admin'}</h1>
+        <h1 className="font-serif text-heading text-ink">{title ?? ADMIN_TITLE}</h1>
         {/* The inline DEV check lets a production build drop the badge entirely. */}
         {import.meta.env.DEV && isMockMode() ? <MockDataBadge /> : null}
       </div>

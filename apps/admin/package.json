@@ -2,7 +2,7 @@
   "name": "admin",
   "version": "0.0.0",
   "private": true,
-  "description": "Bookz admin web app (Super Admin + Staff). React + Vite (DECISION-02).",
+  "description": "InterBooks Café admin web app (Super Admin + Staff). React + Vite (DECISION-02).",
   "type": "module",
   "scripts": {
     "dev": "vite",

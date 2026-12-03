@@ -11,17 +11,22 @@ describe('dev auth adapter (demo accounts)', () => {
     const adapter = createDevAuthAdapter(sessionStorage);
 
     await expect(
-      adapter.signIn({ email: 'admin@bookz.test', password: 'x' }),
+      adapter.signIn({ email: 'admin@interbooks.test', password: 'x' }),
     ).resolves.toMatchObject({ role: 'SUPER_ADMIN' });
     await expect(
-      adapter.signIn({ email: ' Staff@Bookz.test ', password: 'x' }),
+      adapter.signIn({ email: ' Staff@InterBooks.test ', password: 'x' }),
     ).resolves.toMatchObject({ role: 'STAFF' });
   });
 
-  it('refuses an unknown email', async () => {
+  it.each([
+    ['an unknown email', 'someone@interbooks.test'],
+    // BKZ-55: the demo accounts moved from bookz.test; the old addresses must stop working.
+    ['the old Super Admin address', 'admin@bookz.test'],
+    ['the old Staff address', 'staff@bookz.test'],
+  ])('refuses %s', async (_case, email) => {
     const adapter = createDevAuthAdapter(sessionStorage);
 
-    await expect(adapter.signIn({ email: 'someone@bookz.test', password: 'x' })).rejects.toEqual(
+    await expect(adapter.signIn({ email, password: 'x' })).rejects.toEqual(
       new AuthError('INVALID_CREDENTIALS', 'Wrong email or password.'),
     );
     expect(sessionStorage.getItem(DEV_SESSION_KEY)).toBeNull();
@@ -31,21 +36,25 @@ describe('dev auth adapter (demo accounts)', () => {
     const adapter = createDevAuthAdapter(sessionStorage);
 
     await expect(
-      adapter.signIn({ email: 'admin@bookz.test', password: '' }),
+      adapter.signIn({ email: 'admin@interbooks.test', password: '' }),
     ).rejects.toBeInstanceOf(AuthError);
   });
 
   it('restores the demo account after a reload', async () => {
-    await createDevAuthAdapter(sessionStorage).signIn({ email: 'staff@bookz.test', password: 'x' });
+    await createDevAuthAdapter(sessionStorage).signIn({
+      email: 'staff@interbooks.test',
+      password: 'x',
+    });
 
     await expect(createDevAuthAdapter(sessionStorage).restore()).resolves.toMatchObject({
-      email: 'staff@bookz.test',
+      email: 'staff@interbooks.test',
       role: 'STAFF',
     });
   });
 
   it.each([
-    ['an unknown email', 'someone@bookz.test'],
+    ['an unknown email', 'someone@interbooks.test'],
+    ['a session saved before the rename', 'admin@bookz.test'],
     ['a forged session with a role', JSON.stringify({ email: 'x', role: 'SUPER_ADMIN' })],
   ])('ignores and clears %s in storage', async (_case, stored) => {
     sessionStorage.setItem(DEV_SESSION_KEY, stored);
@@ -56,7 +65,7 @@ describe('dev auth adapter (demo accounts)', () => {
 
   it('forgets the session on sign-out', async () => {
     const adapter = createDevAuthAdapter(sessionStorage);
-    await adapter.signIn({ email: 'admin@bookz.test', password: 'x' });
+    await adapter.signIn({ email: 'admin@interbooks.test', password: 'x' });
 
     await adapter.signOut();
 
@@ -67,7 +76,7 @@ describe('dev auth adapter (demo accounts)', () => {
     const adapter = createDevAuthAdapter(null);
 
     await expect(
-      adapter.signIn({ email: 'admin@bookz.test', password: 'x' }),
+      adapter.signIn({ email: 'admin@interbooks.test', password: 'x' }),
     ).resolves.toMatchObject({ role: 'SUPER_ADMIN' });
     await expect(adapter.restore()).resolves.toBeNull();
   });

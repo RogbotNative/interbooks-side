@@ -116,7 +116,7 @@ pnpm dev
 
 - If **Windows Firewall** asks about Node.js, tick **Private networks** and click **Allow**.
 - http://localhost:3000/v1/health shows `{"status":"ok", …}` (the API).
-- http://localhost:5173 shows "Bookz Admin" and "API: ok" (the admin app).
+- http://localhost:5173 shows "InterBooks Café Admin" and "API: ok" (the admin app).
 - **Mobile app:** find the **QR code** in the terminal output from `mobile`. If the terminal shows a list of tasks, use the arrow keys to select the `mobile` one. On Android, scan it inside Expo Go; on iPhone, scan it with the Camera app. If you can't find it, stop with **Ctrl + C** and run `pnpm dev --filter mobile` on its own.
 - To stop everything: click in the terminal and press **Ctrl + C**.
 

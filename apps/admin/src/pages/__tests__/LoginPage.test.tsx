@@ -8,11 +8,12 @@ afterEach(() => {
 });
 
 describe('LoginPage', () => {
-  it('titles the browser tab', async () => {
+  it('shows the app name and titles the browser tab', async () => {
     renderAdmin({ path: '/login' });
 
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
-    expect(document.title).toBe('Sign in · Bookz Admin');
+    expect(screen.getByText('InterBooks Café')).toBeInTheDocument();
+    expect(document.title).toBe('Sign in · InterBooks Café Admin');
   });
 
   it('asks for both fields and sends nothing when they are empty', async () => {
@@ -30,7 +31,7 @@ describe('LoginPage', () => {
   it('rejects an email address without an @ before sending', async () => {
     const { adapter } = renderAdmin({ path: '/login' });
 
-    await signInWith('asha.bookz.test');
+    await signInWith('asha.interbooks.test');
 
     expect(await screen.findByText('Enter a valid email address.')).toBeInTheDocument();
     expect(adapter.signIn).not.toHaveBeenCalled();
@@ -39,7 +40,7 @@ describe('LoginPage', () => {
   it('says so when the email or password is wrong, and stays on the login page', async () => {
     const { pathname } = renderAdmin({ path: '/login' });
 
-    await signInWith('nobody@bookz.test');
+    await signInWith('nobody@interbooks.test');
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Wrong email or password.');
     expect(pathname()).toBe('/login');
@@ -78,8 +79,8 @@ describe('LoginPage', () => {
     renderAdmin({ path: '/login' });
 
     expect(await screen.findByRole('heading', { name: 'Demo mode' })).toBeInTheDocument();
-    expect(screen.getByText('admin@bookz.test (Super Admin)')).toBeInTheDocument();
-    expect(screen.getByText('staff@bookz.test (Staff)')).toBeInTheDocument();
+    expect(screen.getByText('admin@interbooks.test (Super Admin)')).toBeInTheDocument();
+    expect(screen.getByText('staff@interbooks.test (Staff)')).toBeInTheDocument();
   });
 
   it('never lists the demo accounts outside dev', async () => {
