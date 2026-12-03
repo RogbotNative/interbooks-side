@@ -11,8 +11,6 @@ const previewTables: [path: string, caption: string][] = [
   ['inventory', 'Titles'],
   ['subscribers', 'Subscribers'],
   ['plans', 'Plans'],
-  ['batches', 'Bucket lists'],
-  ['batches', 'Batches'],
   ['replenishment', 'Replenishment requests'],
   ['inspection', 'Returned batches waiting for inspection'],
   ['deliveries', 'Delivery tasks'],
