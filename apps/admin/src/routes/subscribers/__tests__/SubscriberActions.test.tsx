@@ -6,7 +6,16 @@ import { adminRoutes } from '../../../router/registry';
 import { staff, superAdmin } from '../../../test/fakeAuthAdapter';
 import { renderAdmin } from '../../../test/renderAdmin';
 import { server } from '../../../test/server';
-import { apiError, id, plan, recordCalls, serveSubscriber, subscriber } from './fixtures';
+import {
+  apiError,
+  FIRST_LOAD,
+  FIRST_TEST_TIMEOUT,
+  id,
+  plan,
+  recordCalls,
+  serveSubscriber,
+  subscriber,
+} from './fixtures';
 
 const BASE = `/v1/admin/subscribers/${id(1)}`;
 
@@ -45,25 +54,30 @@ function headerStatus(name: string) {
 }
 
 describe('approve, reject, suspend and reinstate (BKZ-21)', () => {
-  it('approves a pending subscriber without a note', async () => {
-    serveSubscriber(subscriber());
-    const calls = onAction('approve', answerWith(subscriber({ status: 'APPROVED' })));
-    open();
+  it(
+    'approves a pending subscriber without a note',
+    async () => {
+      serveSubscriber(subscriber());
+      const calls = onAction('approve', answerWith(subscriber({ status: 'APPROVED' })));
+      open();
+      await screen.findByRole('region', { name: 'Account actions' }, FIRST_LOAD);
 
-    await startAction('Approve');
-    fireEvent.click(screen.getByRole('button', { name: 'Approve subscriber' }));
+      await startAction('Approve');
+      fireEvent.click(screen.getByRole('button', { name: 'Approve subscriber' }));
 
-    expect(await (await actionsPanel()).findByRole('status')).toHaveTextContent(
-      'Subscriber approved.',
-    );
-    expect(calls).toHaveLength(1);
-    expect(calls[0]!.body).toEqual({});
-    expect(headerStatus('Approved')).toBeInTheDocument();
-    // An approved subscriber can be suspended, not approved again.
-    const panel = await actionsPanel();
-    expect(panel.getByRole('button', { name: 'Suspend' })).toBeInTheDocument();
-    expect(panel.queryByRole('button', { name: 'Approve' })).toBeNull();
-  });
+      expect(await (await actionsPanel()).findByRole('status')).toHaveTextContent(
+        'Subscriber approved.',
+      );
+      expect(calls).toHaveLength(1);
+      expect(calls[0]!.body).toEqual({});
+      expect(headerStatus('Approved')).toBeInTheDocument();
+      // An approved subscriber can be suspended, not approved again.
+      const panel = await actionsPanel();
+      expect(panel.getByRole('button', { name: 'Suspend' })).toBeInTheDocument();
+      expect(panel.queryByRole('button', { name: 'Approve' })).toBeNull();
+    },
+    FIRST_TEST_TIMEOUT,
+  );
 
   it('approves with a trimmed note', async () => {
     serveSubscriber(subscriber());

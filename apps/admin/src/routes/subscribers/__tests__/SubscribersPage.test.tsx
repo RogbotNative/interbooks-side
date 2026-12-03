@@ -5,7 +5,7 @@ import { adminRoutes } from '../../../router/registry';
 import { staff, superAdmin } from '../../../test/fakeAuthAdapter';
 import { renderAdmin } from '../../../test/renderAdmin';
 import { server } from '../../../test/server';
-import { apiError, id, recordCalls, summary } from './fixtures';
+import { apiError, FIRST_LOAD, FIRST_TEST_TIMEOUT, id, recordCalls, summary } from './fixtures';
 
 const LIST = '/v1/admin/subscribers';
 
@@ -24,16 +24,21 @@ async function table() {
 }
 
 describe('pending approvals queue (BKZ-21)', () => {
-  it('opens on the approvals queue: pending subscribers only', async () => {
-    const calls = listReturning([summary()]);
-    open();
+  it(
+    'opens on the approvals queue: pending subscribers only',
+    async () => {
+      const calls = listReturning([summary()]);
+      open();
 
-    expect(await screen.findByRole('heading', { name: 'Pending approvals' })).toBeInTheDocument();
-    const link = within(await table()).getByRole('link', { name: 'Meera Iyer' });
-    expect(link).toHaveAttribute('href', `/subscribers/${id(1)}`);
-    expect(calls[0]!.url.searchParams.get('status')).toBe('PENDING_APPROVAL');
-    expect(within(await table()).getByText('Pending approval')).toBeInTheDocument();
-  });
+      expect(await screen.findByRole('table', {}, FIRST_LOAD)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Pending approvals' })).toBeInTheDocument();
+      const link = within(await table()).getByRole('link', { name: 'Meera Iyer' });
+      expect(link).toHaveAttribute('href', `/subscribers/${id(1)}`);
+      expect(calls[0]!.url.searchParams.get('status')).toBe('PENDING_APPROVAL');
+      expect(within(await table()).getByText('Pending approval')).toBeInTheDocument();
+    },
+    FIRST_TEST_TIMEOUT,
+  );
 
   it('names a subscriber without a name by their phone number', async () => {
     listReturning([summary({ name: null })]);

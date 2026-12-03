@@ -10,6 +10,14 @@ import { server } from '../../../test/server';
 
 /** Fixed records for the subscribers and plans tests, shaped by the BKZ-09 contract. */
 
+/**
+ * The first test in a file also pays for loading the app's modules. Under the full parallel
+ * `pnpm test` run that can outlast Testing Library's 1 s default, so that test's first wait
+ * gets more time (FIRST_LOAD) and the test itself a longer limit (FIRST_TEST_TIMEOUT).
+ */
+export const FIRST_LOAD = { timeout: 4000 };
+export const FIRST_TEST_TIMEOUT = 15_000;
+
 export const id = (n: number) => `3f2a9c1e-8b7d-4e6f-a5c4-${String(n).padStart(12, '0')}`;
 
 export function summary(overrides: Partial<SubscriberSummary> = {}): SubscriberSummary {

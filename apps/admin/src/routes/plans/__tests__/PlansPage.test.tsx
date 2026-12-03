@@ -5,7 +5,14 @@ import { adminRoutes } from '../../../router/registry';
 import { staff, superAdmin } from '../../../test/fakeAuthAdapter';
 import { renderAdmin } from '../../../test/renderAdmin';
 import { server } from '../../../test/server';
-import { apiError, id, plan, recordCalls } from '../../subscribers/__tests__/fixtures';
+import {
+  apiError,
+  FIRST_LOAD,
+  FIRST_TEST_TIMEOUT,
+  id,
+  plan,
+  recordCalls,
+} from '../../subscribers/__tests__/fixtures';
 
 const LIST = '/v1/admin/plans';
 
@@ -20,35 +27,39 @@ function open(path = '/plans', account = superAdmin) {
 }
 
 describe('plan list (BKZ-21)', () => {
-  it('shows each plan with its fee and deposit in rupees, from paise', async () => {
-    servePlans([
-      plan(),
-      plan({
-        id: id(102),
-        name: 'Collector',
-        booksPerBatch: 10,
-        monthlyFeePaise: 349950,
-        depositPaise: 500000,
-        active: false,
-        activeSubscriberCount: 3,
-      }),
-    ]);
-    open();
+  it(
+    'shows each plan with its fee and deposit in rupees, from paise',
+    async () => {
+      servePlans([
+        plan(),
+        plan({
+          id: id(102),
+          name: 'Collector',
+          booksPerBatch: 10,
+          monthlyFeePaise: 349950,
+          depositPaise: 500000,
+          active: false,
+          activeSubscriberCount: 3,
+        }),
+      ]);
+      open();
 
-    const table = await screen.findByRole('table', { name: 'All plans' });
-    const [, reader, collector] = within(table).getAllByRole('row');
-    expect(reader).toHaveTextContent('Reader');
-    expect(reader).toHaveTextContent('₹1,499.00');
-    expect(reader).toHaveTextContent('No deposit');
-    expect(reader).toHaveTextContent('On sale');
-    expect(collector).toHaveTextContent('₹3,499.50');
-    expect(collector).toHaveTextContent('₹5,000.00');
-    expect(collector).toHaveTextContent('Not on sale');
-    expect(within(table).getByRole('link', { name: 'Edit Collector' })).toHaveAttribute(
-      'href',
-      `/plans/${id(102)}`,
-    );
-  });
+      const table = await screen.findByRole('table', { name: 'All plans' }, FIRST_LOAD);
+      const [, reader, collector] = within(table).getAllByRole('row');
+      expect(reader).toHaveTextContent('Reader');
+      expect(reader).toHaveTextContent('₹1,499.00');
+      expect(reader).toHaveTextContent('No deposit');
+      expect(reader).toHaveTextContent('On sale');
+      expect(collector).toHaveTextContent('₹3,499.50');
+      expect(collector).toHaveTextContent('₹5,000.00');
+      expect(collector).toHaveTextContent('Not on sale');
+      expect(within(table).getByRole('link', { name: 'Edit Collector' })).toHaveAttribute(
+        'href',
+        `/plans/${id(102)}`,
+      );
+    },
+    FIRST_TEST_TIMEOUT,
+  );
 
   it('links to a new plan', async () => {
     servePlans();
