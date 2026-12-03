@@ -6,6 +6,7 @@ import type {
   SubscriberSummary,
 } from '@bookz/api-client';
 import { http, HttpResponse } from 'msw';
+import { server } from '../../../test/server';
 
 /** Fixed records for the subscribers and plans tests, shaped by the BKZ-09 contract. */
 
@@ -136,4 +137,32 @@ export function recordCalls(
     return reply(body, url);
   });
   return { calls, handler };
+}
+
+/**
+ * Serves one subscriber with its bucket list, batches and (for the assign-plan form) the plan
+ * list. Returns the calls to the batch list and to the plan list.
+ */
+export function serveSubscriber(
+  record: Subscriber,
+  {
+    list = bucketList(),
+    batches = [batch()],
+    plans = [plan(), plan({ id: id(102), name: 'Collector', booksPerBatch: 10, active: false })],
+  }: { list?: BucketList; batches?: BatchSummary[]; plans?: Plan[] } = {},
+) {
+  const batchCalls = recordCalls('get', '/v1/admin/batches', () =>
+    HttpResponse.json({ items: batches, nextCursor: null }),
+  );
+  const planCalls = recordCalls('get', '/v1/admin/plans', () =>
+    HttpResponse.json({ items: plans }),
+  );
+  server.use(
+    recordCalls('get', `/v1/admin/subscribers/${record.id}`, () => HttpResponse.json(record))
+      .handler,
+    recordCalls('get', `/v1/admin/bucket-lists/${list.id}`, () => HttpResponse.json(list)).handler,
+    batchCalls.handler,
+    planCalls.handler,
+  );
+  return { batchCalls: batchCalls.calls, planCalls: planCalls.calls };
 }

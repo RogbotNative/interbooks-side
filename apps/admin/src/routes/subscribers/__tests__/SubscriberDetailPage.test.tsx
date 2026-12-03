@@ -1,4 +1,3 @@
-import type { BatchSummary, BucketList, Subscriber } from '@bookz/api-client';
 import { fireEvent, screen, within } from '@testing-library/react';
 import { HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
@@ -6,29 +5,17 @@ import { adminRoutes } from '../../../router/registry';
 import { staff, superAdmin } from '../../../test/fakeAuthAdapter';
 import { renderAdmin } from '../../../test/renderAdmin';
 import { server } from '../../../test/server';
-import { apiError, batch, bucketList, id, recordCalls, subscriber, summary } from './fixtures';
+import {
+  apiError,
+  bucketList,
+  id,
+  recordCalls,
+  serveSubscriber,
+  subscriber,
+  summary,
+} from './fixtures';
 
 const DETAIL = `/v1/admin/subscribers/${id(1)}`;
-
-/** Serves one subscriber with its bucket list and batches; returns the batch-list calls. */
-export function serveSubscriber(
-  record: Subscriber,
-  {
-    list = bucketList(),
-    batches = [batch()],
-  }: { list?: BucketList; batches?: BatchSummary[] } = {},
-) {
-  const batchCalls = recordCalls('get', '/v1/admin/batches', () =>
-    HttpResponse.json({ items: batches, nextCursor: null }),
-  );
-  server.use(
-    recordCalls('get', `/v1/admin/subscribers/${record.id}`, () => HttpResponse.json(record))
-      .handler,
-    recordCalls('get', `/v1/admin/bucket-lists/${list.id}`, () => HttpResponse.json(list)).handler,
-    batchCalls.handler,
-  );
-  return batchCalls.calls;
-}
 
 function open(account = superAdmin, path = `/subscribers/${id(1)}`) {
   return renderAdmin({ sections: adminRoutes, restored: account, path });
@@ -40,7 +27,7 @@ async function panel(name: string) {
 
 describe('subscriber detail (BKZ-21)', () => {
   it('shows the profile, address, plan, subscription, bucket list and batches', async () => {
-    const batchCalls = serveSubscriber(
+    const { batchCalls } = serveSubscriber(
       subscriber({
         status: 'APPROVED',
         approvedAt: '2026-12-02T05:30:00.000Z',
