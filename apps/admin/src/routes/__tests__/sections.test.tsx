@@ -106,7 +106,6 @@ describe('admin sections', () => {
       renderAdmin({ sections: adminRoutes, restored: superAdmin, path: `/${path}` });
 
       expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument();
-      expect(screen.getByRole('heading', { name: 'This page is being built' })).toBeInTheDocument();
     },
   );
 

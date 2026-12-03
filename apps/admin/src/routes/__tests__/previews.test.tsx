@@ -9,7 +9,6 @@ import { server } from '../../test/server';
 /** BKZ-56: each section with a preview, and the table it shows from the demo mocks. */
 const previewTables: [path: string, caption: string][] = [
   ['inventory', 'Titles'],
-  ['subscribers', 'Subscribers'],
   ['plans', 'Plans'],
   ['batches', 'Bucket lists'],
   ['batches', 'Batches'],
@@ -92,35 +91,35 @@ describe('section previews (BKZ-56)', () => {
   });
 
   it('says it is loading, then shows the data', async () => {
-    renderAdmin({ sections: adminRoutes, restored: staff, path: '/subscribers' });
+    renderAdmin({ sections: adminRoutes, restored: staff, path: '/audit' });
 
-    expect(await screen.findByText('Loading subscribers…')).toBeInTheDocument();
-    expect(await screen.findByRole('table', { name: /Subscribers/ })).toBeInTheDocument();
+    expect(await screen.findByText('Loading audit entries…')).toBeInTheDocument();
+    expect(await screen.findByRole('table', { name: /Audit log/ })).toBeInTheDocument();
   });
 
   // A 4xx answer, because the admin retries 5xx and network errors three times first.
   it('says so when the data could not load', async () => {
     server.use(
-      http.get('*/v1/admin/subscribers', () =>
+      http.get('*/v1/admin/audit-log', () =>
         HttpResponse.json(
           { code: 'NOT_FOUND', message: 'Not found', requestId: 'r-1' },
           { status: 404 },
         ),
       ),
     );
-    renderAdmin({ sections: adminRoutes, restored: staff, path: '/subscribers' });
+    renderAdmin({ sections: adminRoutes, restored: staff, path: '/audit' });
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Couldn’t load subscribers');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Couldn’t load audit entries');
     expect(screen.queryByRole('table')).toBeNull();
   });
 
   it('says so when there is nothing to show', async () => {
     server.use(
-      http.get('*/v1/admin/subscribers', () => HttpResponse.json({ items: [], nextCursor: null })),
+      http.get('*/v1/admin/audit-log', () => HttpResponse.json({ items: [], nextCursor: null })),
     );
-    renderAdmin({ sections: adminRoutes, restored: staff, path: '/subscribers' });
+    renderAdmin({ sections: adminRoutes, restored: staff, path: '/audit' });
 
-    expect(await screen.findByText('No subscribers yet.')).toBeInTheDocument();
+    expect(await screen.findByText('No audit entries yet.')).toBeInTheDocument();
     expect(screen.queryByRole('table')).toBeNull();
   });
 });
