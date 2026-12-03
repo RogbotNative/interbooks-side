@@ -1,4 +1,4 @@
-import { useAssignPlan, useListPlans, type Subscriber } from '@bookz/api-client';
+import { useAssignPlan, useListPlans, type Plan, type Subscriber } from '@bookz/api-client';
 import { AssignPlanSchema } from '@bookz/schemas';
 import { Button } from '@bookz/ui';
 import { useRef, useState, type FormEvent } from 'react';
@@ -48,13 +48,7 @@ export function AssignPlanForm({ subscriber }: { subscriber: Subscriber }) {
   );
 }
 
-function PlanChoice({
-  subscriber,
-  plans,
-}: {
-  subscriber: Subscriber;
-  plans: { id: string; name: string; booksPerBatch: number; monthlyFeePaise: number }[];
-}) {
+function PlanChoice({ subscriber, plans }: { subscriber: Subscriber; plans: Plan[] }) {
   const assignedId = subscriber.assignedPlan?.id ?? '';
   const [choice, setChoice] = useState(
     plans.some((plan) => plan.id === assignedId) ? assignedId : '',

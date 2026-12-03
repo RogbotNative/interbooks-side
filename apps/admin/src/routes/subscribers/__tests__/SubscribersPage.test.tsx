@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from '@testing-library/react';
+import { act, fireEvent, screen, within } from '@testing-library/react';
 import { HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 import { adminRoutes } from '../../../router/registry';
@@ -88,6 +88,17 @@ describe('pending approvals queue (BKZ-21)', () => {
     await screen.findByRole('table');
     expect(router.state.location.search).toBe('?q=Meera');
     expect(calls.at(-1)!.url.searchParams.get('q')).toBe('Meera');
+  });
+
+  it('puts the earlier search text back when the browser goes back', async () => {
+    listReturning();
+    const { router } = open('/subscribers?q=Meera');
+    const box = await screen.findByLabelText('Search by name, phone or email');
+    expect(box).toHaveValue('Meera');
+
+    await act(() => router.navigate('/subscribers'));
+
+    expect(screen.getByLabelText('Search by name, phone or email')).toHaveValue('');
   });
 
   it('pages forward and back with the API’s cursor', async () => {

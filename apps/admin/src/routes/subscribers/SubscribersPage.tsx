@@ -42,7 +42,9 @@ export function SubscribersPage() {
   const location = useLocation();
   const status = parseStatusFilter(params.get('status'));
   const q = (params.get('q') ?? '').trim().slice(0, SEARCH_MAX);
-  const [search, setSearch] = useState(q);
+  // The box follows the URL: Back and Forward put the earlier search text back.
+  const [search, setSearch] = useState({ for: q, text: q });
+  const searchText = search.for === q ? search.text : q;
   const pages = useCursorPages(`${status}|${q}`);
   const canDecide = useCan(['SUPER_ADMIN']);
 
@@ -63,7 +65,7 @@ export function SubscribersPage() {
 
   function onSearch(event: FormEvent) {
     event.preventDefault();
-    update({ q: search });
+    update({ q: searchText });
   }
 
   const isQueue = status === 'PENDING_APPROVAL';
@@ -97,8 +99,8 @@ export function SubscribersPage() {
             <TextField
               label="Search by name, phone or email"
               type="search"
-              value={search}
-              onChange={(value) => setSearch(value.slice(0, SEARCH_MAX))}
+              value={searchText}
+              onChange={(value) => setSearch({ for: q, text: value.slice(0, SEARCH_MAX) })}
             />
           </div>
           <Button label="Search" variant="secondary" type="submit" />
