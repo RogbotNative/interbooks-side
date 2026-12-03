@@ -1,4 +1,5 @@
 import { Inject, Logger, Module, type OnModuleInit } from '@nestjs/common';
+import { APP_FILTER } from '@nestjs/core';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { ENV } from '../../config/config.module';
 import type { Env } from '../../config/env';
@@ -16,6 +17,7 @@ import { OtpService } from './otp.service';
 import { PasswordAuthService } from './password-auth.service';
 import { PasswordResetService } from './password-reset.service';
 import { SessionService } from './session.service';
+import { UnparseableBodyFilter } from './unparseable-body.filter';
 
 /**
  * Sign-in, sessions and password reset (BKZ-10). Exports what BKZ-11's global guard needs to read
@@ -28,6 +30,8 @@ import { SessionService } from './session.service';
   providers: [
     { provide: Clock, useClass: SystemClock },
     { provide: AuthKeys, useFactory: (env: Env) => AuthKeys.fromEnv(env), inject: [ENV] },
+    // Global: a body that isn't JSON fails before any route, and its 400 would quote the body.
+    { provide: APP_FILTER, useClass: UnparseableBodyFilter },
     // DECISION-13 is pending: these send nothing. Swap in the real providers here.
     { provide: SmsSender, useClass: DevSmsSender },
     { provide: EmailSender, useClass: DevEmailSender },
