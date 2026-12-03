@@ -22,6 +22,8 @@ export interface FieldWords {
   items?: string;
   /** For lists of typed values: "Author" gives "Author 2: …". */
   item?: string;
+  /** How a too-long list is put: "Choose" for ticked boxes, "Use" (the default) otherwise. */
+  verb?: string;
 }
 
 /** One message for one issue, in the words of its field. */
@@ -41,7 +43,9 @@ export function issueMessage(issue: SchemaIssue, words: FieldWords): string {
       return `Use ${min} or more.`;
     case 'too_big':
       if (issue.origin === 'string') return `Use ${max} characters or fewer.`;
-      if (issue.origin === 'array') return `Choose at most ${max} ${words.items ?? 'items'}.`;
+      if (issue.origin === 'array') {
+        return `${words.verb ?? 'Use'} at most ${max} ${words.items ?? 'items'}.`;
+      }
       return `Use ${max} or less.`;
     case 'invalid_type':
       if (issue.expected === 'int' || issue.expected === 'number') return 'Use a whole number.';

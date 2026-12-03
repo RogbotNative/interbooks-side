@@ -7,7 +7,7 @@ const words = {
   authors: { what: 'an author', items: 'authors', item: 'Author' },
   isbn13: { what: 'the ISBN' },
   publishedYear: { what: 'the year' },
-  categoryIds: { what: 'categories', items: 'categories' },
+  categoryIds: { what: 'categories', items: 'categories', verb: 'Choose' },
 };
 
 function issuesOf(input: unknown): SchemaIssue[] {

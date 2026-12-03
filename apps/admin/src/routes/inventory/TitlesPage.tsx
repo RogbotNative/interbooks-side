@@ -7,9 +7,12 @@ import {
 import { ListTitlesQuerySchema, type TitleSummary } from '@bookz/schemas';
 import { Button } from '@bookz/ui';
 import { keepPreviousData } from '@tanstack/react-query';
+import { Link, useLocation } from 'react-router';
 import { formatDate, PreviewTable } from '../../components/preview';
 import { InventoryNav } from './InventoryNav';
 import { titleStatuses, titleStatusLabels } from './labels';
+import type { InventoryNavState } from './navState';
+import { primaryLinkClass, textLinkClass } from './ui/classes';
 import { Pager } from './ui/Pager';
 import { QueryState } from './ui/QueryState';
 import { SearchForm } from './ui/SearchForm';
@@ -39,6 +42,8 @@ export function TitlesPage() {
   );
   const categories = useListCategories();
   const tags = useListTags();
+  // Links carry the list's search and filters, so "Back to titles" returns to this view.
+  const linkState: InventoryNavState = { listSearch: useLocation().search, added: false };
 
   return (
     <div>
@@ -53,6 +58,9 @@ export function TitlesPage() {
           onSearch={(q) => filters.set({ q })}
           check={titleSearchProblem}
         />
+        <Link to="/inventory/titles/new" state={linkState} className={primaryLinkClass}>
+          Add a title
+        </Link>
       </div>
 
       <div className="mt-4 grid grid-cols-2 items-end gap-4 lg:grid-cols-4">
@@ -115,7 +123,7 @@ export function TitlesPage() {
         >
           {(page) => (
             <>
-              <TitlesTable titles={page.items} />
+              <TitlesTable titles={page.items} linkState={linkState} />
               <Pager
                 label="Titles"
                 page={pages.page}
@@ -132,7 +140,13 @@ export function TitlesPage() {
   );
 }
 
-function TitlesTable({ titles }: { titles: readonly TitleSummary[] }) {
+function TitlesTable({
+  titles,
+  linkState,
+}: {
+  titles: readonly TitleSummary[];
+  linkState: InventoryNavState;
+}) {
   return (
     <PreviewTable
       caption="Titles"
@@ -153,7 +167,14 @@ function TitlesTable({ titles }: { titles: readonly TitleSummary[] }) {
               <span aria-hidden="true" className="block h-14 w-10 rounded-cover bg-sand-soft" />
             ),
         },
-        { header: 'Title', cell: (title) => <span className="font-semibold">{title.name}</span> },
+        {
+          header: 'Title',
+          cell: (title) => (
+            <Link to={`/inventory/titles/${title.id}`} state={linkState} className={textLinkClass}>
+              {title.name}
+            </Link>
+          ),
+        },
         { header: 'Authors', cell: (title) => title.authors.join(', ') },
         { header: 'Publisher', cell: (title) => title.publisher },
         {
