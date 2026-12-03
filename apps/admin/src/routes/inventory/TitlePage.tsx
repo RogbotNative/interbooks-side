@@ -1,7 +1,9 @@
 import { useGetTitle, useUpdateTitle } from '@bookz/api-client';
 import type { CopyCounts, Title } from '@bookz/schemas';
 import { Link, useLocation, useParams } from 'react-router';
+import { AddCopiesForm } from './AddCopiesForm';
 import { BackToTitles } from './BackToTitles';
+import { CopiesTable } from './CopiesTable';
 import { useRefreshCatalogue } from './invalidate';
 import { InventoryNav } from './InventoryNav';
 import { readNavState } from './navState';
@@ -75,6 +77,23 @@ function TitleDetail({ title, added }: { title: Title; added: boolean }) {
           submitLabel="Save changes"
           savedText="Changes saved."
           images={title.images}
+        />
+      </section>
+
+      <section aria-labelledby="title-copies-heading" className="flex flex-col gap-4">
+        <h2 id="title-copies-heading" className={sectionHeadingClass}>
+          Copies
+        </h2>
+        {title.status === 'ACTIVE' ? (
+          <AddCopiesForm titleId={title.id} />
+        ) : (
+          <p className="text-body text-muted">Restore the title to add copies.</p>
+        )}
+        <CopiesTable
+          params={{ titleId: title.id }}
+          caption={`Copies of ${title.name}`}
+          showTitle={false}
+          empty="No copies yet."
         />
       </section>
     </div>

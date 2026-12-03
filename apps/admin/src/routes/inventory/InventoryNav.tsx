@@ -13,6 +13,11 @@ const links: InventoryLink[] = [
     label: 'Titles',
     isCurrent: (pathname) => pathname === '/inventory' || pathname.startsWith('/inventory/titles'),
   },
+  {
+    to: '/inventory/copies',
+    label: 'Copies',
+    isCurrent: (pathname) => pathname === '/inventory/copies',
+  },
 ];
 
 /** Tabs across the top of every inventory page; the current one is marked for screen readers. */
