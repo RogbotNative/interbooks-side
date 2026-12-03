@@ -13,8 +13,8 @@ export interface PagerProps {
   onPrevious: () => void;
   onNext: () => void;
   /**
-   * A page is still loading: presses are ignored so a second Next can't skip ahead. The buttons
-   * stay enabled, so keyboard focus stays on them.
+   * A page is still loading: Next ignores presses, so a second press can't push the same cursor
+   * twice and skip ahead. It stays enabled, so keyboard focus stays on it. Previous is always safe.
    */
   busy?: boolean;
 }
@@ -35,7 +35,7 @@ export function Pager({
         label="Previous page"
         variant="secondary"
         disabled={!hasPrevious}
-        onPress={() => !busy && onPrevious()}
+        onPress={onPrevious}
       />
       <p className="text-body-small text-muted" aria-live="polite">
         Page {page}

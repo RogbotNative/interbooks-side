@@ -134,6 +134,17 @@ describe('titles list', () => {
     expect(screen.queryByText('Page 3')).toBeNull();
   });
 
+  it('still goes back while the next page loads', async () => {
+    renderInventory();
+    await titlesTable();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    expect(screen.getByText('Page 2')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Previous page' }));
+
+    expect(await screen.findByText('Page 1')).toBeInTheDocument();
+  });
+
   it('starts again at page 1 when a filter changes', async () => {
     renderInventory();
     await titlesTable();
