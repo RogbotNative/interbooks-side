@@ -2,13 +2,15 @@
 
 | Field | Value |
 |---|---|
-| Owner | **Jaishree** |
-| Reviewer | Mohith |
+| Owner | **Collaborator** |
+| Reviewer | Agent review (/review-pr) + Mohith; next-day re-read for payments, allocation and auth |
 | Week | 2 |
 | Estimate | 2–3 days (pre-agent sizing) |
 | Waits for | 09 contract, 17 |
 | Branch | `feat/bkz-18-onboarding` |
-| Labels | `owner:jaishree`, `area:mobile` |
+| Labels | `owner:collaborator`, `area:mobile` |
+
+> **Owner from 2026-12-03: the collaborator** (project handover; see `AGENTS.md` §10–§11). Any "For Jaishree" section below is kept as a step-by-step guide.
 
 ## Read first
 - docs/PRODUCT.md §5

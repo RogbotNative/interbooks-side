@@ -2,13 +2,15 @@
 
 | Field | Value |
 |---|---|
-| Owner | **Jaishree** |
-| Reviewer | Mohith |
+| Owner | **Collaborator** |
+| Reviewer | Agent review (/review-pr) + Mohith; next-day re-read for payments, allocation and auth |
 | Week | 1 |
 | Estimate | 2.5–3 days (pre-agent sizing) |
 | Waits for | 04, 49 |
 | Branch | `feat/bkz-06-ui-kit` |
-| Labels | `owner:jaishree`, `area:ui` |
+| Labels | `owner:collaborator`, `area:ui` |
+
+> **Owner from 2026-12-03: the collaborator** (project handover; see `AGENTS.md` §10–§11). Any "For Jaishree" section below is kept as a step-by-step guide.
 
 ## Read first
 - docs/PRODUCT.md §6 (the "Designer's cut" look, DECISION-16)

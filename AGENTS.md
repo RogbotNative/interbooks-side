@@ -21,16 +21,17 @@ Launch scope: India only, INR only, English only, one warehouse, fewer than 3,00
 
 Full product rules: `docs/PRODUCT.md`. Architecture and conventions: `docs/ARCHITECTURE.md`. Open and closed decisions: `docs/DECISIONS.md`. Delivery plan: `docs/ROADMAP.md`. Work items: `docs/tasks/BKZ-xx.md`.
 
-**Delivery timeline: 6 weeks.** Speed matters, but never at the cost of the hard rules in section 5.
+**Where things stand and what to build next: sections 10–12 below.** The client pays against delivery milestones (§11). Speed matters, but never at the cost of the hard rules in section 5.
 
 ---
 
-## 2. The team and the 70 / 30 split
+## 2. The team
 
-| Person | Role | Share | GitHub |
+| Person | Role | Owns | GitHub |
 |---|---|---|---|
-| **Mohith** | Project lead, architect, owner of the repo and of every hard-to-undo area | about 80% (45 tasks; BKZ-15, 16, 21, 28, 35 and 38 reassigned from Jaishree on 2026-12-03) | Admin, the only ruleset bypass actor |
-| **Jaishree** | Developer intern; builds bounded screens, UI components, tests and docs on top of contracts and ready-made pieces Mohith has merged. Sets up from `docs/JAISHREE-GUIDE.md`; works from the step-by-step parts in her cards (with Claude Code once her access is ready) | about 20% (8 tasks) | Write access; every PR needs Mohith's approval |
+| **Mohith** | Project lead and architect. Decides with the client, records decisions, reviews and merges every PR | BKZ-01, 02, 07 and 08 (client decisions, GitHub setup, flows and design sign-off), plus the cards done or under way at the handover (§10) | `RogbotNative`: admin, the only one who merges |
+| **Collaborator** | Developer working with an AI agent. Builds the rest of the product (backend, admin, mobile, release) | **Every other open card** from 2026-12-03 (role file `docs/roles/COLLABORATOR.md`) | Write access; every PR needs Mohith's approval |
+| Jaishree | Developer intern until 2026-12-03, now inactive. Her cards moved to Mohith, then to the collaborator | — | — |
 
 Each task in `docs/tasks/` has exactly one **Owner**. An agent only implements tasks owned by the person it is working for.
 
@@ -41,12 +42,13 @@ Each task in `docs/tasks/` has exactly one **Owner**. An agent only implements t
 At the start of every session, determine whose agent you are:
 
 1. If `CLAUDE.local.md` exists in the repo root, it names the person. Trust it.
-2. Otherwise, ask: **"Am I working for Mohith or Jaishree today?"** Do not write code until you know.
+2. Otherwise, ask: **"Am I working for Mohith or the collaborator today?"** Do not write code until you know. Templates for `CLAUDE.local.md` are in `docs/setup/`.
 
 Then read the matching role file in full:
 
 - Mohith → `docs/roles/MOHITH.md`
-- Jaishree → `docs/roles/JAISHREE.md`
+- the collaborator → `docs/roles/COLLABORATOR.md`
+- (`docs/roles/JAISHREE.md` is kept for history only.)
 
 Your role file defines what you may edit, what you must never touch, and how your work gets reviewed. Role boundaries are also enforced by `.claude/settings.local.json` and by `.github/CODEOWNERS`. If you hit a permission denial, that is the boundary working: **do not look for a workaround.** Tell the human.
 
@@ -56,12 +58,12 @@ Your role file defines what you may edit, what you must never touch, and how you
 
 1. The human names a task, e.g. `BKZ-15`, or runs `/start-task BKZ-15`.
 2. Read `docs/tasks/BKZ-15.md`. Check that the **Owner** matches the person you work for. If it doesn't, stop and say so.
-3. Check the **Waits for** list. If a dependency is not merged on `main`, say so. For Jaishree's tasks, build against the merged contract in `packages/schemas` and the mocks in `packages/api-client/mocks`, never against an imagined API.
+3. Check the **Waits for** list. If a dependency is not merged on `main`, say so. Screens build against the merged contract in `packages/schemas` and the mocks in `packages/api-client/mocks`, never against an imagined API.
 4. Branch from fresh `main`: `git switch main && git pull --ff-only && git switch -c <branch from the card>`.
 5. **Plan first** (plan mode). List the files you will create or change, the tests you will add, and anything unclear. Wait for the human to approve.
 6. Implement in small steps. Commit after each coherent step, using Conventional Commits: `feat(catalogue): add title search endpoint`.
 7. Run `pnpm typecheck && pnpm lint && pnpm test` (plus `pnpm test:e2e` when the card asks). Fix failures before saying you are done.
-8. Run `/pr-ready`. It checks scope, fills in the PR template and opens the PR (draft for Jaishree until reviewed).
+8. Run `/pr-ready`. It checks scope, fills in the PR template and opens the PR.
 9. Never mark a task done yourself. Done means merged by Mohith.
 
 **Scope rule.** Change only what the task card describes. If you discover something else that needs fixing, write it down in the PR's "Follow-ups" section and leave it alone.
@@ -84,14 +86,14 @@ Your role file defines what you may edit, what you must never touch, and how you
     - the shared cloud **dev** project, ref `lboydcdifwywyhuntoqp` (Mumbai), through the `.env` file in the project root, which agents never read.
 
     On the dev project:
-    - Schema changes go only through Prisma migrations from Mohith's agent, never the Supabase dashboard (DECISION-14).
+    - Schema changes go only through Prisma migrations from the agent whose card adds them, never the Supabase dashboard (DECISION-14).
     - No destructive command (reset, drop, truncate, mass delete) without Mohith's OK in chat.
-    - Jaishree (and any AI helping her) only runs the API against it.
     - It's shared, so only one session changes the schema at a time.
     - CI and automated tests never use it.
+    - Access is by Supabase invitation (Mohith adds each developer to the project). Each developer copies the connection lines into their own root `.env`, which is never committed.
 
     If anything shows a database host or project ref other than these two, stop and tell the human. Apps never call Supabase directly; only the API does (DECISION-14).
-11. **Never edit `prisma/` migrations, `.github/workflows/`, signing keys or release config unless the task card explicitly says so** (and only for Mohith's agent).
+11. **Never edit `prisma/` migrations, `.github/workflows/`, signing keys or release config unless the task card explicitly says so** (Mohith's or the collaborator's agent only, on a card they own).
 12. **Unresolved business rule?** Do not invent one. Add `// TODO(DECISION-xx): <question>`, list it in the PR, and tell the human.
 13. **Tests are part of the task.** Every permission rule and validation rule gets a negative test: wrong role, bad input, out-of-range values.
 14. **Accessibility:** text contrast at least 4.5:1, scalable text, tap targets at least 44 pt.
@@ -104,27 +106,29 @@ Your role file defines what you may edit, what you must never touch, and how you
 bookz/
   AGENTS.md            this file (shared, committed)
   CLAUDE.md            imports AGENTS.md for Claude Code
-  CLAUDE.local.md      YOUR identity + role import (personal, gitignored)
+  CLAUDE.local.md      YOUR identity + role import (personal, gitignored; templates in docs/setup/)
+  .env                 local secrets (gitignored, never committed, never read by agents)
   apps/
-    api/               NestJS API — modules: auth, users, catalogue, plans,
-                       subscriptions, payments, bucket, batches, deliveries,
-                       notifications, ads, reports, audit, app-version
-    admin/             Admin web (React + Vite) — see DECISION-02
-    mobile/            Expo app — Customer + Delivery personas, Expo Router
+    api/               NestJS API: contracts for every module (*.contract.ts); auth is the
+                       first real module; reads the root .env (src/config/dotenv.ts)
+    admin/             Admin web (React + Vite + React Router 8): shell, guards, 15 sections in
+                       src/routes/<section>/route.tsx, mock mode (src/mocks)
+    mobile/            Expo app (Customer + Delivery personas): only the gallery screen so far
   packages/
-    schemas/           Zod schemas + inferred types (single source of truth)
-    api-client/        Typed client generated from OpenAPI + MSW mocks
-    ui/                Design system: tokens + base components in the "Designer's cut" look (DECISION-16)
+    schemas/           Zod schemas + inferred types for every module (single source of truth)
+    api-client/        Typed hooks generated from OpenAPI + MSW mocks (generated + stateful demo store)
+    ui/                Design system: tokens, Button, BRAND_NAME, in the "Designer's cut" look (DECISION-16)
     config/            Shared ESLint / TS / Prettier presets
-  prisma/              schema.prisma, migrations, seed  (Mohith only; arrives in BKZ-09)
-  supabase/            local Supabase stack config for `pnpm db:up`  (Mohith only)
+  prisma/              @bookz/db: schema.prisma (41 models), migrations, seed
+  supabase/            local Supabase stack config for `pnpm db:up`
   docs/
-    JAISHREE-GUIDE.md  Jaishree's setup guide: tools, accounts, first run, switching on Claude Code
     ONBOARDING.md      start here if you're new: reading order, repo map, one request end to end
     PRODUCT.md  ARCHITECTURE.md  DECISIONS.md  ROADMAP.md  WORKFLOW.md
-    roles/      MOHITH.md  JAISHREE.md
-    tasks/      BKZ-01.md … BKZ-53.md
+    roles/      MOHITH.md  COLLABORATOR.md  (JAISHREE.md: history only)
+    setup/      CLAUDE.local.md templates
+    tasks/      BKZ-01.md … BKZ-56.md, and README.md (the index with owners and dependencies)
     guides/     beginner-handbook.md (how to do a task step by step, and use an AI assistant safely)
+    JAISHREE-GUIDE.md  the former intern's setup guide (still a good first-run checklist)
   .claude/
     settings.json      shared agent permissions (committed)
     settings.local.json  personal restrictions (gitignored)
@@ -140,24 +144,140 @@ pnpm dev                # api + admin + mobile (Expo) in parallel
 pnpm dev --filter api   # one app only
 pnpm db:up              # local Supabase stack (supabase start; needs Docker)
 pnpm db:down            # stop the local Supabase stack
-pnpm db:seed            # seed data (Mohith maintains; a stub until BKZ-09)
+pnpm db:seed            # seed: 50 titles, 200 copies, a user for every role
+pnpm db:generate        # regenerate the Prisma client
 pnpm typecheck
 pnpm lint
 pnpm test               # unit + integration
 pnpm test:e2e           # Playwright (admin) / Maestro (mobile); no suites until BKZ-43
 pnpm format             # Prettier (CI runs pnpm format:check)
-pnpm gen:client         # regenerate api-client from OpenAPI (Mohith)
+pnpm gen:client         # regenerate api-client + mocks from the API's OpenAPI (never hand-edit generated files)
+pnpm --filter admin dev:mock   # admin on the contract's mocks, no API or database needed
 ```
+
+Demo sign-in for the admin in dev and mock mode: `admin@interbooks.test` (Super Admin) or `staff@interbooks.test` (Staff), any password. It's a dev-only stub that a production build leaves out; BKZ-10 adds real sign-in, and the admin's adapter swap is a follow-up.
 
 Requires Node 26 LTS (`.node-version`) and pnpm 11.28.12 (pinned in `package.json`): `npm install --global pnpm@11.28.12`, or `corepack enable` from an Administrator terminal.
 
 ## 8. Git and pull requests
 
 - Branch names: `feat/bkz-15-admin-inventory`, `fix/bkz-26-double-allocation`, `test/…`, `docs/…`, `chore/…`, `ci/…`. Use the exact branch name on the task card.
-- One task, one branch, one PR. Keep PRs to about one day of work or less. Exception: Jaishree's cards are split into parts, with one branch and one PR per part, named `<card branch>-p<number>` (for example `feat/bkz-15-admin-inventory-p1`).
-- Squash merge only. `main` is protected. Never push to `main` and never force-push.
+- One task, one branch, one PR. Keep PRs to about one day of work or less. A big card may be split into parts, with one branch and one PR per part, named `<card branch>-p<number>` (for example `feat/bkz-15-admin-inventory-p1`).
+- Squash merge only, by Mohith, after green CI. Never push to `main`, never force-push, never use GitHub auto-merge (the repo is on GitHub Free, so `main` is protected by process, not rulesets).
 - Every PR uses `.github/pull_request_template.md`, including the AI-assistance block.
+- CI runs on every push to a PR. Push once per PR when you're ready, not after every commit, to save Actions minutes.
 
 ## 9. When in doubt
 
 Stop and ask the human. A question costs minutes. A wrong assumption in payments, allocation or permissions costs days.
+
+---
+
+## 10. Where the project stands (handover, 3 December 2026)
+
+**Built and working (on `main`):**
+
+| Card | What exists |
+|---|---|
+| BKZ-04 | pnpm + Turborepo monorepo: NestJS API, React + Vite admin, Expo app, shared packages, CI (typecheck, lint, test, build, format) |
+| BKZ-49 | UI kit foundation: Designer's cut tokens (`packages/ui/theme.css`, `tokens.ts`), fonts, `Button` (web + native), galleries |
+| BKZ-09 | The whole contract:<br>• Zod schemas for every module (`packages/schemas/src`)<br>• route contracts (`apps/api/src/modules/*/*.contract.ts`)<br>• the OpenAPI document and generated hooks<br>• MSW mocks, including a stateful demo store with realistic Indian data<br>• Prisma schema (41 models), the first migration and the seed |
+| BKZ-14 | Admin shell:<br>• login with a dev-only stub behind `AuthAdapter`, and the session<br>• a sidebar by role, a header, guards, and the 403 and 404 pages<br>• 15 sections registered from `apps/admin/src/routes/<section>/route.tsx` |
+| BKZ-52, 54 | Admin mock mode (`pnpm --filter admin dev:mock`): every page runs on the mocks, answering as the signed-in role |
+| BKZ-55 | Renamed from Bookz to InterBooks Café (DECISION-17); `BRAND_NAME` in `@bookz/ui` |
+| BKZ-56 | Read-only data previews under each admin placeholder; each section's card deletes its `Preview.tsx` |
+| BKZ-53 | CI skips docs-only and draft runs |
+| — | The API reads the local `.env` from the project root, so git worktrees use the same file (DECISION-15) |
+
+**In progress at handover** (Mohith's agents; check `git log` for what landed): BKZ-10 (auth API), BKZ-15 (inventory screens), BKZ-21 (subscribers and plans screens), BKZ-27 (allocation and batch screens).
+
+**Not built yet:**
+- every other API module (the contracts exist, the implementations don't)
+- the other admin screens
+- the whole mobile app beyond its gallery
+- payments, staging and release
+
+**Getting started (the collaborator):**
+1. Clone the repo, run `pnpm install`, and create `CLAUDE.local.md` from `docs/setup/CLAUDE.local.collaborator.md`.
+2. Accept Mohith's Supabase invitation.
+   - Copy `apps/api/.env.example` to `.env` in the project root and fill in the dev project's connection lines yourself.
+   - Never commit them, and never paste them into chat.
+3. For a local database, run `pnpm db:up` (Docker), then the migration and `pnpm db:seed`.
+4. Run `pnpm typecheck && pnpm lint && pnpm test`, then `pnpm --filter admin dev:mock`, to see the admin.
+5. Take the next card in §11's order. Use `/start-task BKZ-xx` and plan mode first.
+
+**Open decisions and inputs that block work.** Don't guess; ask Mohith.
+- **Hosting:** the API goes on **Cloudflare**; the product (Containers, which run NestJS unchanged, or a Workers rewrite) is Mohith's call. The admin fits Cloudflare Pages. The database stays Supabase. Don't write deploy config until it's recorded as a DECISION.
+- **Pending decisions** in `docs/DECISIONS.md`: 05, 06, 07, 10, 11, 12, 13. Build to the default and keep it configurable.
+- **Client inputs:**
+  - Razorpay KYC and test keys (BKZ-22)
+  - the catalogue CSV with images (BKZ-13)
+  - the SMS provider and DLT registration, plus the email provider (DECISION-13)
+  - Apple and Google developer accounts (BKZ-41)
+  - privacy policy, terms and damage policy text
+  - a Cloudflare account
+- **Client change requests:** the client's sketches of 20 Nov 2026 raised change requests CR-01…CR-24. They're documented outside this repo and **pending the client's agreement: don't build them.**
+- **No task card yet** for four admin pages that already have placeholders: Payments view, Staff accounts, Settings, Audit log. Propose cards to Mohith first.
+- **The admin's real sign-in:** once BKZ-10 lands, swapping the dev stub in `apps/admin/src/lib/auth` for a real adapter needs its own card.
+
+---
+
+## 11. Roadmap to the payment milestones
+
+The client pays against these milestones. On the original plan week 3 ended about 4 Dec 2026 and week 5 about 18 Dec 2026. The M2 date has passed, and `docs/ROADMAP.md` §5–8 proposes a re-baseline. **New dates are Mohith's to agree with the client.** Build in this order regardless.
+
+| Milestone | Trigger | Status |
+|---|---|---|
+| M0 | SoW signature | Client side |
+| M1 | Design sign-off | The Designer's cut is adopted (DECISION-16). BKZ-07 (flows sign-off) and BKZ-08 (admin and Delivery screens) are with Mohith |
+| **M2** | **Admin and backend on staging** | **Next.** Contracts, the admin shell and mock mode are done. The API modules, the admin screens and staging remain |
+| M3 | Mobile apps in test builds | Not started beyond the UI kit |
+| M4 | Production go-live, then 30 days of hypercare | Not started |
+
+**M2: admin and backend on staging.** Critical path first. Each API card replaces its mocks with real endpoints that obey the contract.
+1. BKZ-10 auth (in progress).
+2. BKZ-11 role guards and audit log.
+3. BKZ-12 catalogue and inventory API, and BKZ-20 subscribers, plans and account deletion (these two in parallel).
+4. BKZ-24 bucket list API, then BKZ-26 batches API (allocation with row locks, replenishment, inspection).
+5. BKZ-29 delivery API, BKZ-34 notifications, BKZ-13 CSV import API, BKZ-40 app-version.
+6. BKZ-22 payments, sandbox only (needs Razorpay test keys). Then BKZ-37 dashboard counts and exports.
+7. **Admin screens**, built on mocks, so they can run alongside the API cards:
+   - BKZ-15, 21 and 27 (in progress)
+   - BKZ-28 replenishment and inspection, BKZ-30 deliveries, BKZ-38 dashboard and exports
+   - BKZ-50 image upload, then BKZ-16 CSV import
+   - BKZ-36 ad banner, and the admin part of BKZ-35 (announcements)
+   - the four uncarded pages (§10)
+   - the real admin sign-in
+8. BKZ-06 shared components: screens currently build missing inputs and badges locally with `TODO(BKZ-06)`; fold them into `packages/ui`.
+9. BKZ-05 staging: a Supabase staging project, the API on Cloudflare and the admin on Cloudflare Pages, once the hosting DECISION is made. **Agents never connect to staging (rule 10)**, so Mohith runs the deploy or changes the rule.
+
+**M3: mobile test builds.**
+- BKZ-17 mobile shell, with role routing and login and OTP screens.
+- Customer persona: BKZ-18 onboarding, BKZ-19 catalogue, BKZ-23 subscription and checkout, BKZ-25 bucket list, BKZ-33 My books, BKZ-39 account.
+- Delivery persona: BKZ-31 tasks, BKZ-32 proof, failure, pickup checklist and offline queue.
+- Inbox: BKZ-35 inbox UI and BKZ-51 polling hooks.
+- Release: BKZ-40 version check, then BKZ-41 release pipelines (EAS, signed APK, TestFlight; needs the client's accounts).
+
+**M4: production go-live and hypercare.**
+- BKZ-43 E2E tests and BKZ-44 security review, monitoring, backups, production and live payments.
+- BKZ-42 website download page.
+- BKZ-45 and 46 device testing and UAT fixes, and BKZ-47 admin user guide.
+- BKZ-48 deployment notes and handover.
+- Then 30 days of support.
+
+Owners and dependencies for every card are in `docs/tasks/README.md`.
+
+---
+
+## 12. Work history
+
+The PR numbers below are from the original private repository, `Bookz-Online`; this repo starts with its full history.
+
+| Date | What happened |
+|---|---|
+| 17 Nov 2026 | Agent kit, project docs and the 51 task cards; BKZ-04 monorepo scaffold and CI (#1) |
+| 18 Nov | Rule 10, so agents may use the cloud dev database (#2). Beginner handbook (#3). The Designer's cut adopted as DECISION-16 (#4). Intern setup guide (#5) |
+| 20 Nov | Client sketches turned into change requests CR-01…CR-24, pending the client (not in this repo) |
+| 30 Nov | BKZ-49 UI kit (#6), BKZ-14 admin shell (#8), BKZ-52 admin mock mode (#9), docs drift fix (#10), BKZ-53 CI minutes (#11) |
+| 30 Nov–1 Dec | BKZ-09 in two parts: contracts, client and mocks (#12); data model, migration, seed and mobile contracts (#14). Also BKZ-54 mock role (#13), BKZ-55 rename to InterBooks Café (#15) and BKZ-56 admin previews (#16) |
+| 3 Dec | Work integrated on a local `develop` branch (the start of this repo's `main`). The local `.env` moved to the project root. The admin and inbox screen cards moved from Jaishree to Mohith, then all open work to the collaborator. BKZ-10, 15, 21 and 27 under way |

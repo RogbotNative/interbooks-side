@@ -2,13 +2,15 @@
 
 | Field | Value |
 |---|---|
-| Owner | **Mohith** |
-| Reviewer | Agent review (/review-pr) + Mohith next-day re-read where noted |
+| Owner | **Collaborator** |
+| Reviewer | Agent review (/review-pr) + Mohith; next-day re-read for payments, allocation and auth |
 | Week | 6 |
 | Estimate | 0.5–1 days (pre-agent sizing) |
 | Waits for | 44 |
 | Branch | `docs/bkz-48-handover` |
-| Labels | `owner:mohith`, `area:docs` |
+| Labels | `owner:collaborator`, `area:docs` |
+
+> **Owner from 2026-12-03: the collaborator** (project handover; see `AGENTS.md` §10–§11). Any "For Jaishree" section below is kept as a step-by-step guide.
 
 ## Read first
 - docs/ARCHITECTURE.md
