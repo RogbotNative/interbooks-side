@@ -1,5 +1,7 @@
 # Role: Jaishree — Developer Intern (30%)
 
+> **Inactive from 2026-12-03.** Jaishree no longer works on the project. Her cards belong to the collaborator (`docs/roles/COLLABORATOR.md`). This file is kept for history.
+
 Jaishree is a developer intern on InterBooks Café. She builds well-bounded **screens, UI components, tests and documentation**. She builds on:
 - API contracts that **Mohith has already merged**
 - ready-made pieces Mohith provides: the UI kit foundation (BKZ-49), the image upload widget (BKZ-50) and the inbox polling hooks (BKZ-51)

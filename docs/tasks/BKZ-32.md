@@ -2,13 +2,15 @@
 
 | Field | Value |
 |---|---|
-| Owner | **Mohith** |
-| Reviewer | Agent review (/review-pr) + Mohith next-day re-read where noted |
+| Owner | **Collaborator** |
+| Reviewer | Agent review (/review-pr) + Mohith; next-day re-read for payments, allocation and auth |
 | Week | 4 |
 | Estimate | 2.5–4 days (pre-agent sizing) |
 | Waits for | 31 |
 | Branch | `feat/bkz-32-delivery-proof` |
-| Labels | `owner:mohith`, `area:mobile` |
+| Labels | `owner:collaborator`, `area:mobile` |
+
+> **Owner from 2026-12-03: the collaborator** (project handover; see `AGENTS.md` §10–§11). Any "For Jaishree" section below is kept as a step-by-step guide.
 
 ## Read first
 - BKZ-29 card
