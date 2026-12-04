@@ -9,6 +9,7 @@ export const ignores = {
   ignores: [
     '**/node_modules/**',
     '**/dist/**',
+    '**/dist-demo/**',
     '**/coverage/**',
     '**/.expo/**',
     '**/.turbo/**',

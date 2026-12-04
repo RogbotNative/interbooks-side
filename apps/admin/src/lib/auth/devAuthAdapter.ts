@@ -1,7 +1,8 @@
 /**
  * DEV ONLY: a stand-in for real sign-in until the auth API exists (BKZ-10).
  *
- * It never ships: createAuthAdapter() uses it only when import.meta.env.DEV is true, so a
+ * It never ships in a production build: createAuthAdapter() uses it only when import.meta.env.DEV
+ * or __DEMO_BUILD__ is true (the dev server, or the clearly labelled demo build), so a
  * production build leaves this file out. It checks nothing real and must never guard real data.
  *
  * TODO(CONTRACT): delete this file once BKZ-10 adds the real adapter.

@@ -22,8 +22,8 @@ export function Header({ title }: { title: string | null }) {
     <header className="flex min-h-18 items-center justify-between gap-6 border-b border-sand bg-surface px-8 py-3">
       <div className="flex items-center gap-3">
         <h1 className="font-serif text-heading text-ink">{title ?? ADMIN_TITLE}</h1>
-        {/* The inline DEV check lets a production build drop the badge entirely. */}
-        {import.meta.env.DEV && isMockMode() ? <MockDataBadge /> : null}
+        {/* The inline checks let a production build drop the badge entirely. */}
+        {(import.meta.env.DEV || __DEMO_BUILD__) && isMockMode() ? <MockDataBadge /> : null}
       </div>
 
       {user ? (

@@ -134,7 +134,7 @@ export function LoginPage() {
           <Button label="Sign in" type="submit" size="lg" fullWidth loading={submitting} />
         </form>
 
-        {import.meta.env.DEV ? <DemoAccounts /> : null}
+        {import.meta.env.DEV || __DEMO_BUILD__ ? <DemoAccounts /> : null}
       </div>
     </main>
   );

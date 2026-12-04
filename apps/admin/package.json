@@ -8,6 +8,7 @@
     "dev": "vite",
     "dev:mock": "turbo run build --filter=admin^... --output-logs=errors-only && vite --mode mock",
     "build": "vite build",
+    "build:demo": "turbo run build --filter=admin^... --output-logs=errors-only && vite build --mode demo",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",

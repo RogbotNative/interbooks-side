@@ -24,11 +24,20 @@ function dropMockWorker(): Plugin {
   };
 }
 
+/**
+ * Modes:
+ * - `mock` (`pnpm dev:mock`): the dev server with mock mode on, no .env file needed.
+ * - `demo` (`pnpm build:demo`): a hostable static build of the admin on the contract's mocks and the
+ *   demo accounts, written to dist-demo/ so it is never mistaken for the production dist/.
+ * - anything else: the normal app. `vite build` stays free of mocks and the demo sign-in.
+ */
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss(), dropMockWorker()],
-  // `vite --mode mock` (pnpm dev:mock) turns on mock mode with no .env file (src/mocks/mockMode.ts).
-  define:
-    mode === 'mock' ? { 'import.meta.env.VITE_USE_MOCKS': JSON.stringify('true') } : undefined,
+  plugins: [react(), tailwindcss(), ...(mode === 'demo' ? [] : [dropMockWorker()])],
+  define: {
+    __DEMO_BUILD__: JSON.stringify(mode === 'demo'),
+    ...(mode === 'mock' ? { 'import.meta.env.VITE_USE_MOCKS': JSON.stringify('true') } : {}),
+  },
+  build: { outDir: mode === 'demo' ? 'dist-demo' : 'dist' },
   server: {
     port: 5173,
     strictPort: true,

@@ -7,6 +7,13 @@ interface ImportMetaEnv {
   readonly VITE_USE_MOCKS?: string;
 }
 
+/**
+ * True only in the hostable demo build (`pnpm --filter admin build:demo`): mock data and the demo
+ * accounts, no API. Vite defines it as a constant, false everywhere else, so a production build drops
+ * every demo-only branch (vite.config.ts).
+ */
+declare const __DEMO_BUILD__: boolean;
+
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
