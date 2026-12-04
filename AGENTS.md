@@ -153,9 +153,10 @@ pnpm test:e2e           # Playwright (admin) / Maestro (mobile); no suites until
 pnpm format             # Prettier (CI runs pnpm format:check)
 pnpm gen:client         # regenerate api-client + mocks from the API's OpenAPI (never hand-edit generated files)
 pnpm --filter admin dev:mock   # admin on the contract's mocks, no API or database needed
+pnpm --filter admin build:demo # hostable static demo of that, in apps/admin/dist-demo (docs/guides/hosting-admin-demo.md)
 ```
 
-Demo sign-in for the admin in dev and mock mode: `admin@interbooks.test` (Super Admin) or `staff@interbooks.test` (Staff), any password. It's a dev-only stub that a production build leaves out; BKZ-10 adds real sign-in, and the admin's adapter swap is a follow-up.
+Demo sign-in for the admin in dev, mock mode and the demo build: `admin@interbooks.test` (Super Admin) or `staff@interbooks.test` (Staff), any password. It's a stub that the production build (`pnpm --filter admin build`) leaves out. The real auth API exists since BKZ-10; the admin's switch to it is a follow-up.
 
 Requires Node 26 LTS (`.node-version`) and pnpm 11.28.12 (pinned in `package.json`): `npm install --global pnpm@11.28.12`, or `corepack enable` from an Administrator terminal.
 
@@ -187,13 +188,18 @@ Stop and ask the human. A question costs minutes. A wrong assumption in payments
 | BKZ-55 | Renamed from Bookz to InterBooks Café (DECISION-17); `BRAND_NAME` in `@bookz/ui` |
 | BKZ-56 | Read-only data previews under each admin placeholder; each section's card deletes its `Preview.tsx` |
 | BKZ-53 | CI skips docs-only and draft runs |
+| BKZ-10 | Auth API (`apps/api/src/modules/auth`): email and password with argon2id and lockout, mobile OTP behind a dev-only SMS adapter, 15-minute access tokens with rotating hashed refresh tokens and reuse detection, logout, and the admin password reset by single-use link behind a dev-only email adapter. Integration tests run on a Testcontainers Postgres (needs Docker). **Awaits Mohith's next-day re-read** |
+| BKZ-15 | Admin inventory: title list with search, filters and paging; title form; copies with status badges; categories and tags. The images part waits for BKZ-50 |
+| BKZ-21 | Admin subscribers (approvals queue, detail, approve, reject and suspend with a reason, Super Admin only) and plans (list and form, money in integer paise) |
+| BKZ-27 | Admin allocation and batches: the bucket-list queue, allocation with swap and remove, conflicts shown and recoverable, batch list and detail. **Awaits Mohith's next-day re-read** |
+| — | Hostable admin demo: `pnpm --filter admin build:demo` builds the admin on mock data with the demo sign-in into `apps/admin/dist-demo`, for Cloudflare Pages (`docs/guides/hosting-admin-demo.md`). The production build stays free of both |
 | — | The API reads the local `.env` from the project root, so git worktrees use the same file (DECISION-15) |
 
-**In progress at handover** (Mohith's agents; check `git log` for what landed): BKZ-10 (auth API), BKZ-15 (inventory screens), BKZ-21 (subscribers and plans screens), BKZ-27 (allocation and batch screens).
+Screens built so far run on the mocks. Each section's card swaps its mocks for the real API once that API card lands.
 
 **Not built yet:**
-- every other API module (the contracts exist, the implementations don't)
-- the other admin screens
+- every API module except auth (the contracts exist, the implementations don't)
+- the other admin screens (the remaining sections show placeholders with read-only previews)
 - the whole mobile app beyond its gallery
 - payments, staging and release
 
@@ -218,7 +224,7 @@ Stop and ask the human. A question costs minutes. A wrong assumption in payments
   - a Cloudflare account
 - **Client change requests:** the client's sketches of 20 Nov 2026 raised change requests CR-01…CR-24. They're documented outside this repo and **pending the client's agreement: don't build them.**
 - **No task card yet** for four admin pages that already have placeholders: Payments view, Staff accounts, Settings, Audit log. Propose cards to Mohith first.
-- **The admin's real sign-in:** once BKZ-10 lands, swapping the dev stub in `apps/admin/src/lib/auth` for a real adapter needs its own card.
+- **The admin's real sign-in:** BKZ-10 has landed, so swapping the stub in `apps/admin/src/lib/auth` for a real adapter needs its own card. Note the httpOnly refresh cookie and what happens if logout fails.
 
 ---
 
@@ -235,14 +241,14 @@ The client pays against these milestones. On the original plan week 3 ended abou
 | M4 | Production go-live, then 30 days of hypercare | Not started |
 
 **M2: admin and backend on staging.** Critical path first. Each API card replaces its mocks with real endpoints that obey the contract.
-1. BKZ-10 auth (in progress).
+1. BKZ-10 auth: done.
 2. BKZ-11 role guards and audit log.
 3. BKZ-12 catalogue and inventory API, and BKZ-20 subscribers, plans and account deletion (these two in parallel).
 4. BKZ-24 bucket list API, then BKZ-26 batches API (allocation with row locks, replenishment, inspection).
 5. BKZ-29 delivery API, BKZ-34 notifications, BKZ-13 CSV import API, BKZ-40 app-version.
 6. BKZ-22 payments, sandbox only (needs Razorpay test keys). Then BKZ-37 dashboard counts and exports.
 7. **Admin screens**, built on mocks, so they can run alongside the API cards:
-   - BKZ-15, 21 and 27 (in progress)
+   - BKZ-15, 21 and 27: done, on mock data
    - BKZ-28 replenishment and inspection, BKZ-30 deliveries, BKZ-38 dashboard and exports
    - BKZ-50 image upload, then BKZ-16 CSV import
    - BKZ-36 ad banner, and the admin part of BKZ-35 (announcements)
@@ -281,3 +287,4 @@ The PR numbers below are from the original private repository, `Bookz-Online`; t
 | 30 Nov | BKZ-49 UI kit (#6), BKZ-14 admin shell (#8), BKZ-52 admin mock mode (#9), docs drift fix (#10), BKZ-53 CI minutes (#11) |
 | 30 Nov–1 Dec | BKZ-09 in two parts: contracts, client and mocks (#12); data model, migration, seed and mobile contracts (#14). Also BKZ-54 mock role (#13), BKZ-55 rename to InterBooks Café (#15) and BKZ-56 admin previews (#16) |
 | 3 Dec | Work integrated on a local `develop` branch (the start of this repo's `main`). The local `.env` moved to the project root. The admin and inbox screen cards moved from Jaishree to Mohith, then all open work to the collaborator. BKZ-10, 15, 21 and 27 under way |
+| 4 Dec | BKZ-10 auth API, BKZ-15 inventory, BKZ-21 subscribers and plans, and BKZ-27 allocation and batches merged into `develop`. The init migration's DO-block quoting fixed (it would have failed on every database). Hostable admin demo build added. Pushed to this repo as `main` |
