@@ -91,6 +91,20 @@ export const OtpVerifySchema = z
   .meta({ id: 'OtpVerify' });
 export type OtpVerify = z.infer<typeof OtpVerifySchema>;
 
+/**
+ * Why sign-in answered 429 `RATE_LIMITED`, in the error's `details.reason`, so the app can say what
+ * to do; `details.retryAfterSeconds` (and the Retry-After header) says how long to wait.
+ * - COOLDOWN: a new code was asked for too soon after the last one
+ * - RESEND_LIMIT: the code was resent as often as allowed; use it, or wait until it expires
+ * - TOO_MANY_ATTEMPTS: too many wrong codes; ask for a new one
+ * - PHONE_LIMIT: too many codes for this number this hour
+ * - TOO_MANY_REQUESTS: too many requests from this network
+ */
+export const RateLimitReasonSchema = z
+  .enum(['COOLDOWN', 'RESEND_LIMIT', 'TOO_MANY_ATTEMPTS', 'PHONE_LIMIT', 'TOO_MANY_REQUESTS'])
+  .meta({ id: 'RateLimitReason', description: 'Why a RATE_LIMITED error happened' });
+export type RateLimitReason = z.infer<typeof RateLimitReasonSchema>;
+
 /** Email sign-up for subscribers (PRODUCT.md §5). Staff and agents are created by admins. */
 export const EmailSignUpSchema = z
   .strictObject({

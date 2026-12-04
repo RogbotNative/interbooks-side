@@ -969,13 +969,13 @@ ALTER TABLE "ad_banners" ADD CONSTRAINT "ad_banners_window_check" CHECK ("ends_a
 -- owner through Prisma and is unaffected. Every new table needs the same line.
 -- Prisma's own bookkeeping table exists when Prisma applies this migration, but not in the shadow
 -- database it uses to diff, hence the check.
-DO $
+DO $$
 BEGIN
   IF to_regclass('public._prisma_migrations') IS NOT NULL THEN
     EXECUTE 'ALTER TABLE "_prisma_migrations" ENABLE ROW LEVEL SECURITY';
   END IF;
 END
-$;
+$$;
 ALTER TABLE "users" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "refresh_tokens" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "otp_challenges" ENABLE ROW LEVEL SECURITY;

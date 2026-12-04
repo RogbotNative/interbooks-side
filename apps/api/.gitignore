@@ -1,0 +1,2 @@
+# Rebuilt by `pnpm db:generate` (the API's CommonJS Prisma client, BKZ-10); never committed.
+src/generated/

@@ -17,6 +17,18 @@ generator client {
   previewFeatures = ["partialIndexes"]
 }
 
+// The same client for the NestJS API (BKZ-10), which is CommonJS: the ESM client above uses
+// import.meta and .ts imports that neither the API build nor Jest can load. Generated into the
+// API's src (gitignored) so its build and tests compile it like any other source file. Changes
+// nothing in the database.
+generator api {
+  provider            = "prisma-client"
+  output              = "../apps/api/src/generated/prisma"
+  moduleFormat        = "cjs"
+  importFileExtension = ""
+  previewFeatures     = ["partialIndexes"]
+}
+
 datasource db {
   provider = "postgresql"
 }

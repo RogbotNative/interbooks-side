@@ -8,6 +8,7 @@ import { AppModule } from '../../app.module';
 import { configureApp } from '../../app.setup';
 import { PUBLIC_EXTENSION, ROLES_EXTENSION, ROLES_KEY } from '../../common/route.contract';
 import { buildOpenApiDocument } from '../../openapi/document';
+import { AuthController } from '../auth/auth.controller';
 import { CONTRACT_CONTROLLERS } from '../contracts.contract';
 
 interface Operation {
@@ -48,6 +49,10 @@ describe('route contracts (BKZ-09)', () => {
   });
 
   const contractOps = () => operations.filter((op) => op.operationId !== 'getHealth');
+  /** Operations still answered by a contract stub (built ones moved to their own controllers). */
+  const stubIds = new Set(
+    CONTRACT_CONTROLLERS.flatMap((controller) => Object.getOwnPropertyNames(controller.prototype)),
+  );
   const byId = (id: string) => operations.find((op) => op.operationId === id)!;
 
   it('gives every operation a unique id (the generated hook names)', () => {
@@ -171,10 +176,11 @@ describe('route contracts (BKZ-09)', () => {
 
   it('puts the same roles in the route metadata that BKZ-11’s guard will read', () => {
     const reflector = new Reflector();
-    for (const controller of CONTRACT_CONTROLLERS) {
+    for (const controller of [...CONTRACT_CONTROLLERS, AuthController]) {
       const proto = controller.prototype as unknown as Record<string, unknown>;
       for (const name of Object.getOwnPropertyNames(proto)) {
-        if (name === 'constructor') continue;
+        // AuthController's private deliver() is a helper, not a route.
+        if (name === 'constructor' || name === 'deliver') continue;
         const roles = reflector.get<string[] | undefined>(ROLES_KEY, proto[name] as () => void);
         const documented = byId(name);
         expect({ name, roles }).toEqual({ name, roles: documented.roles });
@@ -183,9 +189,11 @@ describe('route contracts (BKZ-09)', () => {
   });
 
   it('answers every argument-free GET with 501 NOT_IMPLEMENTED in the error envelope', async () => {
-    const simple = contractOps().filter(
-      (op) => op.method === 'get' && op.parameters.every((p) => p.in !== 'path' && !p.required),
-    );
+    const simple = contractOps()
+      .filter((op) => stubIds.has(op.operationId))
+      .filter(
+        (op) => op.method === 'get' && op.parameters.every((p) => p.in !== 'path' && !p.required),
+      );
     expect(simple.length).toBeGreaterThan(10);
     for (const op of simple) {
       const res = await request(app.getHttpServer()).get(op.path).expect(501);
