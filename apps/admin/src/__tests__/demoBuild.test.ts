@@ -1,6 +1,6 @@
 import type { ConfigEnv, PluginOption, UserConfig } from 'vite';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import viteConfig, { demoHostingConfig } from '../../vite.config';
+import viteConfig, { demoHostingConfig, demoUploadIgnore } from '../../vite.config';
 import { createAuthAdapter, unavailableAuthAdapter } from '../lib/auth/createAuthAdapter';
 import { isMockMode } from '../mocks/mockMode';
 
@@ -35,6 +35,12 @@ describe('the hostable demo build (build:demo)', () => {
     expect(demoHostingConfig).toEqual({
       rewrites: [{ source: '/(.*)', destination: '/index.html' }],
     });
+  });
+
+  it('never uploads the token file `vercel link` writes, or its link metadata', () => {
+    const ignored = demoUploadIgnore.trim().split('\n');
+
+    expect(ignored).toEqual(expect.arrayContaining(['.env*', '.vercel', '.gitignore']));
   });
 
   it('runs on mock data and the demo accounts, with no flag and no dev server', () => {

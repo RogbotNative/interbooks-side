@@ -34,6 +34,9 @@ export const demoHostingConfig = {
   rewrites: [{ source: '/(.*)', destination: '/index.html' }],
 };
 
+/** Files a `vercel deploy` of dist-demo must never upload (tokens and link metadata). */
+export const demoUploadIgnore = '.env*\n.gitignore\n.vercel\n';
+
 function emitDemoHostingConfig(): Plugin {
   return {
     name: 'bookz:demo-hosting-config',
@@ -44,6 +47,8 @@ function emitDemoHostingConfig(): Plugin {
         fileName: 'vercel.json',
         source: `${JSON.stringify(demoHostingConfig, null, 2)}\n`,
       });
+      // `vercel link` writes a .env.local holding an access token into this folder; never upload it.
+      this.emitFile({ type: 'asset', fileName: '.vercelignore', source: demoUploadIgnore });
     },
   };
 }

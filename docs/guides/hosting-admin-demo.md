@@ -1,6 +1,8 @@
 # Hosting the admin demo
 
-The admin demo is the InterBooks Café admin running entirely in the browser on the contract's mock data. It needs no API, database or secrets, so any static host can serve it. Cloudflare Pages is the natural fit, since the API is going to Cloudflare too.
+The admin demo is the InterBooks Café admin running entirely in the browser on the contract's mock data. It needs no API, database or secrets, so any static host can serve it.
+
+**Live now:** https://interbooks-admin-demo.vercel.app (Vercel project `interbooks-admin-demo`, deployed 4 Dec 2026). Section 2 has how to update it. Cloudflare Pages works too (section 3).
 
 **What visitors get:**
 - The real admin screens: sidebar by role, inventory, subscribers and plans, allocation and batches, and read-only previews on the other pages.
@@ -18,11 +20,28 @@ pnpm install
 pnpm --filter admin build:demo
 ```
 
-The site is now in `apps/admin/dist-demo/`: `index.html`, `assets/` and `mockServiceWorker.js`, about 2 MB.
+The site is now in `apps/admin/dist-demo/`, about 2 MB:
+- `index.html`, `assets/` and `mockServiceWorker.js`
+- `vercel.json`: page routing on Vercel
+- `.vercelignore`: keeps tokens out of uploads
 
 To try it before uploading, run `pnpm --filter admin exec vite preview --mode demo` and open the address it prints.
 
-## 2. Put it on Cloudflare Pages
+## 2. Update it on Vercel
+
+After a rebuild, from the project root:
+
+```bash
+cd apps/admin/dist-demo
+npx vercel link --yes --project interbooks-admin-demo
+npx vercel deploy --prod --yes
+```
+
+- `vercel link` reconnects the freshly built folder to the existing project. It also writes a `.env.local` with a Vercel access token. The build's `.vercelignore` keeps that file out of the upload; never remove that line.
+- The new version replaces the live one at https://interbooks-admin-demo.vercel.app within a minute.
+- To roll back, open the project's **Deployments** page on vercel.com and promote an older one.
+
+## 3. Or put it on Cloudflare Pages
 
 Pick one way.
 
@@ -45,8 +64,10 @@ npx wrangler pages deploy apps/admin/dist-demo --project-name interbooks-admin-d
 
 Links opened straight to a page, such as `/inventory`, work on Pages with no extra settings. The demo has no `404.html`, so Pages serves the app for every path, and the app shows its own 404 page.
 
-## 3. Things to know
+## 4. Things to know
 
-- **Anyone with the link can open it and sign in** with the demo accounts, but it holds only fake data. To keep it to the client, put **Cloudflare Access** in front of the Pages project (Zero Trust → Access → Applications).
+- **Anyone with the link can open it and sign in** with the demo accounts, but it holds only fake data. To keep it to the client:
+  - **On Vercel:** the project's **Settings → Deployment Protection** (password protection needs a paid plan).
+  - **On Cloudflare:** put **Cloudflare Access** in front of the Pages project (Zero Trust → Access → Applications).
 - It needs a modern browser with service workers: Chrome, Edge, Firefox or Safari. Private or incognito windows in some browsers block them. The page then says "Mock mode could not start".
 - Each visitor's changes live only in their own tab.
