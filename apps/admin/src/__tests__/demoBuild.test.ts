@@ -1,6 +1,6 @@
 import type { ConfigEnv, PluginOption, UserConfig } from 'vite';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import viteConfig from '../../vite.config';
+import viteConfig, { demoHostingConfig } from '../../vite.config';
 import { createAuthAdapter, unavailableAuthAdapter } from '../lib/auth/createAuthAdapter';
 import { isMockMode } from '../mocks/mockMode';
 
@@ -28,6 +28,13 @@ describe('the hostable demo build (build:demo)', () => {
     expect(config.define?.['__DEMO_BUILD__']).toBe('true');
     expect(config.build?.outDir).toBe('dist-demo');
     expect(pluginNames(config)).not.toContain('bookz:drop-mock-worker');
+    expect(pluginNames(config)).toContain('bookz:demo-hosting-config');
+  });
+
+  it('sends every page path to the app on Vercel, after real files', () => {
+    expect(demoHostingConfig).toEqual({
+      rewrites: [{ source: '/(.*)', destination: '/index.html' }],
+    });
   });
 
   it('runs on mock data and the demo accounts, with no flag and no dev server', () => {
@@ -47,6 +54,7 @@ describe('the production build (build)', () => {
     expect(config.define?.['__DEMO_BUILD__']).toBe('false');
     expect(config.build?.outDir).toBe('dist');
     expect(pluginNames(config)).toContain('bookz:drop-mock-worker');
+    expect(pluginNames(config)).not.toContain('bookz:demo-hosting-config');
   });
 
   it('never runs mock mode or the demo sign-in, even with the mock flag set', () => {

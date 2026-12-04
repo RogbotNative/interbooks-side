@@ -25,14 +25,43 @@ function dropMockWorker(): Plugin {
 }
 
 /**
+ * The demo is a single-page app: a link straight to /inventory must get index.html, and the app
+ * routes from there. Vercel serves real files first and only then applies these rewrites, so
+ * /assets/* and /mockServiceWorker.js are untouched. (Cloudflare Pages does this by itself when
+ * there's no 404.html.) Added to the demo build only.
+ */
+export const demoHostingConfig = {
+  rewrites: [{ source: '/(.*)', destination: '/index.html' }],
+};
+
+function emitDemoHostingConfig(): Plugin {
+  return {
+    name: 'bookz:demo-hosting-config',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'vercel.json',
+        source: `${JSON.stringify(demoHostingConfig, null, 2)}\n`,
+      });
+    },
+  };
+}
+
+/**
  * Modes:
  * - `mock` (`pnpm dev:mock`): the dev server with mock mode on, no .env file needed.
  * - `demo` (`pnpm build:demo`): a hostable static build of the admin on the contract's mocks and the
- *   demo accounts, written to dist-demo/ so it is never mistaken for the production dist/.
+ *   demo accounts, written to dist-demo/ so it is never mistaken for the production dist/. It also
+ *   gets a vercel.json for page routing on Vercel.
  * - anything else: the normal app. `vite build` stays free of mocks and the demo sign-in.
  */
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss(), ...(mode === 'demo' ? [] : [dropMockWorker()])],
+  plugins: [
+    react(),
+    tailwindcss(),
+    ...(mode === 'demo' ? [emitDemoHostingConfig()] : [dropMockWorker()]),
+  ],
   define: {
     __DEMO_BUILD__: JSON.stringify(mode === 'demo'),
     ...(mode === 'mock' ? { 'import.meta.env.VITE_USE_MOCKS': JSON.stringify('true') } : {}),
