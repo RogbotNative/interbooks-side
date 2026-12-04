@@ -29,7 +29,7 @@ Full product rules: `docs/PRODUCT.md`. Architecture and conventions: `docs/ARCHI
 
 | Person | Role | Owns | GitHub |
 |---|---|---|---|
-| **Mohith** | Project lead and architect. Decides with the client, records decisions, reviews and merges every PR | BKZ-01, 02, 07 and 08 (client decisions, GitHub setup, flows and design sign-off), plus the cards done or under way at the handover (§10) | `RogbotNative`: admin, the only one who merges |
+| **Mohith** | Project lead and architect. Decides with the client, records decisions, reviews and merges every PR | BKZ-01, 02, 07 and 08 (client decisions, GitHub setup, flows and design sign-off), plus the cards done or under way at the handover (§10), and BKZ-28, 30, 38 and 50 (taken back on 2026-12-04) | `RogbotNative`: admin, the only one who merges |
 | **Collaborator** | Developer working with an AI agent. Builds the rest of the product (backend, admin, mobile, release) | **Every other open card** from 2026-12-03 (role file `docs/roles/COLLABORATOR.md`) | Write access; every PR needs Mohith's approval |
 | Jaishree | Developer intern until 2026-12-03, now inactive. Her cards moved to Mohith, then to the collaborator | — | — |
 
@@ -249,8 +249,8 @@ The client pays against these milestones. On the original plan week 3 ended abou
 6. BKZ-22 payments, sandbox only (needs Razorpay test keys). Then BKZ-37 dashboard counts and exports.
 7. **Admin screens**, built on mocks, so they can run alongside the API cards:
    - BKZ-15, 21 and 27: done, on mock data
-   - BKZ-28 replenishment and inspection, BKZ-30 deliveries, BKZ-38 dashboard and exports
-   - BKZ-50 image upload, then BKZ-16 CSV import
+   - BKZ-28 replenishment and inspection, BKZ-30 deliveries, BKZ-38 dashboard and exports, BKZ-50 image upload: Mohith's agents, started 4 Dec 2026
+   - BKZ-16 CSV import (after BKZ-50)
    - BKZ-36 ad banner, and the admin part of BKZ-35 (announcements)
    - the four uncarded pages (§10)
    - the real admin sign-in

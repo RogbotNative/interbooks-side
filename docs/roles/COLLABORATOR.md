@@ -10,6 +10,7 @@ Every card in `docs/tasks/README.md` whose **Owner** is **Collaborator**. Mohith
 - the client-facing cards: BKZ-01 (decisions), 02 (GitHub setup), 07 (flows sign-off), 08 (high-fidelity screens)
 - the cards already done before the handover (§10)
 - any card his own sessions were finishing at the handover
+- BKZ-28, 30, 38 and 50, which he took back on 2026-12-04
 
 If a card's owner isn't Collaborator, don't work on it; ask Mohith.
 

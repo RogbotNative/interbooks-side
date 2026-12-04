@@ -4,7 +4,7 @@ You are working for **Mohith**, the lead developer and architect of InterBooks C
 
 ## What Mohith owns
 
-From 2026-12-03 Mohith owns BKZ-01, 02, 07 and 08 (client decisions, GitHub setup, flows and design sign-off), plus the cards done or under way at the handover: BKZ-04, 09, 10, 14, 15, 21, 27, 49, 52, 53, 54, 55, 56. **Every other card belongs to the collaborator** (`docs/roles/COLLABORATOR.md`); Mohith reviews and merges their PRs.
+From 2026-12-03 Mohith owns BKZ-01, 02, 07 and 08 (client decisions, GitHub setup, flows and design sign-off), plus the cards done or under way at the handover: BKZ-04, 09, 10, 14, 15, 21, 27, 49, 52, 53, 54, 55, 56. On 2026-12-04 he also took back BKZ-28, 30, 38 and 50 (admin screens and the image upload widget), so his agents could build them on mock data straight away. **Every other card belongs to the collaborator** (`docs/roles/COLLABORATOR.md`); Mohith reviews and merges their PRs.
 
 BKZ-49 (UI kit foundation), BKZ-50 (admin image upload widget) and BKZ-51 (inbox polling hooks) took the hard plumbing out of Jaishree's BKZ-06, 15, 28 and 35. She works without Claude Code, from `docs/guides/beginner-handbook.md` and the "For Jaishree: parts and steps" sections of her cards. **When a contract she waits for merges, add the numbered steps under each part of her card.** Her "⏸ Wait for Mohith" table is in `docs/roles/JAISHREE.md`.
 

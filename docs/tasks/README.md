@@ -29,9 +29,9 @@
 | [BKZ-25](BKZ-25.md) | Customer bucket list screen | 4 | Collaborator | 1.5–2.5 | 19, 24 |
 | [BKZ-26](BKZ-26.md) | Batches API: allocation, replenishment, inspection | 3 | Collaborator | 3–4.5 | 24 |
 | [BKZ-27](BKZ-27.md) | Admin allocation and batch screens | 4 | Mohith | 2–3 | 14, 26 |
-| [BKZ-28](BKZ-28.md) | Admin replenishment queue and return inspection screens | 3 | Collaborator | 2–3 | 14, 26 contract (50 for the photo) |
+| [BKZ-28](BKZ-28.md) | Admin replenishment queue and return inspection screens | 3 | Mohith | 2–3 | 14, 26 contract (50 for the photo) |
 | [BKZ-29](BKZ-29.md) | Delivery API: tasks, slots, proofs, pickup checklist | 3 | Collaborator | 2.5–3.5 | 26 |
-| [BKZ-30](BKZ-30.md) | Admin delivery management | 4 | Collaborator | 1.5–2.5 | 14, 29 |
+| [BKZ-30](BKZ-30.md) | Admin delivery management | 4 | Mohith | 1.5–2.5 | 14, 29 |
 | [BKZ-31](BKZ-31.md) | Delivery persona: task list and detail | 4 | Collaborator | 1.5–2.5 | 17, 29 |
 | [BKZ-32](BKZ-32.md) | Delivery persona: proof, failure, pickup checklist, offline queue | 4 | Collaborator | 2.5–4 | 31 |
 | [BKZ-33](BKZ-33.md) | Customer My books: batch, replenishment, pickup slot, tracking | 5 | Collaborator | 2–3 | 25, 26, 29 |
@@ -39,7 +39,7 @@
 | [BKZ-35](BKZ-35.md) | Inbox UI and admin announcements | 5 | Collaborator | 2–3 | 14, 17, 34 contract, 51 |
 | [BKZ-36](BKZ-36.md) | Ad banner: API, admin screen, home slot | 5 | Collaborator | 1.5–2 | 12, 14, 19 |
 | [BKZ-37](BKZ-37.md) | Dashboard counts and CSV export APIs | 5 | Collaborator | 1–1.5 | 22, 26 |
-| [BKZ-38](BKZ-38.md) | Admin dashboard and export screens | 5 | Collaborator | 1.5–2 | 14, 37 contract |
+| [BKZ-38](BKZ-38.md) | Admin dashboard and export screens | 5 | Mohith | 1.5–2 | 14, 37 contract |
 | [BKZ-39](BKZ-39.md) | Customer account screens | 4 | Collaborator | 1.5–2 | 17, 20 |
 | [BKZ-40](BKZ-40.md) | App-version endpoint, update prompt, minimum-version block | 4 | Collaborator | 1–1.5 | 04 |
 | [BKZ-41](BKZ-41.md) | Release pipelines: signed APK + checksum to CDN; TestFlight; iOS unlisted | 5 | Collaborator | 2–3 | 05, 40, client accounts |
@@ -51,7 +51,7 @@
 | [BKZ-47](BKZ-47.md) | Admin user guide | 6 | Collaborator | 1.5–2 | 30, 38 |
 | [BKZ-48](BKZ-48.md) | Deployment notes, credentials and handover | 6 | Collaborator | 0.5–1 | 44 |
 | [BKZ-49](BKZ-49.md) | UI kit foundation: tokens, component pattern, galleries | 1 | Mohith | 1–1.5 | 04 |
-| [BKZ-50](BKZ-50.md) | Admin image upload widget (title images, inspection photos) | 2 | Collaborator | 1–1.5 | 09 contract, 14 |
+| [BKZ-50](BKZ-50.md) | Admin image upload widget (title images, inspection photos) | 2 | Mohith | 1–1.5 | 09 contract, 14 |
 | [BKZ-51](BKZ-51.md) | Inbox polling and unread badge hooks (mobile) | 5 | Collaborator | 0.5–1 | 17, 34 contract |
 | [BKZ-52](BKZ-52.md) | Admin mock mode: every page on the contract's mocks, no API needed | 2 | Mohith | 0.5 | 14 |
 | [BKZ-53](BKZ-53.md) | Cut CI minutes: skip docs-only and draft runs | 2 | Mohith | 0.25 | — |
@@ -59,4 +59,4 @@
 | [BKZ-55](BKZ-55.md) | Rename the app from Bookz to InterBooks Café | 2 | Mohith | 0.25 | 09 |
 | [BKZ-56](BKZ-56.md) | Admin data previews on the placeholder pages | 2 | Mohith | 1 | 09, 52, 55 |
 
-From 2026-12-03 the collaborator owns every open card except BKZ-01, 02, 07 and 08 (see `AGENTS.md` §2 and §11). Cards that were Jaishree's keep their "For Jaishree: parts and steps" sections as step-by-step guides.
+From 2026-12-03 the collaborator owns every open card except BKZ-01, 02, 07 and 08, and BKZ-28, 30, 38 and 50, which Mohith took back on 2026-12-04 (see `AGENTS.md` §2 and §11). Cards that were Jaishree's keep their "For Jaishree: parts and steps" sections as step-by-step guides.

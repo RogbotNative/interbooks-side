@@ -2,15 +2,15 @@
 
 | Field | Value |
 |---|---|
-| Owner | **Collaborator** |
-| Reviewer | Agent review (/review-pr) + Mohith; next-day re-read for payments, allocation and auth |
+| Owner | **Mohith** |
+| Reviewer | Agent review (/review-pr) + Mohith next-day re-read where noted |
 | Week | 5 |
 | Estimate | 1.5–2 days (pre-agent sizing) |
 | Waits for | 14, 37 contract |
 | Branch | `feat/bkz-38-dashboard-ui` |
-| Labels | `owner:collaborator`, `area:admin` |
+| Labels | `owner:mohith`, `area:admin` |
 
-> **Owner from 2026-12-03: the collaborator** (project handover; see `AGENTS.md` §10–§11). Any "For Jaishree" section below is kept as a step-by-step guide.
+> **Taken back by Mohith on 2026-12-04**, after the handover, so his agents could build it on mock data straight away (see `AGENTS.md` §10). The collaborator doesn't take this card. Any "For Jaishree" section below is kept as a step-by-step guide.
 
 ## Read first
 - BKZ-37 card
